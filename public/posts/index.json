@@ -1,5 +1,21 @@
 [
   {
+    "slug": "http-500-internal-server-error-분석-및-해결-가이드",
+    "title": "HTTP 500 Internal Server Error 분석 및 해결 가이드",
+    "description": "HTTP 500 Internal Server Error의 증상, 원인, 해결 방법을 단계별로 분석하고 재발 방지를 위한 체크리스트를 제공합니다.",
+    "date": "2026-11-30",
+    "tags": [
+      "#Error",
+      "#DevOps",
+      "#Troubleshooting",
+      "#WebDevelopment",
+      "#ServerManagement"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/http-500-internal-server-error-분석-및-해결-가이드.md"
+  },
+  {
     "slug": "java-nullpointerexception-디버깅과-해결-방법",
     "title": "Java NullPointerException 디버깅과 해결 방법",
     "description": "Java에서 자주 발생하는 NullPointerException을 효과적으로 디버깅하고 해결하는 방법을 알아보세요.",
