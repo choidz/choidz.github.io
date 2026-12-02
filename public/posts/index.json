@@ -1,5 +1,21 @@
 [
   {
+    "slug": "git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차",
+    "title": "Git Merge Conflict 해결 방법: 충돌의 원인과 단계별 해결 절차",
+    "description": "Git에서 발생하는 Merge Conflict의 원인과 해결 방법을 단계별로 정리한 글입니다. 충돌을 예방하는 팁도 포함되어 있습니다.",
+    "date": "2026-12-03",
+    "tags": [
+      "#DevOps",
+      "#Git",
+      "#MergeConflict",
+      "#버전관리",
+      "#개발자팁"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차.md"
+  },
+  {
     "slug": "http-404-not-found-에러-점검-및-해결-방법",
     "title": "HTTP 404 Not Found 에러 점검 및 해결 방법",
     "description": "HTTP 404 Not Found 에러의 증상, 원인, 해결 방법을 정리하여 웹사이트 운영 및 개발에 도움이 되는 정보 제공합니다.",
