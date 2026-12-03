@@ -1,5 +1,21 @@
 [
   {
+    "slug": "gemini-api-호출-한도-초과-문제-해결하기",
+    "title": "Gemini API 호출 한도 초과 문제 해결하기",
+    "description": "Gemini API에서 발생하는 호출 한도 초과 문제를 진단하고 해결하는 방법을 소개합니다.",
+    "date": "2026-12-03",
+    "tags": [
+      "#AI",
+      "#API",
+      "#Gemini",
+      "#개발",
+      "#문제해결"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/gemini-api-호출-한도-초과-문제-해결하기.md"
+  },
+  {
     "slug": "git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차",
     "title": "Git Merge Conflict 해결 방법: 충돌의 원인과 단계별 해결 절차",
     "description": "Git에서 발생하는 Merge Conflict의 원인과 해결 방법을 단계별로 정리한 글입니다. 충돌을 예방하는 팁도 포함되어 있습니다.",
