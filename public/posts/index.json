@@ -1,5 +1,21 @@
 [
   {
+    "slug": "connection-timeout-원인과-점검-방법",
+    "title": "Connection Timeout 원인과 점검 방법",
+    "description": "증상 및 오류 메시지 연결 타임아웃은 웹 브라우저에서 특정 웹사이트에 접속할 때 발생하는 오류로, 주로 \"ERR CONNECTION TIMED OUT\"이라는 메시지로 나타납니다. 이 오류는 브라우저가 서버에 요청을 보냈지만, 정해진 시간 내에 응답을 ",
+    "date": "2026-12-04",
+    "tags": [
+      "#Error",
+      "#DevOps",
+      "#Network",
+      "#Troubleshooting",
+      "#Timeout"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/connection-timeout-원인과-점검-방법.md"
+  },
+  {
     "slug": "gemini-api-호출-한도-초과-문제-해결하기",
     "title": "Gemini API 호출 한도 초과 문제 해결하기",
     "description": "Gemini API에서 발생하는 호출 한도 초과 문제를 진단하고 해결하는 방법을 소개합니다.",
