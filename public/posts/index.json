@@ -1,5 +1,21 @@
 [
   {
+    "slug": "mysql-슬로우-쿼리-분석과-최적화-방법",
+    "title": "MySQL 슬로우 쿼리 분석과 최적화 방법",
+    "description": "MySQL에서 슬로우 쿼리를 분석하고 최적화하는 방법을 단계별로 설명합니다. 성능 저하를 해결하기 위한 다양한 팁과 실수 방지 방법도 포함되어 있습니다.",
+    "date": "2026-12-05",
+    "tags": [
+      "#Database",
+      "#MySQL",
+      "#DevOps",
+      "#Performance",
+      "#Optimization"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/mysql-슬로우-쿼리-분석과-최적화-방법.md"
+  },
+  {
     "slug": "connection-timeout-원인과-점검-방법",
     "title": "Connection Timeout 원인과 점검 방법",
     "description": "증상 및 오류 메시지 연결 타임아웃은 웹 브라우저에서 특정 웹사이트에 접속할 때 발생하는 오류로, 주로 \"ERR CONNECTION TIMED OUT\"이라는 메시지로 나타납니다. 이 오류는 브라우저가 서버에 요청을 보냈지만, 정해진 시간 내에 응답을 ",
