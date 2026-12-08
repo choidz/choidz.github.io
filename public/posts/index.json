@@ -1,5 +1,21 @@
 [
   {
+    "slug": "crontab-실행-안됨-원인과-해결-방법",
+    "title": "crontab 실행 안됨: 원인과 해결 방법",
+    "description": "crontab이 실행되지 않는 문제의 원인과 해결 방법을 알아보세요. 환경 변수 설정 및 로그 확인 방법까지 자세히 설명합니다.",
+    "date": "2026-12-09",
+    "tags": [
+      "#Linux",
+      "#DevOps",
+      "#Crontab",
+      "#자동화",
+      "#서버관리"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/crontab-실행-안됨-원인과-해결-방법.md"
+  },
+  {
     "slug": "mysql-슬로우-쿼리-분석과-최적화-방법",
     "title": "MySQL 슬로우 쿼리 분석과 최적화 방법",
     "description": "MySQL에서 슬로우 쿼리를 분석하고 최적화하는 방법을 단계별로 설명합니다. 성능 저하를 해결하기 위한 다양한 팁과 실수 방지 방법도 포함되어 있습니다.",
