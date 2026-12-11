@@ -1,5 +1,21 @@
 [
   {
+    "slug": "postgresql에서-발생하는-데드락-문제-해결-방법",
+    "title": "PostgreSQL에서 발생하는 데드락 문제 해결 방법",
+    "description": "PostgreSQL에서 발생하는 데드락 문제를 이해하고 해결하는 방법을 알아봅니다. 증상, 원인, 해결 절차를 포함하여 재발 방지 체크리스트도 제공합니다.",
+    "date": "2026-12-11",
+    "tags": [
+      "#Database",
+      "#PostgreSQL",
+      "#Deadlock",
+      "#SQL",
+      "#DevOps"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/postgresql에서-발생하는-데드락-문제-해결-방법.md"
+  },
+  {
     "slug": "crontab-실행-안됨-원인과-해결-방법",
     "title": "crontab 실행 안됨: 원인과 해결 방법",
     "description": "crontab이 실행되지 않는 문제의 원인과 해결 방법을 알아보세요. 환경 변수 설정 및 로그 확인 방법까지 자세히 설명합니다.",
