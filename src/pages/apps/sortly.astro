@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const storeUrl = "https://apps.microsoft.com/detail/9nvc2q1z7361?hl=ko-KR&gl=KR&cid=github_pages_sortly";
-const guideUrl = "/blog/sortly-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%ED%8F%B4%EB%8D%94-%EC%9E%90%EB%8F%99-%EC%A0%95%EB%A6%AC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%99%84%EB%B2%BD-%EA%B0%80%EC%9D%B4%EB%93%9C";
+const guideUrl = "/blog/sortly-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%ED%8F%B4%EB%8D%94-%EC%9E%90%EB%8F%99-%EC%A0%95%EB%A6%AC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%99%84%EB%B2%BD-%EA%B0%80%EC%9D%B4%EB%93%9C/";
 const screenshots = "/images/apps/sortly";
 
 const faqs = [
@@ -31,7 +31,7 @@ const softwareSchema = {
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Windows 10, Windows 11",
   description: "다운로드 폴더와 작업 폴더를 미리보기, 규칙, 중복 검사, 되돌리기로 안전하게 정리하는 Windows 파일 자동화 앱입니다.",
-  url: "https://choidz.github.io/apps/sortly",
+  url: "https://choidz.github.io/apps/sortly/",
   downloadUrl: storeUrl,
   inLanguage: ["ko", "en"],
   offers: {
@@ -54,15 +54,17 @@ const softwareSchema = {
   title="Sortly | Windows 파일 자동 정리"
   description="다운로드 폴더를 미리 확인하고 안전하게 자동 정리하세요. 규칙, 중복 검사, 한 번에 되돌리기와 Pro 자동화를 지원합니다."
   image="/images/apps/sortly/og-sortly.png"
-  canonical="/apps/sortly"
+  canonical="/apps/sortly/"
   hideHeader={true}
 >
+  <link slot="head" rel="alternate" hreflang="ko" href="https://choidz.github.io/apps/sortly/" />
+  <link slot="head" rel="alternate" hreflang="en" href="https://choidz.github.io/apps/sortly/en/" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
 
   <div class="sortly-page">
     <header class="product-header">
       <div class="product-nav">
-        <a class="product-brand" href="/apps/sortly" aria-label="Sortly 홈">
+        <a class="product-brand" href="/apps/sortly/" aria-label="Sortly 홈">
           <img src="/images/apps/sortly/icon-128.png" width="38" height="38" alt="" />
           <span>Sortly</span>
         </a>
@@ -70,7 +72,7 @@ const softwareSchema = {
           <a href="#features">기능</a>
           <a href="#safety">안전</a>
           <a href="#plans">플랜</a>
-          <a href="/apps/sortly/en" lang="en">English</a>
+          <a href="/apps/sortly/en/" lang="en">English</a>
           <a class="nav-cta" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="nav">무료 설치</a>
         </nav>
       </div>
@@ -286,7 +288,7 @@ const softwareSchema = {
         <div class="footer-brand"><img src="/images/apps/sortly/icon-128.png" width="32" height="32" alt="" /><strong>Sortly</strong><span>Windows 파일 자동 정리</span></div>
         <nav aria-label="Sortly 관련 링크">
           <a href={guideUrl}>사용 가이드</a>
-          <a href="/apps/sortly/support">고객지원</a>
+          <a href="/apps/sortly/support/">고객지원</a>
           <a href="/privacy-policy/sortly.html">개인정보 처리방침</a>
           <a href="/privacy-policy/sortly-terms.html">이용약관</a>
           <a href="/">개발 블로그</a>

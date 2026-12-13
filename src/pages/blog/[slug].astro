@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
-import { formatDate, getPostUrl, getRelatedPosts, sortPosts } from "../../lib/posts.js";
+import { formatDate, getPostImage, getPostUrl, getRelatedPosts, sortPosts } from "../../lib/posts.js";
 import { getPostCategories } from "../../lib/categories.js";
 import "../../styles/korean-blog.css";
 
 export async function getStaticPaths() {
   const modules = import.meta.glob("../../content/blog/*.md", { eager: true });
-  const posts = sortPosts(Object.values(modules));
+  const posts = sortPosts(Object.values(modules).filter(post => !post.frontmatter.draft));
   return posts.map(post => ({
     params: { slug: post.frontmatter.slug },
     props: { post, related: getRelatedPosts(post, posts).map(p => p.frontmatter) }
@@ -18,24 +18,29 @@ const { Content } = post;
 const { title, description, date, tags, slug, readingMinutes } = post.frontmatter;
 const headings = post.getHeadings().filter(h => h.depth === 2);
 const canonical = getPostUrl(slug);
+const url = new URL(canonical, Astro.site).href;
+const image = getPostImage(post) || "/images/og-notes.png";
 const category = getPostCategories(post)[0];
 const jsonLd = {
   "@context": "https://schema.org", "@type": "BlogPosting",
   headline: title, description, datePublished: date, dateModified: date,
-  inLanguage: "ko", url: "https://choidz.github.io" + canonical,
-  author: { "@type": "Person", name: "최성현" },
+  inLanguage: "ko", url, mainEntityOfPage: url,
+  image: new URL(image, Astro.site).href, keywords: tags, articleSection: category,
+  author: { "@type": "Person", name: "최성현", url: "https://github.com/choidz" },
   publisher: { "@type": "Person", name: "최성현" }
 };
 ---
-<BaseLayout title={title + " | CHOIOKI.DEV"} description={description} canonical={canonical} type="article" pageClass="journal">
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<BaseLayout title={title + " | CHOIOKI.DEV"} description={description} canonical={canonical} image={image} type="article" pageClass="journal">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+  <meta slot="head" name="author" content="최성현" />
   <main class:list={["width", "reading", { single: headings.length < 2 }]}>
     <article>
-      <a class="back" href="/">← 전체 글</a>
+      <a class="back" href="/blog/">← 전체 글 목록</a>
       <header>
         <div class="details">
           <a href={category ? "/?category=" + category.toLowerCase() : "/"}>{category || "Engineering"}</a>
           <time datetime={date}>{formatDate(date)}</time>
+          <span>최성현</span>
           <span class="minutes"><Icon name="clock" size={14}/>{readingMinutes}분</span>
         </div>
         <h1>{title}</h1>
