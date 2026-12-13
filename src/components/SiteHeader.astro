@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+const portfolio = Astro.url.pathname.startsWith("/portfolio");
+---
+<header class="mast">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="CHOI.DEV 홈">
+      <svg width="33" height="29" viewBox="0 0 33 29" aria-hidden="true">
+        <rect width="33" height="29" rx="7" fill="#2762ed"/>
+        <path d="M7 8h3v3h3v3h3v2h-3v3h-3v3H7v-4h3v-2h2v-2h-2v-2H7ZM17 19h9v3h-9z" fill="white"/>
+      </svg>
+      CHOI<span>.</span>DEV
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="/" aria-current={!portfolio ? "page" : undefined}>블로그</a>
+      <a href="/portfolio/" aria-current={portfolio ? "page" : undefined}>포트폴리오</a>
+      <i></i>
+      <a href="https://github.com/choidz" target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" size={21}/></a>
+      {!portfolio && <a href="/rss.xml" aria-label="RSS 구독"><Icon name="rss" size={21}/></a>}
+    </nav>
+  </div>
+</header>
+<style>
+  .mast { background:white; border-bottom:1px solid #e8ecf3; color:#15213a; }
+  .wrap, .brand, nav, nav a { display:flex; align-items:center }
+  .wrap { width:min(1110px, 92%); height:72px; margin:auto; justify-content:space-between }
+  .brand { font-size:22px; font-weight:900; letter-spacing:-1.1px; line-height:1 }
+  .brand svg { margin-right:10px }
+  .brand span, nav a:hover, nav a[aria-current] { color:#245ee5 }
+  nav { height:100%; gap:26px; font-size:15px; font-weight:650; color:#354259 }
+  nav a { height:100%; position:relative }
+  nav a[aria-current]::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:#2762ed }
+  i { height:17px; width:1px; background:#dde2ed }
+  @media(max-width:620px){
+    .wrap { height:60px; width:90% }
+    .brand { font-size:18px }
+    .brand svg { width:26px; margin-right:6px }
+    nav { gap:16px; font-size:14px }
+    i, a[href="/rss.xml"] { display:none }
+  }
+  @media(max-width:360px){nav{gap:11px} nav a[aria-label="GitHub"]{display:none}}
+</style>

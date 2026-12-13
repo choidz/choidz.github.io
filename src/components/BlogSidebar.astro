@@ -1,22 +1,26 @@
 ---
-import { formatDate, getPostUrl } from "../lib/posts.js";
 import { getCategorySummary } from "../lib/categories.js";
-const { posts = [], activeSlug = "" } = Astro.props;
-const categories = getCategorySummary(posts);
-const recentPosts = posts.filter((post) => post.frontmatter.slug !== activeSlug).slice(0, 5);
+import Icon from "./Icon.astro";
+const { posts } = Astro.props;
+const categories = [["전체 글", posts.length], ...getCategorySummary(posts)].map(([name, count], index) => ({
+  name, count, value: index ? name.toLowerCase() : ""
+}));
 ---
-<aside class="kblog-sidebar" aria-label="블로그 사이드바">
-  <form class="kblog-search" action="/" method="get"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><label class="sr-only" for="kblog-search">블로그 검색</label><input id="kblog-search" name="q" type="search" placeholder="글 검색" /></form>
-  <section class="kblog-side-section">
-    <div class="kblog-side-title"><h2>카테고리</h2><span>{posts.length}</span></div>
-    <div class="kblog-categories">
-      {activeSlug ? <a class="active" href="/#articles">전체 글 <b>{posts.length}</b></a> : <button class="active" type="button" data-category="">전체 글 <b>{posts.length}</b></button>}
-      {categories.map(([tag, count]) => activeSlug ? <a href={`/?category=${encodeURIComponent(tag.toLowerCase())}#articles`}>{tag} <b>{count}</b></a> : <button type="button" data-category={tag.toLowerCase()}>{tag} <b>{count}</b></button>)}
-    </div>
-  </section>
-  <section class="kblog-side-section kblog-recent">
-    <div class="kblog-side-title"><h2>최근 글</h2><a href="/#articles">더보기</a></div>
-    <ol>{recentPosts.map((post, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><a href={getPostUrl(post.frontmatter.slug)}><strong>{post.frontmatter.title}</strong><time datetime={post.frontmatter.date}>{formatDate(post.frontmatter.date)}</time></a></li>)}</ol>
-  </section>
-  <footer class="kblog-side-footer">© CHOI.DEV<br />Built with Astro & GitHub Pages</footer>
+<aside class="filters">
+  <form action="/" role="search" class="find">
+    <Icon name="ElasticSearch" size={20}/>
+    <input id="search" type="search" name="q" aria-label="글 검색" placeholder="글 검색" />
+    <kbd>/</kbd>
+  </form>
+  <nav aria-label="카테고리">
+    <h2>카테고리</h2>
+    {categories.map(({name, value, count}) =>
+      <a href={value ? "/?category=" + value : "/"} data-category={value}>
+        <Icon name={value ? name : "grid"} size={17}/>{name}<span>{count}</span>
+      </a>
+    )}
+  </nav>
+  <select id="category" aria-label="카테고리">
+    {categories.map(({name, value, count}) => <option value={value} data-label={name}>{name} ({count})</option>)}
+  </select>
 </aside>

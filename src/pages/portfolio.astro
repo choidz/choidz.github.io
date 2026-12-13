@@ -1,35 +1,139 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/korean-blog.css";
+const projects = [
+  {
+    title: "Sortly",
+    subtitle: "Windows 파일 정리 앱",
+    image: "/images/apps/sortly/01-main-free.png",
+    alt: "Sortly 파일 정리 앱의 기본 화면",
+    description: "다운로드 폴더를 자동으로 정리할 때 가장 불안한 건 파일이 어디로 갔는지 모르는 순간입니다. 이동할 파일과 목적지를 먼저 보여주고, 잘못 정리했을 때는 작업 단위로 되돌릴 수 있게 만들었습니다.",
+    links: [
+      ["제품 소개", "/apps/sortly/"],
+      ["Microsoft Store", "https://apps.microsoft.com/detail/9nvc2q1z7361"]
+    ]
+  },
+  {
+    title: "Clarity Deck",
+    subtitle: "개발 프로젝트 런처",
+    image: "/images/posts/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드-00-b8ce3a02.png",
+    alt: "Clarity Deck의 프로젝트별 실행 메뉴와 대시보드",
+    description: "프로젝트를 바꿀 때마다 폴더를 찾고 개발 서버를 띄우는 과정을 줄이고 싶었습니다. Electron으로 프로젝트별 편집기와 터미널을 열고, 자주 쓰는 스크립트를 바로 실행할 수 있는 런처를 만들었습니다.",
+    links: [
+      ["개발 기록", "/blog/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드"],
+      ["Microsoft Store", "https://apps.microsoft.com/detail/9n5spx4psrzj"]
+    ]
+  },
+  {
+    title: "my-code-docs",
+    subtitle: "프로젝트 코드 분석기",
+    description: "ZIP 파일을 분석해 의존성 그래프와 리포트를 보여주는 도구입니다. 분석 유형이 늘면서 여러 컴포넌트에 중복된 상태 처리 코드를 Zustand 스토어로 모으고, 각 화면은 필요한 데이터만 구독하도록 설계했습니다.",
+    links: [["상태 관리 설계 과정", "/blog/zustand로-데이터-상태-관리하기-코드-분석기-사례"]]
+  }
+];
 ---
-
-<BaseLayout
-  title="Portfolio | CHOI.DEV"
-  description="최성현의 프로젝트와 기술 경험을 간단히 정리한 포트폴리오입니다."
-  canonical="/portfolio"
->
-  <main class="portfolio-page">
-    <section class="portfolio-hero">
-      <p class="eyebrow">Portfolio</p>
-      <h1>데이터 흐름과 사용자 화면을 함께 설계합니다.</h1>
-      <p>
-        Java, SQL, ExtJS, React, Flutter 기반으로 업무 화면과 데이터 처리 흐름을 구현해왔습니다.
-        블로그에는 이 과정에서 배운 운영과 개발 기록을 남깁니다.
-      </p>
+<BaseLayout title="최성현 | 개발자 포트폴리오" description="최성현의 업무 시스템 개발 경험과 직접 만든 파일 정리 앱, 프로젝트 런처, 코드 분석기를 소개합니다." image="/images/og-portfolio.png" pageClass="folio" canonical="/portfolio/">
+  <main class="width">
+    <header class="intro">
+      <div>
+        <span class="label">DEVELOPER PORTFOLIO</span>
+        <h1>최성현<span>.</span></h1>
+        <p>업무에 필요한 화면과 데이터 처리 로직을 개발합니다.<br/>반복하는 일이 생기면 직접 도구를 만들어 해결합니다.</p>
+        <nav>
+          <a href="#projects">프로젝트 보기 <Icon name="down" size={16}/></a>
+          <a href="https://github.com/choidz" target="_blank" rel="noreferrer"><Icon name="github"/> GitHub</a>
+        </nav>
+      </div>
+      <img src="/projects.svg" width="390" height="271" alt=""/>
+    </header>
+    <section id="projects">
+      <h2>대표 프로젝트</h2>
+      {projects.map(({title,subtitle,image,alt,description,links},index) =>
+        <article>
+          <div class="preview">
+            {image ? <img src={image} alt={alt} loading={index ? "lazy" : "eager"}/> :
+              <div class="diagram" aria-label="분석 결과 처리 구조">
+                <span>ZIP 파일 분석</span><i></i>
+                <strong>Zustand 스토어</strong><i></i>
+                <div><span>의존성 그래프</span><span>분석 리포트</span></div>
+              </div>
+            }
+          </div>
+          <div class="copy">
+            <span class="label">0{index + 1} &nbsp; / &nbsp; {subtitle}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <nav aria-label={title + " 관련 링크"}>
+              {links.map(([name,href]) => {
+                const external = href.startsWith("https:");
+                return <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>{name}<Icon name={external ? "external" : "arrow"} size={16}/></a>
+              })}
+            </nav>
+          </div>
+        </article>
+      )}
     </section>
-
-    <section class="portfolio-grid" aria-label="핵심 역량">
-      <article>
-        <h2>Backend & Data</h2>
-        <p>MSSQL, MySQL, Java 기반의 업무 로직, 스키마, 배치 흐름을 설계하고 개선합니다.</p>
-      </article>
-      <article>
-        <h2>Frontend</h2>
-        <p>ExtJS, React, Flutter로 반복 업무에 필요한 화면과 도구를 빠르게 구현합니다.</p>
-      </article>
-      <article>
-        <h2>Operations</h2>
-        <p>Linux, 배포, 모니터링, 메시지 큐 등 서비스를 운영하며 만나는 문제를 정리합니다.</p>
-      </article>
+    <section class="skills">
+      <h2>기술 경험</h2>
+      <dl>
+        <dt>백엔드 · 데이터</dt><dd>Java, MSSQL, MySQL로 업무 로직과 데이터베이스 스키마, 배치 처리 흐름을 설계합니다.</dd>
+        <dt>화면 개발</dt><dd>ExtJS, React, Flutter로 업무 화면을 만들고 사용자가 데이터를 조회하고 처리하는 흐름을 구현합니다.</dd>
+        <dt>운영 · 자동화</dt><dd>Linux 서버 운영과 모니터링 경험을 기록하고, GitHub Actions로 블로그 글 수집과 배포를 자동화했습니다.</dd>
+      </dl>
     </section>
   </main>
+  <footer class="base width"><a href="/">← 기술 블로그</a><a href="https://github.com/choidz">GitHub <Icon name="external" size={16}/></a></footer>
 </BaseLayout>
+<style>
+  .folio .width { max-width: 1020px }
+  .intro { display: flex; align-items: center; justify-content: space-between; padding: 78px 0 90px }
+  .label { font-size: 14px; font-weight: 700; color: var(--blue) }
+  .intro .label { font-size: 13px; letter-spacing: .14em }
+  .intro img { width: 40%; height: auto; background: radial-gradient(#d7e6ff 1px, transparent 1.5px) center / 15px 15px }
+  .intro h1 { font-size: clamp(54px, 6.2vw, 78px); margin: 10px 0 18px; font-weight: 800; line-height: 1.12; letter-spacing: -.055em }
+  h1 span, .copy a { color: var(--blue) }
+  .intro p { color: var(--text); font-size: clamp(17px, 1.7vw, 21px); line-height: 1.65; font-weight: 500 }
+  nav, nav a { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+  nav { margin-top: 24px; gap: 16px }
+  nav a { font-size: 15px; font-weight: 650 }
+  .intro nav a { padding: 10px 17px; border: 1px solid var(--line); border-radius: 9px }
+  .intro nav a:first-child { color: white; background: var(--blue); border-color: var(--blue) }
+  .intro nav a:hover { box-shadow: 0 3px 12px #1f458622 }
+  h2 { font-size: 28px; padding-bottom: 15px; border-bottom: 2px solid var(--ink); letter-spacing: -.035em }
+  article { display: grid; grid-template-columns: 48% 1fr; gap: 5%; align-items: center; padding: 42px 0; border-bottom: 1px solid var(--line) }
+  #projects { scroll-margin-top: 30px }
+  .preview { background: #eaf2ff; border-radius: 16px; padding: 7%; display: grid; place-items: center; aspect-ratio: 1.56 }
+  article:nth-of-type(2) .preview { background: #eeedfc }
+  .preview img { border-radius: 7px; box-shadow: 0 8px 22px #24396726; max-height: 260px }
+  .copy h3 { margin: 6px 0 14px; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.2; letter-spacing: -.035em }
+  .copy p, dd { color: var(--text); font-size: 17px; line-height: 1.75 }
+  .copy a:hover { text-decoration: underline; text-underline-offset: 4px }
+  .diagram { display: grid; justify-items: center; font-size: 14px; font-weight: 600 }
+  .diagram :is(strong,span) { padding: 7px 15px; background: white; border: 1px solid #ccdafa; border-radius: 7px }
+  .diagram strong { color: white; background: var(--blue); padding-inline: 26px }
+  .diagram i { height: 24px; width: 2px; background: #8faff4 }
+  .diagram div { display: flex; gap: 14px; position: relative }
+  .diagram div::before { content: ""; position: absolute; top: -12px; left: 25%; width: 50%; height: 10px; border: 2px solid #8faff4; border-bottom: none }
+  .diagram i:last-of-type { height: 12px; margin-bottom: 12px }
+  .skills { padding: 56px 0 72px }
+  dl { display: grid; grid-template-columns: 180px 1fr; margin-top: 32px; gap: 18px }
+  dt { font-weight: 700; font-size: 17px }
+  dd { margin: 0 }
+  @media(max-width: 760px) {
+    .intro { padding: 44px 0 52px; position: relative }
+    .intro img { position: absolute; right: 0; top: 42px; width: 32%; max-width: 142px }
+    .intro p { margin-top: 32px; font-size: 16px }
+    .intro .label { font-size: 11px }
+    .intro h1 { font-size: 46px }
+    .intro nav { gap: 10px }
+    h2 { font-size: 23px }
+    article { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 34px }
+    .copy p, dd { font-size: 16px }
+    .copy nav { margin-top: 16px }
+    dl { grid-template-columns: 1fr; gap: 4px; margin-top: 8px }
+    dt { margin-top: 15px }
+    .diagram { font-size: 12px }
+    .diagram :is(span,strong) { padding: 6px 10px }
+  }
+</style>

@@ -1,25 +1,102 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogSidebar from "../../components/BlogSidebar.astro";
-import { formatDate, getPostUrl, sortPosts } from "../../lib/posts.js";
+import Icon from "../../components/Icon.astro";
+import { formatDate, getPostUrl, getRelatedPosts, sortPosts } from "../../lib/posts.js";
 import { getPostCategories } from "../../lib/categories.js";
 import "../../styles/korean-blog.css";
+
 export async function getStaticPaths() {
-  const modules = import.meta.glob("../../content/blog/*.md", { eager: true }); const posts = sortPosts(Object.values(modules));
-  return posts.map((post) => ({ params: { slug: post.frontmatter.slug }, props: { post, posts } }));
+  const modules = import.meta.glob("../../content/blog/*.md", { eager: true });
+  const posts = sortPosts(Object.values(modules));
+  return posts.map(post => ({
+    params: { slug: post.frontmatter.slug },
+    props: { post, related: getRelatedPosts(post, posts).map(p => p.frontmatter) }
+  }));
 }
-const { post, posts } = Astro.props; const { Content } = post; const canonical = getPostUrl(post.frontmatter.slug); const tags = post.frontmatter.tags ?? []; const category = getPostCategories(post)[0] ?? "Engineering";
-const jsonLd = { "@context":"https://schema.org", "@type":"BlogPosting", headline:post.frontmatter.title, description:post.frontmatter.description, datePublished:post.frontmatter.date, dateModified:post.frontmatter.date, inLanguage:"ko", url:`https://choidz.github.io${canonical}`, author:{ "@type":"Person", name:"Choi Seonghyeon" }, publisher:{ "@type":"Person", name:"Choi Seonghyeon" } };
+const { post, related } = Astro.props;
+const { Content } = post;
+const { title, description, date, tags, slug, readingMinutes } = post.frontmatter;
+const headings = post.getHeadings().filter(h => h.depth === 2);
+const canonical = getPostUrl(slug);
+const category = getPostCategories(post)[0];
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "BlogPosting",
+  headline: title, description, datePublished: date, dateModified: date,
+  inLanguage: "ko", url: "https://choidz.github.io" + canonical,
+  author: { "@type": "Person", name: "최성현" },
+  publisher: { "@type": "Person", name: "최성현" }
+};
 ---
-<BaseLayout title={`${post.frontmatter.title} | CHOI.DEV`} description={post.frontmatter.description} canonical={canonical} type="article" pageClass="korean-blog-page">
+<BaseLayout title={title + " | CHOI.DEV"} description={description} canonical={canonical} type="article" pageClass="journal">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <main class="kblog-shell kblog-article-shell">
-    <BlogSidebar posts={posts} activeSlug={post.frontmatter.slug} />
-    <article class="kblog-article">
-      <a class="kblog-back" href="/">← 전체 글로 돌아가기</a>
-      <header class="kblog-article-header"><div class="kblog-article-meta"><span>{category}</span><time datetime={post.frontmatter.date}>{formatDate(post.frontmatter.date)}</time></div><h1>{post.frontmatter.title}</h1><p>{post.frontmatter.description}</p>{tags.length > 0 && <div class="kblog-article-tags">{tags.map((tag) => <span>#{tag}</span>)}</div>}</header>
-      <div class="kblog-prose"><Content /></div>
-      <footer class="kblog-article-footer"><strong>끝까지 읽어주셔서 감사합니다.</strong><p>잘못된 내용이나 궁금한 점은 GitHub에서 편하게 알려주세요.</p><a href="https://github.com/choidz/choidz.github.io" target="_blank" rel="noreferrer">GitHub에서 의견 남기기 ↗</a></footer>
+  <main class:list={["width", "reading", { single: headings.length < 2 }]}>
+    <article>
+      <a class="back" href="/">← 전체 글</a>
+      <header>
+        <div class="details">
+          <a href={category ? "/?category=" + category.toLowerCase() : "/"}>{category || "Engineering"}</a>
+          <time datetime={date}>{formatDate(date)}</time>
+          <span class="minutes"><Icon name="clock" size={14}/>{readingMinutes}분</span>
+        </div>
+        <h1>{title}</h1>
+        <div class="keywords">{tags.map(tag => <span>#{tag}</span>)}</div>
+      </header>
+      {headings.length >= 2 && <details class="mobile-outline">
+        <summary>목차</summary>
+        {headings.map(h => <a href={"#" + h.slug}>{h.text}</a>)}
+      </details>}
+      <div class="prose"><Content /></div>
+      {related.length > 0 && <section class="related">
+        <h2>함께 읽을 글</h2>
+        {related.map(item => <a href={getPostUrl(item.slug)}>{item.title}<Icon name="arrow"/></a>)}
+      </section>}
     </article>
+    {headings.length >= 2 && <aside>
+      <nav aria-label="목차">
+        <strong>목차</strong>
+        {headings.map(h => <a href={"#" + h.slug}>{h.text}</a>)}
+      </nav>
+    </aside>}
   </main>
+  <footer class="width base"><a href="/">← 전체 글</a><a href="https://github.com/choidz/choidz.github.io" rel="noreferrer" target="_blank">GitHub <Icon name="external"/></a></footer>
 </BaseLayout>
+<style>
+  .reading { display: grid; grid-template-columns: minmax(0, 760px) 230px; justify-content: space-between; gap: 6%; padding: 46px 0 74px }
+  .single { display: block; max-width: 760px }
+  .reading header { padding: 42px 0 30px; border-bottom: 1px solid var(--line) }
+  .reading h1 { margin: 15px 0 22px; font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -.045em; line-height: 1.3 }
+  .back, aside a { font-size: 15px; color: var(--text) }
+  aside { padding-top: 76px }
+  aside nav { position: sticky; top: 44px; border-left: 1px solid var(--line); padding-left: 22px; max-height: 80vh; overflow: auto }
+  .mobile-outline { display: none; padding: 14px 18px; background: #f4f8ff; margin: 20px 0; border-radius: 8px }
+  summary { font-weight: 650; cursor: pointer }
+  aside a, .mobile-outline a { display: block; margin-top: 12px; line-height: 1.5 }
+  .reading a:hover { color: var(--blue) }
+  .prose { padding-top: 22px; color: #303d53; font-size: 18px; line-height: 1.88 }
+  .prose :global(p) { margin: 1.1em 0 }
+  .prose :global(:is(h1,h2,h3,h4)) { margin: 2.1em 0 .6em; line-height: 1.45; letter-spacing: -.035em; color: var(--ink); scroll-margin-top: 30px }
+  .prose :global(> :first-child) { margin-top: 0 }
+  .prose :global(> hr:first-child) { display: none }
+  .prose :global(a) { color: var(--blue); text-decoration: underline; text-underline-offset: 4px }
+  .prose :global(img) { margin: 28px auto; height: auto; border-radius: 8px }
+  .prose :global(blockquote) { margin: 26px 0; padding: 16px 20px; background: #f4f8ff; border-left: 3px solid var(--blue) }
+  .prose :global(blockquote p) { margin: 0 }
+  .prose :global(code) { border-radius: 5px; background: #edf3fc; color: #244daa; font-size: .88em; padding: .12em .28em }
+  .prose :global(pre) { overflow: auto; padding: 20px; border-radius: 10px; line-height: 1.65; font-size: 16px; letter-spacing: normal }
+  .prose :global(pre code) { padding: 0; background: none; color: inherit }
+  .prose :global(hr) { margin: 40px 0; border: 0; border-top: 1px solid var(--line) }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: .91em }
+  .prose :global(:is(td,th)) { border: 1px solid #d4deed; padding: 8px 14px; min-width: 90px }
+  .prose :global(th) { background: #f4f7fd }
+  .related { margin-top: 72px; border-top: 1px solid var(--line); padding-top: 30px }
+  .related h2 { font-size: 21px; margin-bottom: 12px }
+  .related a { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 10px 0; color: var(--text) }
+  .related :global(svg) { flex-shrink: 0 }
+  @media (max-width: 940px) {
+    .reading { display: block; max-width: 760px; padding-top: 24px }
+    .reading header { padding: 28px 0 22px }
+    aside { display: none }
+    .mobile-outline { display: block }
+    .prose { font-size: 16.5px }
+  }
+</style>

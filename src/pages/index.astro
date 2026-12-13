@@ -1,46 +1,128 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogSidebar from "../components/BlogSidebar.astro";
-import { formatDate, getPostUrl, sortPosts } from "../lib/posts.js";
+import Icon from "../components/Icon.astro";
+import { getPostUrl, sortPosts } from "../lib/posts.js";
 import { getPostCategories } from "../lib/categories.js";
 import "../styles/korean-blog.css";
-const postModules = import.meta.glob("../content/blog/*.md", { eager: true });
-const posts = sortPosts(Object.values(postModules));
-function raw(post) { return typeof post.rawContent === "function" ? post.rawContent() : post.rawContent ?? post.body ?? ""; }
-function image(post) { return post.frontmatter.image ?? raw(post).match(/!\[[^\]]*\]\((\/images\/posts\/[^)\s]+)\)/)?.[1] ?? ""; }
+const modules = import.meta.glob("../content/blog/*.md", { eager: true });
+const posts = sortPosts(Object.values(modules));
 ---
-<BaseLayout title="CHOI.DEV — Engineering Notes" description="운영, 자동화, Linux와 모니터링 경험을 기록하는 개발 블로그입니다." pageClass="korean-blog-page">
-  <main class="kblog-shell">
-    <BlogSidebar posts={posts} />
-    <section class="kblog-main" id="articles">
-      <div class="kblog-list-head"><h2>전체 글</h2><p id="kblog-result">최신순으로 {posts.length}개의 글</p></div>
-      <div class="kblog-post-list">
-        {posts.map((post, index) => {
-          const thumb = image(post); const postCategories = getPostCategories(post); const category = postCategories[0] ?? "Engineering";
-          return <article class="kblog-post" data-post data-tags={`${postCategories.join(" ")} ${(post.frontmatter.tags ?? []).join(" ")}`.toLowerCase()} data-search={`${post.frontmatter.title} ${post.frontmatter.description}`.toLowerCase()} data-index={index}>
-            <a href={getPostUrl(post.frontmatter.slug)}><div class="kblog-post-copy"><div class="kblog-post-meta"><span>{category}</span><time datetime={post.frontmatter.date}>{formatDate(post.frontmatter.date)}</time></div><h3>{post.frontmatter.title}</h3><p>{post.frontmatter.description}</p><div class="kblog-post-tags">{(post.frontmatter.tags ?? []).slice(0, 3).map((tag) => <span>#{tag}</span>)}</div></div>{thumb && <img class="kblog-post-thumb" src={thumb} alt="" loading="lazy" />}</a>
-          </article>;
-        })}
+<BaseLayout title="CHOI.DEV — Engineering Notes" pageClass="journal">
+  <main>
+    <header class="sky">
+      <div class="width">
+        <div>
+          <h1>Engineering Notes<span>.</span></h1>
+          <p>개발과 운영 과정에서 만난 문제와 해결 방법을 기록합니다.</p>
+        </div>
+        <img src="/desk.svg" width="466" height="194" alt="" />
       </div>
-      <button class="kblog-more" id="kblog-more" type="button">글 더보기 <span aria-hidden="true">↓</span></button><p class="kblog-empty" id="kblog-empty" hidden>검색 결과가 없습니다.</p>
-    </section>
+    </header>
+    <div class="width archive" id="articles">
+      <BlogSidebar posts={posts} />
+      <section aria-label="글 목록">
+        <header class="list-heading">
+          <h2 aria-live="polite"><span id="heading">전체 글</span> <small id="count">{posts.length}</small></h2>
+          <label class="sort">
+            <select id="sort" aria-label="정렬 기준"><option value="latest">최신순</option><option value="oldest">오래된순</option></select>
+            <Icon name="down" size={16}/>
+          </label>
+        </header>
+        <div id="posts">
+          {posts.map(post => {
+            const {title, description, date, tags, readingMinutes, slug} = post.frontmatter;
+            const categories = getPostCategories(post);
+            const primary = categories[0] || "Engineering";
+            const keywords = tags.filter(tag => ![primary, "DevOps", "Error"].includes(tag)).slice(0,3);
+            return <article class="entry" data-categories={categories.join(" ").toLowerCase()} data-tags={tags.join(" ")}>
+              <a href={getPostUrl(slug)}>
+                <div class="details">
+                  <span>{primary}</span>
+                  <time datetime={date}>{date.replaceAll("-", ". ")}</time>
+                  <span class="minutes"><Icon name="clock" size={14}/>{readingMinutes}분</span>
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                {keywords.length > 0 && <div class="keywords">{keywords.map(tag => <span>#{tag}</span>)}</div>}
+              </a>
+            </article>;
+          })}
+        </div>
+        <div id="empty" hidden>
+          <p>조건에 맞는 글이 없습니다.</p>
+          <a href="/">전체 글 보기</a>
+        </div>
+        <button id="more" type="button" hidden>글 더보기 <Icon name="down"/></button>
+      </section>
+    </div>
   </main>
+  <footer class="width base">© CHOI.DEV <a href="/rss.xml">RSS 구독 <Icon name="rss" size={16}/></a></footer>
   <script>
-    const posts = Array.from(document.querySelectorAll("[data-post]"));
-    const search = document.querySelector("#kblog-search");
-    const categories = Array.from(document.querySelectorAll("[data-category]"));
-    const result = document.querySelector("#kblog-result"); const more = document.querySelector("#kblog-more"); const empty = document.querySelector("#kblog-empty");
-    const params = new URLSearchParams(location.search); let category = params.get("category") || ""; let visibleLimit = 12;
-    if (search && params.get("q")) search.value = params.get("q") || "";
-    categories.forEach((item) => item.classList.toggle("active", (item.dataset.category || "") === category));
-    function render() {
-      const query = (search?.value || "").trim().toLowerCase();
-      const matched = posts.filter((post) => (!category || (post.dataset.tags || "").includes(category)) && (!query || `${post.dataset.search} ${post.dataset.tags}`.includes(query)));
-      posts.forEach((post) => post.hidden = true); matched.slice(0, visibleLimit).forEach((post) => post.hidden = false);
-      if (result) result.textContent = `${matched.length}개의 글을 찾았습니다`; if (more) more.hidden = matched.length <= visibleLimit; if (empty) empty.hidden = matched.length !== 0;
+    const list = document.querySelector<HTMLElement>("#posts")!;
+    const items = Array.from(list.querySelectorAll<HTMLElement>(".entry")).map(el => ({
+      el, categories: el.dataset.categories!.split(" "),
+      search: [el.textContent, el.dataset.tags, el.dataset.categories].join(" ").toLowerCase()
+    }));
+    const input = document.querySelector<HTMLInputElement>("#search")!;
+    const filters = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-category]"));
+    const mobile = document.querySelector<HTMLSelectElement>("#category")!;
+    const sort = document.querySelector<HTMLSelectElement>("#sort")!;
+    const more = document.querySelector<HTMLButtonElement>("#more")!;
+    const params = new URLSearchParams(location.search);
+    const step = 10;
+    let limit = Math.max(step, Math.min(items.length, Math.floor(Number(params.get("limit"))) || step));
+    input.value = params.get("q") || "";
+    mobile.value = (params.get("category") || "").toLowerCase();
+    if (mobile.selectedIndex < 0) mobile.value = "";
+    if (params.get("sort") === "oldest") sort.value = "oldest";
+    function render(reset = true) {
+      if (reset) limit = step;
+      const category = mobile.value;
+      const query = input.value.trim().toLowerCase();
+      const oldest = sort.value === "oldest";
+      filters.forEach(link => {
+        if (link.dataset.category === category) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      const matched = items.filter(item =>
+        (!category || item.categories.includes(category)) && item.search.includes(query)
+      );
+      if (oldest) matched.reverse();
+      list.replaceChildren(...matched.slice(0, limit).map(item => item.el));
+      const name = mobile.selectedOptions[0].dataset.label!;
+      document.querySelector("#heading")!.textContent = query ? (category ? name + " 검색 결과" : "검색 결과") : name;
+      document.querySelector("#count")!.textContent = String(matched.length);
+      document.querySelector<HTMLElement>("#empty")!.hidden = matched.length !== 0;
+      more.hidden = matched.length <= limit;
+      const url = new URL(location.href);
+      for (const [key,value] of Object.entries({
+        category, q: input.value.trim(), sort: oldest ? "oldest" : "", limit: limit > step ? String(limit) : ""
+      })) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(null, "", url);
     }
-    search?.addEventListener("input", () => { visibleLimit = 12; render(); });
-    categories.forEach((button) => button.addEventListener("click", () => { category = button.dataset.category || ""; visibleLimit = 12; categories.forEach((item) => item.classList.toggle("active", item === button)); render(); document.querySelector("#articles")?.scrollIntoView({ behavior:"smooth", block:"start" }); }));
-    more?.addEventListener("click", () => { visibleLimit += 12; render(); }); render();
+    input.addEventListener("input", () => render());
+    input.form!.addEventListener("submit", e => { e.preventDefault(); render(); input.blur(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && event.target !== input) {
+        event.preventDefault();
+        input.focus();
+      }
+    });
+    filters.forEach(link => link.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      mobile.value = link.dataset.category!;
+      render();
+      const archive = document.querySelector("#articles")!;
+      if (archive.getBoundingClientRect().top < 0) archive.scrollIntoView();
+    }));
+    mobile.addEventListener("change", () => render());
+    sort.addEventListener("change", () => render());
+    more.addEventListener("click", () => { limit += step; render(false); });
+    render(false);
   </script>
 </BaseLayout>

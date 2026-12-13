@@ -1,13 +1,14 @@
 ---
 import "../styles/global.css";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import SiteHeader from "../components/SiteHeader.astro";
 
 const {
   title = "CHOI.DEV — Engineering Notes",
   description = "개발과 운영 경험을 기록하는 최성현의 기술 블로그입니다.",
-  image = "/images/og-default.png",
+  image = "/images/og-notes.png",
   canonical = Astro.url.pathname,
   type = "website",
-  showSearch = false,
   hideHeader = false,
   pageClass = "",
 } = Astro.props;
@@ -37,43 +38,18 @@ const imageUrl = new URL(image, siteUrl).toString();
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CHOI.DEV Engineering Notes" />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content="ko_KR" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="CHOI.DEV Engineering Notes" />
+    <meta name="twitter:image:alt" content={title} />
     <slot name="head" />
   </head>
   <body class={pageClass}>
-    {!hideHeader && (
-      <header class="site-header">
-        <div class="site-header-inner">
-          <a class="site-title" href="/">
-            <span class="site-wordmark">CHOI<span>.</span>DEV</span>
-            <small>ENGINEERING NOTES</small>
-          </a>
-          {showSearch && (
-            <div class="header-search">
-              <label>
-                <span class="sr-only">검색</span>
-                <svg aria-hidden="true" viewBox="0 0 16 16">
-                  <path d="M11.25 11.25L14 14" />
-                  <circle cx="7.5" cy="7.5" r="4.75" />
-                </svg>
-                <input id="post-search" type="search" placeholder="키워드로 글을 검색해 보세요" />
-              </label>
-            </div>
-          )}
-          <nav class="site-nav" aria-label="주요 메뉴">
-            <a class="active" href="/">Home</a>
-            <a class="site-nav-cta" href="https://github.com/choidz" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </nav>
-        </div>
-      </header>
-    )}
+    {!hideHeader && <SiteHeader />}
     <slot />
   </body>
 </html>

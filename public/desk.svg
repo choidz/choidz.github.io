@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 88" shape-rendering="crispEdges" fill="#1a3463">
+  <defs>
+    <path id="cloud" d="M0 11h3V8h6V4h4V2h4V0h10v2h4v5h6v3h6v3H0Z"/>
+    <path id="star" d="M0-3h1v2h2v2H1v2H0V1h-2v-2h2Z"/>
+    <path id="row" d="M0 0h7v1H0zm8 0h3v1H8zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7z"/>
+  </defs>
+  <!-- The skyline and sky -->
+  <g fill="#fff">
+    <use href="#cloud" x="18" y="21"/><use href="#cloud" x="148" y="12"/>
+    <use href="#cloud" transform="translate(174 34) scale(.8)"/>
+    <path d="M3 45h7v-4h5v-3h8v3h4v5h9v2H3z"/>
+  </g>
+  <g fill="#b4d1fc">
+    <path d="M18 34h28v2H18zm122-9h43v2h-43zM7 48h13v1H7zm175-4h26v1h-26Z"/>
+    <use href="#star" x="199" y="23"/><use href="#star" x="8" y="25"/>
+  </g>
+  <g fill="#538af3">
+    <use href="#star" x="63" y="14"/><use href="#star" x="148" y="37"/>
+    <use href="#star" x="26" y="55"/><path d="M48 40h2v2h-2zm127-34h2v2h-2zm13 49h2v2h-2zM73 26h2v2h-2Z"/>
+  </g>
+  <path fill="#d6e6ff" d="M9 72h6V62h8v8h4v-9h7V46h6v7h5v9h6v-6h11v-8h11v12h65V53h5v-5h5v10h4V44h6v4h6v10h17v7h9v-5h4v-8h5v15h4v6H9Z"/>
+  <path fill="#aac9fd" d="M17 73h23v3H17zm24 3h135v3H41zm138-3h16v2h-16zm-101 7h67v2H78z"/>
+  <path d="M26 72h159v1H26zm-7 0h5v1h-5zm170 0h5v1h-5z"/>
+  <!-- Stack of reference books -->
+  <path d="M38 65h-2v-7h4v-7h27v7h-2v6h5v8H38Z"/>
+  <path fill="#508af6" d="M41 52h25v5H41zM39 65h30v6H39z"/>
+  <path fill="#fff" d="M46 53h19v3H46zM41 60h22v3H41zM45 66h23v4H45Z"/>
+  <path fill="#a9c9f1" d="M46 55h17v1H46zm-5 7h20v1H41zm4 6h20v1H45z"/>
+  <path fill="#f7ab60" d="M37 59h4v5h-4z"/>
+  <!-- Potted plant -->
+  <path d="M52 45v-5h-5v-2h-3v-3h-2v-6h5v2h3v2h2v-7h3v-3h4v8h-2v5h2v-3h3v-2h6v5h-2v3h-4v2h-6v4z"/>
+  <path fill="#4fbc92" d="M53 35v-8h3v-3h2v6h-2v5zm-2 3h-4v-2h-2v-3h-2v-3h3v2h3v2h2zm7 1v-2h2v-3h3v-2h4v3h-3v2h-3v2z"/>
+  <path d="M46 41h17v5h-2v5H48v-5h-2z"/>
+  <path fill="#fff" d="M47 42h15v3H47zm2 4h11v4H49z"/>
+  <path fill="#9ebbe6" d="M58 42h4v3h-4zm-2 4h4v4h-4z"/>
+  <!-- CRT monitor and disk drive -->
+  <path d="M80 12h3v-2h51v2h3v3h2v38h-2v3h-3v2h-6v3h11v11H77V61h12v-3h-6v-2h-3v-3h-2V15h2Z"/>
+  <path fill="#91b3ef" d="M81 14h3v-2h49v2h3v2h1v36h-2v3h-3v1H84v-2h-3z"/>
+  <path fill="#f8fbff" d="M80 16h2v-2h2v-2h41v2h2v39h-2v2H83v-2h-3Z"/>
+  <path fill="#c4d9fd" d="M82 16h44v36H82zm45-2h7v2h-7z"/>
+  <path d="M85 17h37v2h2v29h-2v2H85v-2h-2V19h2Z"/>
+  <path fill="#2354c9" d="M87 20h33v2h1v24h-2v1H87v-2h-2V22h2Z"/>
+  <path fill="#3274f4" d="M88 22h32v23H87V24h1Z"/>
+  <path fill="#5699ff" d="M88 22h14v2h-9v2h-3v6h-3v-8h1Z"/>
+  <path fill="#fff" d="M94 28h3v2h3v2h3v3h-3v2h-3v2h-3v-3h2v-2h3v-1h-3v-2h-2zm11 9h9v3h-9Z"/>
+  <path fill="#486ca3" d="M129 23h6v1h-6zm0 3h6v1h-6zm0 3h6v1h-6zm0 3h6v1h-6zm0 3h6v1h-6zm0 3h6v1h-6zM84 52h6v1h-6z"/>
+  <path fill="#39b392" d="M119 52h3v2h-3z"/>
+  <path fill="#7198d6" d="M91 58h35v3H91zm-12 5h58v8H79z"/>
+  <path fill="#fff" d="M79 63h48v7H79z"/>
+  <path fill="#c0d4f5" d="M79 68h48v3H79z"/>
+  <path d="M105 65h18v2h-18zm-23 0h4v3h-4zm6 0h2v3h-2zm42 0h5v1h-5zm0 2h5v1h-5z"/>
+  <!-- Keyboard, mouse and coffee -->
+  <path d="M77 69h51v2h2v2h2v2h2v5H71v-5h2v-2h2v-2h2z"/>
+  <path fill="#fff" d="M78 70h49v2h2v2h2v2h1v2H73v-2h1v-2h2v-2h2z"/>
+  <g fill="#648ac4"><use href="#row" x="81" y="71"/><use href="#row" x="80" y="73"/><path d="M78 75h8v1h-8zm10 0h25v1H88zm27 0h11v1h-11zM73 77h59v2H73z"/></g>
+  <path d="M139 66h6v1h2v2h2v6h4v1h2v4h-15v-4h2v-1h6v-5h-2v-2h-7z"/>
+  <path fill="#fff" d="M142 77h11v2h-11z"/>
+  <path d="M156 55h18v3h6v9h-6v3h-2v2h-14v-2h-2zm18 5v5h4v-5z" fill-rule="evenodd"/>
+  <path fill="#ffd296" d="M158 57h14v12h-2v1h-10v-1h-2z"/>
+  <path fill="#f39857" d="M169 57h3v12h-3z"/>
+  <path fill="#fff" d="M160 59h2v7h-2zm2-6v-4h-2v-5h2v4h2v5zm5-2v-4h-2v-6h2v5h2v5z"/>
+</svg>
