@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import "../styles/korean-blog.css";
+import illustration from "./projects.svg?url";
+import preview from "./og-portfolio.png";
 const projects = [
   {
     title: "Sortly",
@@ -33,7 +35,7 @@ const projects = [
   }
 ];
 ---
-<BaseLayout title="최성현 | 개발자 포트폴리오" description="최성현의 업무 시스템 개발 경험과 직접 만든 파일 정리 앱, 프로젝트 런처, 코드 분석기를 소개합니다." image="/images/og-portfolio.png" pageClass="folio" canonical="/portfolio/">
+<BaseLayout title="최성현 | 개발자 포트폴리오" description="최성현의 업무 시스템 개발 경험과 직접 만든 파일 정리 앱, 프로젝트 런처, 코드 분석기를 소개합니다." image={preview.src} pageClass="folio" canonical="/portfolio/">
   <main class="width">
     <header class="intro">
       <div>
@@ -45,7 +47,7 @@ const projects = [
           <a href="https://github.com/choidz" target="_blank" rel="noreferrer"><Icon name="github"/> GitHub</a>
         </nav>
       </div>
-      <img src="/projects.svg" width="390" height="271" alt=""/>
+      <img src={illustration} width="390" height="271" alt=""/>
     </header>
     <section id="projects">
       <h2>대표 프로젝트</h2>

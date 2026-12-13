@@ -1,6 +1,5 @@
 ---
 import Icon from "./Icon.astro";
-const portfolio = Astro.url.pathname.startsWith("/portfolio");
 ---
 <header class="mast">
   <div class="wrap">
@@ -12,8 +11,7 @@ const portfolio = Astro.url.pathname.startsWith("/portfolio");
       CHOI<span>.</span>DEV
     </a>
     <nav aria-label="주요 메뉴">
-      <a href="/" aria-current={!portfolio ? "page" : undefined}>블로그</a>
-      <a href="/portfolio/" aria-current={portfolio ? "page" : undefined}>포트폴리오</a>
+      <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>블로그</a>
       <i></i>
       <a href="https://github.com/choidz" target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" size={21}/></a>
     </nav>
@@ -37,5 +35,5 @@ const portfolio = Astro.url.pathname.startsWith("/portfolio");
     nav { gap:16px; font-size:14px }
     i { display:none }
   }
-  @media(max-width:360px){nav{gap:11px} nav a[aria-label="GitHub"]{display:none}}
+  @media(max-width:360px){nav{gap:11px}}
 </style>
