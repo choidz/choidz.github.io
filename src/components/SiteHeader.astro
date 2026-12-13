@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 const showPortfolio = import.meta.env.DEV && import.meta.env.LOCAL_PORTFOLIO;
-const inPortfolio = Astro.url.pathname.replace(/\/$/, "") === "/portfolio";
+const inPortfolio = /^\/portfolio(?:\/|$)/.test(Astro.url.pathname);
 ---
 <header class="mast">
   <div class="wrap">

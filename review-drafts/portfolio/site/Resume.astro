@@ -1,0 +1,59 @@
+---
+import {contact,github,linkedin,featured,other,experience} from "../projects.mjs";
+---
+<section id="resume" hidden tabindex="-1">
+  <nav><a href="#overview">← 포트폴리오</a><button type="button" onclick="window.print()">인쇄 · PDF 저장</button></nav>
+  <header>
+    <div><span class="label">SOFTWARE DEVELOPER</span><h1>최성현<span>.</span></h1></div>
+    <div>
+      <a href={"mailto:"+contact}>{contact}</a>
+      <a href={github}>github.com/choidz</a>
+      {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">{decodeURI(linkedin).replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>}
+      <a href="https://choidz.github.io/">choidz.github.io</a>
+    </div>
+  </header>
+  <h2>개발 경험</h2>
+  {experience.map(([title,text])=><div class="line"><b>{title}</b><p>{text}</p></div>)}
+  <h2>대표 프로젝트</h2>
+  {featured.map(p=><article>
+    <h3>{p.name} <small>{p.kind}</small></h3>
+    <a href={p.links[0][1]}>{p.links[0][0]} ↗</a>
+    <p>{p.summary}</p>
+    <span>{p.tech.join("  ·  ")}</span>
+  </article>)}
+  <h2>기타 프로젝트</h2>
+  {other.map(p=><div class="line"><b>{p.name}</b><p>{p.summary}</p></div>)}
+</section>
+<style>
+  #resume {max-width:800px;margin:0 auto 50px;outline:none}
+  #resume nav,#resume header {display:flex;justify-content:space-between;width:100%;align-items:center}
+  #resume button {background:var(--blue);color:white;padding:8px 15px;border-radius:8px}
+  #resume header {margin:32px 0;gap:20px;flex-wrap:wrap}
+  #resume h1 {font-size:46px}
+  #resume .label {font-size:12px;letter-spacing:.12em}
+  #resume a {font-size:15px;color:var(--blue)}
+  #resume h2 {font-size:21px;padding-bottom:7px;border-bottom:2px solid var(--ink);margin:26px 0 14px}
+  #resume .line {display:grid;grid-template-columns:115px 1fr;gap:12px;margin:11px 0}
+  #resume p {font-size:16px;line-height:1.55}
+  #resume article {display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;margin-top:18px}
+  #resume article :is(p,span) {grid-column:1/-1}
+  #resume article span,#resume small {font-size:14px;color:#375582}
+  #resume h3 {font-size:20px}
+  @media screen and (max-width:580px){
+    #resume .line,#resume article {grid-template-columns:1fr;gap:5px}
+    #resume .line {margin-bottom:20px}
+    #resume small {display:block;margin:2px 0}
+  }
+  @page {size:A4;margin:14mm 16mm}
+  @media print {
+    :global(body:has(#resume:not([hidden])) :is(.mast,footer,astro-dev-toolbar)), #resume nav {display:none!important}
+    :global(body:has(#resume:not([hidden])) main.width) {width:100%}
+    #resume,#resume header {margin:0}
+    #resume a,#resume article span {font-size:10pt}
+    #resume .line {grid-template-columns:96px 1fr;font-size:11pt;margin:9px 0}
+    #resume h2 {font-size:15pt;margin:23px 0 12px}
+    #resume h3 {font-size:14pt}
+    #resume p {font-size:11pt}
+    #resume article {margin-top:14px}
+  }
+</style>

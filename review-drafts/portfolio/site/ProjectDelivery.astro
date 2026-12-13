@@ -1,0 +1,100 @@
+---
+import { image } from "../projects.mjs";
+import { delivery } from "../delivery.mjs";
+import Icon from "../../../src/components/Icon.astro";
+const {p} = Astro.props;
+const d = delivery[p.slug];
+const [link,url] = p.links[0];
+---
+<section class="operations" id={p.slug+"-infra"} aria-labelledby={p.slug+"-operations"}>
+  <h2 class="rule" id={p.slug+"-operations"}>서비스 작동 방식</h2>
+  <div class="lead">
+    <h3>{d.title}</h3>
+    <p>{d.intro}</p>
+  </div>
+  <div data-walkthrough>
+    <div class="switcher" role="group" aria-label={p.name+" 작동 단계"}>
+      {d.stages.map(([name],index)=><button type="button" aria-pressed={index===0?"true":"false"} aria-controls={p.slug+"-step-"+index}>
+        <span>0{index+1}</span>{name}
+      </button>)}
+    </div>
+    {d.stages.map(([name,position,system,title,body,result],index)=>{
+      const photoIndex = Math.min(position,p.photos.length-1);
+      const photo = p.photos[photoIndex];
+      return <div class="stage" hidden={index!==0} id={p.slug+"-step-"+index} role="region" aria-label={name}>
+        <button class:list={["shot",p.slug,{vertical:photo.phone}]} data-open={p.slug} data-index={photoIndex} aria-label={photo.title+" 크게 보기"}>
+          <img loading="lazy" src={image(photo.file)+".webp"} alt={photo.title}/>
+          <span><Icon name="ElasticSearch" size={16}/></span>
+        </button>
+        <div class="explain">
+          <span class="label">{system}</span>
+          <h3>{title}</h3><p>{body}</p>
+          <div class="result"><strong>사용자 화면</strong><p>{result}</p></div>
+        </div>
+      </div>
+    })}
+  </div>
+  <div class="boundary"><h3>{d.boundary[0]}</h3><p>{d.boundary[1]}</p></div>
+</section>
+<section class="delivery" id={p.slug+"-deploy"} aria-labelledby={p.slug+"-steps"}>
+  <h2 class="rule" id={p.slug+"-steps"}>GitHub에서 사용자 화면까지</h2>
+  <ol>
+    {d.pipeline.map(([title,tech,body])=><li><span class="label">{tech}</span><h3>{title}</h3><p>{body}</p></li>)}
+  </ol>
+  <aside><strong>{d.evidence[0]}</strong><p>{d.evidence[1]}</p></aside>
+  <div class="access">
+    <h3>{p.slug==="clarity"?"출시 당시의 사용 화면":"어디서 사용할 수 있나요?"}</h3>
+    <p>{d.access}</p>
+    <nav><a href={url} target="_blank" rel="noreferrer">{link}<Icon name="external" size={15}/></a><a href={"#"+p.slug+"-screens"}>화면 모아보기 ↓</a></nav>
+  </div>
+</section>
+<style>
+  .operations,.delivery {margin-bottom:72px}
+  .lead,.delivery ol,.delivery aside,.access {max-width:790px;margin:32px auto}
+  .operations h3,.delivery h3 {font-size:21px}
+  .operations p,.delivery p {margin-top:9px}
+  .switcher {display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d5dfef;border-radius:12px;overflow:hidden}
+  .switcher button {padding:13px 4px;color:var(--text);font-size:16px;font-weight:670}
+  .switcher button+button {border-left:1px solid #d5dfef}
+  .switcher span {opacity:.84;font-size:14px;margin-right:9px;font-variant-numeric:tabular-nums}
+  .switcher button:hover {background:#edf4ff}
+  .switcher button[aria-pressed=true] {color:white;background:#1c4076}
+  .switcher button:focus-visible {outline-offset:-4px;outline-color:#68a6ff}
+  .stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%;margin:26px 0}
+  .stage .shot {border-radius:14px;background:#e6effe;display:grid;place-items:center;aspect-ratio:1.4;position:relative;width:100%;cursor:zoom-in}
+  .stage .shot.clarity {background:#efedff}
+  .stage .shot.doto {background:#fff0e8}
+  .stage .shot.vertical {aspect-ratio:1.12}
+  .shot img {position:absolute;max-width:91%;max-height:90%;border-radius:7px;box-shadow:0 7px 18px #1c355521}
+  .shot.vertical img {border-radius:13px}
+  .shot span {position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:34px;height:34px;background:#172e50ef;color:white;border-radius:50%}
+  .explain h3 {margin-top:6px;font-size:23px}
+  .result {border-left:3px solid #b4cef5;padding-left:17px;margin-top:20px}
+  .result strong {color:#1c5186;font-size:15px}
+  .result p,.boundary p,.delivery aside p {font-size:16px;margin-top:4px;line-height:1.65}
+  .boundary {padding:20px 24px;background:#f4f7fc;border-radius:12px}
+  .boundary h3 {font-size:17px}
+  .delivery ol {list-style:none;padding:0}
+  .delivery li {position:relative;padding:0 0 32px 34px}
+  .delivery li::before {content:"";position:absolute;left:1px;top:6px;width:10px;height:10px;background:white;border:3px solid var(--blue);border-radius:50%}
+  .delivery li:not(:last-child)::after {content:"";position:absolute;left:8px;top:22px;bottom:-6px;width:2px;background:#cfdef7}
+  .delivery li:last-child {padding-bottom:0}
+  .delivery li h3 {margin-top:4px}
+  .delivery aside {background:#edf6ff;padding:20px 24px;border-radius:12px;color:#1b4b88}
+  .access {margin-top:44px}
+  .access nav {margin-top:12px}
+  @media(max-width:760px){
+    .operations,.delivery {margin-bottom:46px}
+    .lead,.delivery ol,.delivery aside,.access {margin:24px auto}
+    .operations h3,.delivery h3 {font-size:19px}
+    .switcher button {font-size:14px;line-height:1.4;padding:10px 2px}
+    .switcher span {display:block;font-size:12px;margin:0 0 3px}
+    .stage {grid-template-columns:100%;gap:18px;margin:16px 0 24px}
+    .stage .shot {max-height:330px}
+    .stage .shot.vertical {max-height:360px}
+    .boundary,.delivery aside {padding:16px}
+    .boundary h3 {font-size:16px}
+    .result p,.boundary p,.delivery aside p {font-size:15px}
+    .delivery li {padding-left:26px}
+  }
+</style>

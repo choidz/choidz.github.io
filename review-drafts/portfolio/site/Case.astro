@@ -1,0 +1,52 @@
+---
+import Icon from "../../../src/components/Icon.astro";
+import Cover from "./Cover.astro";
+import NoplDelivery from "./NoplDelivery.astro";
+import ProjectDelivery from "./ProjectDelivery.astro";
+import {projects, image, overview, detailUrl} from "../projects.mjs";
+const { p } = Astro.props;
+const next = projects[(projects.findIndex(project=>project.slug===p.slug)+1)%projects.length];
+const groups = [...new Set(p.photos.map(t=>t.group))];
+---
+<section class="case" id={"case-"+p.slug} hidden={!import.meta.env.DEV} tabindex="-1">
+  <a class="back" href={overview+"#"+p.slug}>← 프로젝트 목록</a>
+  <header class="feature">
+    <div class="copy">
+      <span class="label">{p.platform}{p.release && "　/　"+p.release}</span>
+      <h1>{p.name}</h1>
+      <h3>{p.kind}</h3>
+      <p>{p.summary}</p>
+      <ul class="stack">{p.tech.map(t=><li>{t}</li>)}</ul>
+      <nav>{p.links.map(([title,url])=><a href={url} target="_blank" rel="noreferrer">{title}<Icon name="external" size={15}/></a>)}</nav>
+    </div>
+    <Cover p={p}/>
+  </header>
+  <nav class="jump" aria-label={p.name+" 상세 목차"}>
+    <a href={"#"+p.slug+"-design"}>설계 과제</a>
+    <a href={"#"+p.slug+"-infra"}>{p.slug==="nopl"?"인프라":"작동 방식"}</a>
+    <a href={"#"+p.slug+"-deploy"}>GitHub와 배포</a>
+    <a href={"#"+p.slug+"-screens"}>서비스 화면</a>
+  </nav>
+  <div class="story" id={p.slug+"-design"}>
+    <span class="label">설계 과제</span>
+    <h2>{p.question}</h2><p>{p.problem}</p>
+    <ol class="flow" aria-label={p.slug==="routu"?"알람 조정 예시":"처리 흐름"}>
+      {p.steps.map(([key,value])=><li><strong>{key}</strong>{value}</li>)}
+    </ol>
+    {p.decisions.map(([heading,text],i)=><section class="decision">
+      <span aria-hidden="true">0{i+1}</span><div><h3>{heading}</h3><p>{text}</p></div>
+    </section>)}
+  </div>
+  {p.slug==="nopl" ? <NoplDelivery links={p.links}/> : <ProjectDelivery p={p}/>}
+  <h2 class="rule" id={p.slug+"-screens"}>서비스 화면 <small>{p.photos.length}</small></h2>
+  {groups.map(group=><div class="screens" id={group==="파트너 앱"?"nopl-partner-screens":undefined}>
+    {group && <h3>{group}</h3>}
+    <div class:list={["thumbs",{phones:p.photos.find(t=>t.group===group)?.phone}]}>
+      {p.photos.map((photo,i)=>photo.group===group && <button data-open={p.slug} data-index={i}>
+        <div><img loading="lazy" src={image(photo.file)+".webp"} alt=""/></div>{photo.title}
+      </button>)}
+    </div>
+  </div>)}
+  <p class="note">예시 데이터로 촬영한 화면입니다.{p.photos.some(photo=>photo.phone) && " 모바일 화면은 Flutter 위젯 테스트로 렌더링했습니다."}</p>
+  <nav class="case-end"><a href={overview+"#"+p.slug}>← 목록으로</a><a href={detailUrl(next.slug)}>다음 프로젝트 · {next.name} <Icon name="arrow"/></a></nav>
+</section>

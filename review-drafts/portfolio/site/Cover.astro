@@ -1,0 +1,10 @@
+---
+import Icon from "../../../src/components/Icon.astro";
+import {image} from "../projects.mjs";
+const {p} = Astro.props;
+const covers = p.slug === "nopl" ? [p.photos[0],p.photos.find(photo=>photo.group==="의뢰인 앱"),p.photos.find(photo=>photo.group==="파트너 앱")] : p.photos.slice(0,p.photos[0].phone?2:1);
+---
+<button class={"cover "+p.slug} data-open={p.slug} aria-label={p.name+" 화면 "+p.photos.length+"장 크게 보기"}>
+  {covers.map(photo=><img class:list={{mobile:photo.phone}} src={image(photo.file)+".webp"} alt={photo.title} />)}
+  <span><Icon name="ElasticSearch" size={15}/>{p.photos.length}장</span>
+</button>

@@ -53,3 +53,18 @@ src/content/blog/
 .agent-usage/
 review-drafts/
 docs/
+
+# Track the dev-only portfolio sources and selected, content-addressed screenshots.
+!/review-drafts/
+/review-drafts/*
+!/review-drafts/portfolio/
+/review-drafts/portfolio/*
+!/review-drafts/portfolio/*.mjs
+!/review-drafts/portfolio/portfolio.css
+!/review-drafts/portfolio/site/
+!/review-drafts/portfolio/images/
+/review-drafts/portfolio/images/*
+!/review-drafts/portfolio/images/*-????????????????.png
+!/review-drafts/portfolio/images/*-????????????????.jpg
+!/review-drafts/portfolio/images/*-????????????????.png.webp
+!/review-drafts/portfolio/images/*-????????????????.jpg.webp

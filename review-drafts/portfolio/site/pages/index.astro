@@ -1,0 +1,91 @@
+---
+import Icon from "../../../../src/components/Icon.astro";
+import Shell from "../Shell.astro";
+import Cover from "../Cover.astro";
+import Case from "../Case.astro";
+import Resume from "../Resume.astro";
+import { projects, featured, other, detailUrl, experience, posts, contact, github, linkedin } from "../../projects.mjs";
+const illustration = import.meta.env.DEV ? "/src/drafts/projects.svg" : "projects.svg";
+---
+<Shell galleries={projects}>
+  <div id="overview">
+    <header class="intro">
+      <div>
+        <span class="label">SOFTWARE DEVELOPER</span>
+        <h1>최성현<span>.</span></h1>
+        <p>업무 시스템을 개발하고, 일상의 불편을 앱으로 해결합니다. <br/>웹과 모바일을 연결하고 Windows와 Android 앱을 출시했습니다.</p>
+        <nav>
+          <a href="#projects">프로젝트 보기 <Icon name="down" size={16}/></a>
+          <a href="#resume">이력서</a>
+          <a href={github} target="_blank" rel="noreferrer"><Icon name="github"/> GitHub</a>
+          <a href="#contact">연락하기 <Icon name="arrow" size={16}/></a>
+        </nav>
+      </div>
+      <img src={illustration} width="390" height="271" alt=""/>
+    </header>
+    <section id="projects">
+      <h2 class="rule">대표 프로젝트 <small>03</small></h2>
+      {featured.map((p,i)=><article class="feature" id={p.slug}>
+        <Cover p={p}/>
+        <div class="copy">
+          <span class="label">0{i+1}　/　{p.kind}</span>
+          <h3><a href={detailUrl(p.slug)}>{p.name}</a>{p.release && <small>{p.release}</small>}</h3>
+          <h4>{p.headline}</h4>
+          <p>{p.summary}</p>
+          <ul class="stack">{p.tech.map(t=><li>{t}</li>)}</ul>
+          <nav><a href={detailUrl(p.slug)} aria-label={p.name+" 상세 보기"}>상세 보기 <Icon name="arrow"/></a>
+            <a href={p.links[0][1]} target="_blank" rel="noreferrer">{p.links[0][0]} <Icon name="external" size={15}/></a>
+          </nav>
+        </div>
+      </article>)}
+    </section>
+    <section class="more">
+      <h2 class="rule">기타 프로젝트 <small>02</small></h2>
+      <div class="pair">{other.map(p=><article class="copy" id={p.slug}>
+        <Cover p={p}/>
+        <h3><a href={detailUrl(p.slug)}>{p.name}</a></h3><h4>{p.kind}</h4>
+        <p>{p.summary}</p>
+        <ul class="stack">{p.tech.map(t=><li>{t}</li>)}</ul>
+        <nav><a href={detailUrl(p.slug)} aria-label={p.name+" 상세 보기"}>상세 보기 <Icon name="arrow"/></a>
+          {p.links.map(([title,url])=><a href={url} target="_blank" rel="noreferrer">{title}<Icon name="external" size={15}/></a>)}
+        </nav>
+      </article>)}</div>
+      <p class="note">프로젝트 화면에는 예시 데이터를 사용했습니다. 모바일 화면은 Flutter 위젯 테스트로 렌더링했습니다.</p>
+    </section>
+    <section class="experience" id="experience">
+      <h2 class="rule">개발 경험과 기술</h2>
+      <dl>{experience.map(([key,text])=><div><dt>{key}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    <section class="writing">
+      <h2 class="rule">기술 블로그</h2>
+      {posts.map(post=><a href={post.url} target="_blank" rel="noreferrer"><span>{post.tag}</span>{post.title}<Icon name="external"/></a>)}
+    </section>
+    <section id="contact">
+      <h2>연락처</h2>
+      <nav aria-label="연락처">
+        <a href={"mailto:"+contact}>{contact}<Icon name="external"/></a>
+        <a href={github} target="_blank" rel="noreferrer"><Icon name="github"/>GitHub</a>
+        {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="external"/></a>}
+      </nav>
+    </section>
+  </div>
+  <Resume/>
+  {!import.meta.env.DEV && projects.map(p=><Case p={p}/>)}
+  <script is:inline>
+    const home = document.querySelector("#overview");
+    const cases = [...document.querySelectorAll(".case,#resume")];
+    const originalTitle = document.title;
+    function navigate() {
+      document.querySelector("dialog")?.close();
+      const target = document.getElementById(location.hash.slice(1));
+      const active = target?.closest(".case,#resume");
+      home.hidden = Boolean(active);
+      cases.forEach(section=>section.hidden = section!==active);
+      document.title = active?.id==="resume" ? "최성현 · 프로젝트 이력서" : active ? active.querySelector("h1").textContent + " | 최성현" : originalTitle;
+      if (active && active===target) { active.focus({preventScroll:true}); window.scrollTo(0,0); }
+      else if (target) target.scrollIntoView();
+    }
+    window.addEventListener("hashchange",navigate);
+    navigate();
+  </script>
+</Shell>

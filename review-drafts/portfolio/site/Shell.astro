@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../../src/layouts/BaseLayout.astro";
+import "../../../src/styles/korean-blog.css";
+import "../portfolio.css";
+import { image, overview } from "../projects.mjs";
+const { project, galleries } = Astro.props;
+const title = project ? project.name + " · " + project.kind + " | 최성현" : "최성현 | 개발자 포트폴리오";
+---
+<BaseLayout title={title} description={project?.summary ?? "최성현의 업무 시스템 개발과 웹·모바일·Windows 앱 출시 경험을 소개합니다."} pageClass="folio" canonical={project ? "/portfolio/"+project.slug+"/" : "/portfolio/"}>
+  <meta slot="head" name="robots" content="noindex,nofollow"/>
+  <main class="width"><slot /></main>
+  <footer class="base width"><a href={overview+"#projects"}>대표 프로젝트</a><a href="#top" id="to-top">맨 위로 ↑</a></footer>
+  <dialog aria-label="프로젝트 화면 크게 보기">
+    <form method="dialog"><strong></strong><button aria-label="닫기">닫기 ×</button></form>
+    <img alt=""/>
+    <div><button aria-label="이전 이미지">←</button><span aria-live="polite"></span><button aria-label="다음 이미지">→</button></div>
+  </dialog>
+  {galleries.map(p => <div hidden data-gallery={p.slug} data-name={p.name}>
+    {p.photos.map(photo => <span data-src={image(photo.file)}>{photo.group && photo.group+" · "}{photo.title}</span>)}
+  </div>)}
+  <script is:inline>
+    for (const walkthrough of document.querySelectorAll("[data-walkthrough]")) {
+      const actions = walkthrough.querySelectorAll("button[aria-controls]");
+      for (const action of actions) {
+        action.onclick = () => {
+          for (const button of actions) {
+            const selected = action === button;
+            button.setAttribute("aria-pressed", String(selected));
+            document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+          }
+        };
+      }
+    }
+    const modal = document.querySelector(".folio dialog");
+    const [prev,next] = modal.querySelectorAll("div button");
+    let photos, position;
+    function show(index) {
+      position = (index + photos.length) % photos.length;
+      const photo = photos[position];
+      const copy = modal.querySelector("img");
+      copy.src = photo.dataset.src;
+      copy.alt = photo.textContent;
+      modal.querySelector("span").textContent = (position+1)+" / "+photos.length+"　"+copy.alt;
+      prev.disabled = next.disabled = photos.length === 1;
+    }
+    for (const trigger of document.querySelectorAll("[data-open]")) {
+      trigger.onclick = () => {
+        const gallery = document.querySelector('[data-gallery="'+trigger.dataset.open+'"]');
+        photos = gallery.children;
+        modal.querySelector("strong").textContent = gallery.dataset.name;
+        show(Number(trigger.dataset.index || 0));
+        modal.showModal();
+      };
+    }
+    prev.onclick=()=>show(position-1);
+    next.onclick=()=>show(position+1);
+    modal.onkeydown=e=>{
+      if(e.key==="ArrowLeft") prev.click();
+      if(e.key==="ArrowRight") next.click();
+    };
+    modal.onclick=e=>{if(e.target===modal)modal.close()};
+    document.getElementById("to-top").onclick=e=>{e.preventDefault(); window.scrollTo(0,0)};
+  </script>
+</BaseLayout>

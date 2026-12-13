@@ -1,0 +1,131 @@
+---
+import Icon from "../../../src/components/Icon.astro";
+const {links} = Astro.props;
+const [,web] = links[0];
+const [,partner] = links[1];
+const [,play] = links[2];
+const services = [
+  ["Database","PostgreSQL · Auth","로그인한 계정과 상담 참여자에 따라 조회할 수 있는 데이터 범위를 행 수준 보안(RLS) 정책으로 제한합니다."],
+  ["grid","Storage · Realtime","첨부파일은 Storage에 저장합니다. 상담 목록과 채팅 화면은 Realtime으로 변경을 받아 갱신합니다."],
+  ["Programming","Edge Functions · FCM","서버에서 처리할 인증과 알림 로직을 Edge Functions에 두고 Firebase Cloud Messaging으로 앱에 알림을 보냅니다."]
+];
+---
+<section class="delivery" id="nopl-infra" aria-labelledby="infra-heading">
+  <h2 class="rule" id="infra-heading">서비스 인프라</h2>
+  <p class="lead">세 웹 앱과 두 모바일 앱이 하나의 백엔드를 사용합니다. 의뢰인이 앱에서 상담을 신청하면 노무사가 파트너 웹에서 답변하고, 의뢰인은 웹이나 앱에서 같은 상담 기록을 이어서 볼 수 있습니다.</p>
+  <figure aria-label="노플 웹과 모바일이 공유하는 백엔드">
+    <div class="clients">
+      <div><strong><Icon name="Frontend"/>Vercel · 웹 3개</strong><span>의뢰인 · 노무사 · 운영자</span></div>
+      <div><strong><Icon name="Mobile"/>Flutter · 앱 2개</strong><span>의뢰인 · 노무사</span></div>
+    </div>
+    <div class="hub">Supabase <span>공통 백엔드</span></div>
+    <div class="services">
+      {services.map(([icon,title,description])=><div>
+        <strong><Icon name={icon}/>{title}</strong><p>{description}</p>
+      </div>)}
+    </div>
+  </figure>
+
+  <h2 class="rule" id="nopl-deploy">GitHub에서 사용자 화면까지</h2>
+  <p class="lead">웹 코드와 공통 패키지는 하나의 저장소에서 관리합니다. 의뢰인 앱과 파트너 앱은 각각 별도 저장소에 두고 앱별로 버전과 출시 이력을 관리합니다.</p>
+  <ol class="pipeline">
+    <li>
+      <h3>변경 사항을 <code>develop</code>에 모으기</h3>
+      <p>일상적인 수정은 개발 브랜치에서 검증합니다. 범위가 큰 기능이나 수정은 별도 브랜치에서 작업한 뒤 풀 리퀘스트(PR)로 합칩니다.</p>
+    </li>
+    <li>
+      <h3>코드 검사와 실제 화면 확인</h3>
+      <p>웹의 <code>develop</code>과 <code>main</code>에 푸시하거나 두 브랜치로 PR을 열면 GitHub Actions가 의존성을 설치하고 웹 앱을 빌드한 뒤 의뢰인 웹의 Vitest 테스트를 실행합니다.</p>
+      <p>Vercel은 <code>develop</code>의 변경을 미리보기 환경에 배포합니다. 운영과 분리한 Supabase에서 상담 신청, 파트너의 수락과 답변, 의뢰인의 알림 확인까지 역할을 바꿔 가며 점검합니다.</p>
+    </li>
+    <li>
+      <h3>검증한 버전을 <code>main</code>에 반영하기</h3>
+      <div class="channels">
+        <div>
+          <strong><Icon name="Frontend"/>웹 · Vercel</strong>
+          <p><code>develop → main</code> PR을 병합하면 Vercel이 세 웹 앱을 각각 빌드해 운영 도메인에 배포합니다. 사용자는 기존 주소에서 페이지를 다시 열어 새 버전을 봅니다.</p>
+        </div>
+        <div>
+          <strong><Icon name="Mobile"/>Android · Google Play</strong>
+          <p>앱별로 <code>main</code>에서 Android App Bundle(AAB)을 빌드하고 검증해 Play Console에 제출합니다. 심사를 거쳐 출시되면 사용자가 Google Play에서 설치하거나 업데이트합니다.</p>
+        </div>
+      </div>
+      <p>어떤 코드를 배포했는지 추적할 수 있도록 웹은 배포 날짜로, 앱은 버전과 빌드 번호로 해당 커밋에 태그를 남깁니다.</p>
+    </li>
+  </ol>
+  <aside>
+    <strong>운영 버전이 테스트 서버에 연결되는 실수 방지</strong>
+    <p>웹 빌드에서는 Vercel의 배포 환경과 연결할 Supabase 프로젝트가 다르면 빌드를 중단합니다. Android는 완성된 AAB 안에 운영 설정이 있고 개발 설정이 없는지 다시 검사합니다. 데이터베이스 변경과 Edge Functions 배포는 웹 배포와 별도로 진행합니다.</p>
+  </aside>
+  <div class="access">
+    <h3>사용자는 어디에서 이용하나요?</h3>
+    <div>
+      <b>의뢰인</b>
+      <p>웹에서 상담 분야를 고르거나 Android 앱을 설치해 상담을 신청합니다. 접수 후에는 내 상담에서 답변을 확인합니다.</p>
+      <nav><a href={web} target="_blank" rel="noreferrer">nopl.kr <Icon name="external" size={15}/></a><a href={play} target="_blank" rel="noreferrer">Google Play <Icon name="external" size={15}/></a></nav>
+    </div>
+    <div>
+      <b>노무사</b>
+      <p>파트너 계정으로 로그인해 요청을 수락하고 상담에 답변합니다. 파트너 앱에서는 새 메시지와 오늘의 일정을 확인합니다.</p>
+      <nav><a href={partner} target="_blank" rel="noreferrer">partner.nopl.kr <Icon name="external" size={15}/></a><a href="#nopl-partner-screens">앱 화면 보기 ↓</a></nav>
+    </div>
+    <div>
+      <b>운영자</b>
+      <p>운영 권한이 있는 계정으로 관리자 웹에 접속해 파트너 승인을 처리하고 서비스 콘텐츠를 관리합니다.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .delivery {margin-bottom:76px}
+  .delivery .lead {max-width:790px;margin:28px auto;line-height:1.8}
+  .delivery :is(#nopl-deploy, #nopl-infra) {scroll-margin-top:28px}
+  .delivery figure {background:#f4f8fd;padding:26px;border-radius:16px;margin:30px 0 70px}
+  .clients,.channels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .clients div,.services>div {background:white;padding:20px;border:1px solid #dfe8f5;border-radius:12px}
+  .clients div {text-align:center;position:relative;margin-bottom:24px}
+  .clients div::after {content:"";position:absolute;left:50%;top:100%;height:25px;width:2px;background:#a8c3f3}
+  .delivery strong {display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.02em}
+  .clients strong {justify-content:center;color:var(--blue)}
+  .clients span {font-size:15px;color:var(--text)}
+  .hub {display:flex;align-items:center;justify-content:center;gap:12px;background:#1c4076;color:white;border-radius:10px;padding:13px;font-size:19px;font-weight:730}
+  .hub span {font-size:15px;color:#dfebff;font-weight:550}
+  .services {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+  .delivery .services p,.delivery .channels p,.delivery aside p {font-size:15.5px;line-height:1.7;margin-top:7px}
+  .delivery :is(.services,.channels) :global(svg) {color:var(--blue);flex:none}
+  .pipeline,.delivery aside,.access {max-width:790px;margin:34px auto}
+  .pipeline {list-style:none;padding:0}
+  .pipeline li {position:relative;padding:0 0 32px 34px}
+  .pipeline li::before {content:"";position:absolute;left:1px;top:7px;width:10px;height:10px;background:white;border:3px solid var(--blue);border-radius:50%}
+  .pipeline li:not(:last-child)::after {content:"";position:absolute;left:8px;top:23px;bottom:-7px;width:2px;background:#cfdef7}
+  .pipeline li:last-child {padding-bottom:0}
+  .delivery .pipeline h3 {font-size:20px}
+  .delivery code {font-family:Consolas,monospace;color:#2257be;background:#eff5ff;padding:2px 5px;border-radius:5px;font-size:.92em;white-space:nowrap}
+  .delivery .pipeline li>p {margin-top:10px}
+  .channels {margin-top:16px;gap:14px}
+  .channels div {border:1px solid #dbe4ef;padding:19px;border-radius:12px}
+  .delivery aside {background:#edf6ff;padding:20px 24px;border-radius:12px;color:#1b4b88}
+  .access {margin-top:50px}
+  .access h3 {margin-bottom:16px}
+  .access>div {display:grid;grid-template-columns:84px 1fr;gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+  .access b {font-size:17px}
+  .delivery .access nav {grid-column:2;margin:0;gap:16px}
+  @media(max-width:900px){
+    .services {grid-template-columns:1fr}
+    .clients div,.services>div {padding:16px}
+  }
+  @media(max-width:760px){
+    .delivery {margin-bottom:42px}
+    .delivery figure {padding:12px;margin:20px 0 42px}
+    .delivery .lead {margin:20px 0}
+    .clients {gap:8px}
+    .clients div {padding:12px 6px;line-height:1.45}
+    .clients strong {font-size:14px;gap:3px;flex-wrap:wrap}
+    .clients span {font-size:13px;display:block;margin-top:6px}
+    .services,.channels {gap:10px;grid-template-columns:1fr}
+    .delivery .pipeline h3 {font-size:18px}
+    .pipeline li {padding-left:26px}
+    .delivery aside,.channels div {padding:16px}
+    .access>div {grid-template-columns:1fr;gap:6px}
+    .delivery .access nav {grid-column:auto;margin-top:6px}
+  }
+</style>

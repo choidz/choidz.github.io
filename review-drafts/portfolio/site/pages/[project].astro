@@ -1,0 +1,10 @@
+---
+import Shell from "../Shell.astro";
+import Case from "../Case.astro";
+import { projects } from "../../projects.mjs";
+export function getStaticPaths() {
+  return import.meta.env.DEV ? projects.map(p => ({params:{project:p.slug}})) : [];
+}
+const project = projects.find(p => p.slug === Astro.params.project);
+---
+<Shell project={project} galleries={[project]}><Case p={project}/></Shell>
