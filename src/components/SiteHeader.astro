@@ -16,7 +16,6 @@ const portfolio = Astro.url.pathname.startsWith("/portfolio");
       <a href="/portfolio/" aria-current={portfolio ? "page" : undefined}>포트폴리오</a>
       <i></i>
       <a href="https://github.com/choidz" target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" size={21}/></a>
-      {!portfolio && <a href="/rss.xml" aria-label="RSS 구독"><Icon name="rss" size={21}/></a>}
     </nav>
   </div>
 </header>
@@ -36,7 +35,7 @@ const portfolio = Astro.url.pathname.startsWith("/portfolio");
     .brand { font-size:18px }
     .brand svg { width:26px; margin-right:6px }
     nav { gap:16px; font-size:14px }
-    i, a[href="/rss.xml"] { display:none }
+    i { display:none }
   }
   @media(max-width:360px){nav{gap:11px} nav a[aria-label="GitHub"]{display:none}}
 </style>
