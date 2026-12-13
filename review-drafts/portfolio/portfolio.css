@@ -1,3 +1,4 @@
+.folio { --preview-bg: #f5f6f8 }
 .folio .width { max-width: 1060px }
 .folio :is(section,article) { scroll-margin-top: 24px }
 .folio button { border:0; background:transparent; font:inherit; color:inherit; padding:0; cursor:pointer }
@@ -25,17 +26,13 @@
 .folio .feature:last-child { border:0 }
 .folio .copy h3 { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:5px 0 13px; font-size:38px }
 .folio .copy h3 a { font-weight:800 }
-.folio .copy h3 small { font-size:13px; color:#235c50; background:#e9f7f1; padding:5px 9px; border-radius:5px }
+.folio .copy h3 small { font-size:13px; color:var(--blue); background:var(--preview-bg); padding:5px 9px; border-radius:5px }
 .folio .copy h4 { font-size:20px; margin:0 0 9px; letter-spacing:-.025em }
 .folio .copy nav a + a { color:var(--text) }
 .folio .stack { margin:18px 0 0; display:flex; list-style:none; padding:0; flex-wrap:wrap; gap:6px }
 .folio .stack li { font-size:13px; background:#f2f5fa; color:#405470; font-weight:570; border-radius:5px; padding:3px 9px }
-.folio .cover { display:flex; align-items:center; justify-content:center; gap:5%; position:relative; width:100%; aspect-ratio:1.45; background:linear-gradient(140deg,#edf4ff,#dbe8fc); border-radius:17px; overflow:hidden; cursor:zoom-in }
-.folio .cover.nopl { background:linear-gradient(130deg,#e3f6f2,#cde9f3) }
-.folio .cover.routu { background:linear-gradient(140deg,#e8f5ff,#cfdfff) }
-.folio .cover.doto { background:#fff0e8 }
-.folio .cover.clarity { background:#efedff }
-.folio .cover img { width:88%; position:absolute; border-radius:7px; box-shadow:0 10px 25px #15304d2b,0 0 0 1px #15304d0a }
+.folio .cover { display:flex; align-items:center; justify-content:center; gap:5%; position:relative; width:100%; aspect-ratio:1.45; background:var(--preview-bg); border-radius:17px; overflow:hidden; cursor:zoom-in }
+.folio .cover img { width:88%; position:absolute; border-radius:7px; box-shadow:0 10px 25px #0000001a,0 0 0 1px #0000000a }
 .folio .cover img.mobile { width:auto; height:86%; position:static; border-radius:12px }
 .folio .nopl img:first-child { width:54%; top:11%; left:5% }
 .folio .cover.nopl img.mobile { height:69%; left:47%; bottom:8%; position:absolute; border-radius:9px }
@@ -85,8 +82,8 @@
 .folio .thumbs { display:grid; gap:20px; grid-template-columns:repeat(4,1fr) }
 .folio .thumbs.phones { grid-template-columns:repeat(auto-fit,minmax(16%,1fr)) }
 .folio .thumbs button { font-size:15px; font-weight:550; text-align:left; align-self:start; cursor:zoom-in }
-.folio .thumbs div { display:grid; place-items:center; background:#edf3fb; border-radius:10px; margin-bottom:10px; padding:7%; aspect-ratio:1.18 }
-.folio .thumbs img { width:100%; height:100%; min-height:0; object-fit:contain }
+.folio .thumbs div { display:grid; place-items:center; background:var(--preview-bg); border-radius:10px; margin-bottom:10px; padding:7%; aspect-ratio:1.18 }
+.folio .thumbs img { width:100%; height:100%; min-height:0; object-fit:contain; filter:drop-shadow(0 2px 4px #0000000e) }
 .folio .phones div { aspect-ratio:.61; padding:8% }
 .folio .phones img { width:auto; max-height:310px; border-radius:6px }
 .folio main .case-end { border-top:1px solid var(--line); margin-top:46px; padding:32px 0 }

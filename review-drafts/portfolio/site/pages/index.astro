@@ -81,7 +81,7 @@ const illustration = import.meta.env.DEV ? "/src/drafts/projects.svg" : "project
       const active = target?.closest(".case,#resume");
       home.hidden = Boolean(active);
       cases.forEach(section=>section.hidden = section!==active);
-      document.title = active?.id==="resume" ? "최성현 · 프로젝트 이력서" : active ? active.querySelector("h1").textContent + " | 최성현" : originalTitle;
+      document.title = active?.id==="resume" ? "최성현 · 프로젝트 이력서" : active ? active.querySelector("h1").textContent + " | 최성현 · CHOIOKI.DEV" : originalTitle;
       if (active && active===target) { active.focus({preventScroll:true}); window.scrollTo(0,0); }
       else if (target) target.scrollIntoView();
     }

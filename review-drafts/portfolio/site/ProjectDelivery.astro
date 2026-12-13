@@ -41,7 +41,7 @@ const [link,url] = p.links[0];
   <ol>
     {d.pipeline.map(([title,tech,body])=><li><span class="label">{tech}</span><h3>{title}</h3><p>{body}</p></li>)}
   </ol>
-  <aside><strong>{d.evidence[0]}</strong><p>{d.evidence[1]}</p></aside>
+  {d.evidence && <aside><strong>{d.evidence[0]}</strong><p>{d.evidence[1]}</p></aside>}
   <div class="access">
     <h3>{p.slug==="clarity"?"출시 당시의 사용 화면":"어디서 사용할 수 있나요?"}</h3>
     <p>{d.access}</p>
@@ -61,11 +61,9 @@ const [link,url] = p.links[0];
   .switcher button[aria-pressed=true] {color:white;background:#1c4076}
   .switcher button:focus-visible {outline-offset:-4px;outline-color:#68a6ff}
   .stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5%;margin:26px 0}
-  .stage .shot {border-radius:14px;background:#e6effe;display:grid;place-items:center;aspect-ratio:1.4;position:relative;width:100%;cursor:zoom-in}
-  .stage .shot.clarity {background:#efedff}
-  .stage .shot.doto {background:#fff0e8}
+  .stage .shot {border-radius:14px;background:var(--preview-bg);display:grid;place-items:center;aspect-ratio:1.4;position:relative;width:100%;cursor:zoom-in}
   .stage .shot.vertical {aspect-ratio:1.12}
-  .shot img {position:absolute;max-width:91%;max-height:90%;border-radius:7px;box-shadow:0 7px 18px #1c355521}
+  .shot img {position:absolute;max-width:91%;max-height:90%;border-radius:7px;box-shadow:0 7px 18px #0000001a}
   .shot.vertical img {border-radius:13px}
   .shot span {position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:34px;height:34px;background:#172e50ef;color:white;border-radius:50%}
   .explain h3 {margin-top:6px;font-size:23px}

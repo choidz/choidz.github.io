@@ -4,7 +4,7 @@ import "../../../src/styles/korean-blog.css";
 import "../portfolio.css";
 import { image, overview } from "../projects.mjs";
 const { project, galleries } = Astro.props;
-const title = project ? project.name + " · " + project.kind + " | 최성현" : "최성현 | 개발자 포트폴리오";
+const title = project ? project.name + " · " + project.kind + " | 최성현 · CHOIOKI.DEV" : "최성현 | 개발자 포트폴리오 · CHOIOKI.DEV";
 ---
 <BaseLayout title={title} description={project?.summary ?? "최성현의 업무 시스템 개발과 웹·모바일·Windows 앱 출시 경험을 소개합니다."} pageClass="folio" canonical={project ? "/portfolio/"+project.slug+"/" : "/portfolio/"}>
   <meta slot="head" name="robots" content="noindex,nofollow"/>
