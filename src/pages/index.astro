@@ -6,9 +6,16 @@ import { getPostUrl, sortPosts } from "../lib/posts.js";
 import { getPostCategories } from "../lib/categories.js";
 import "../styles/korean-blog.css";
 const modules = import.meta.glob("../content/blog/*.md", { eager: true });
-const posts = sortPosts(Object.values(modules));
+const posts = sortPosts(Object.values(modules).filter(post => !post.frontmatter.draft));
+const siteName = "CHOIOKI.DEV";
+const siteData = {
+  "@context": "https://schema.org", "@type": "WebSite",
+  name: siteName, url: Astro.site.href, inLanguage: "ko",
+  author: { "@type": "Person", name: "최성현", url: "https://github.com/choidz" }
+};
 ---
-<BaseLayout title="CHOIOKI.DEV — Engineering Notes" pageClass="journal">
+<BaseLayout title={siteName + " — Engineering Notes | 최성현의 기술 블로그"} description="최성현의 개발·운영 기록입니다. 웹과 앱 개발, 데이터베이스, 서버 운영에서 발생한 오류의 원인과 해결 과정을 정리합니다." pageClass="journal">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(siteData)} />
   <main>
     <header class="sky">
       <div class="width">
@@ -57,7 +64,7 @@ const posts = sortPosts(Object.values(modules));
       </section>
     </div>
   </main>
-  <footer class="width base">© CHOIOKI.DEV <a href="/rss.xml">RSS 구독 <Icon name="rss" size={16}/></a></footer>
+  <footer class="width base">© CHOIOKI.DEV <a href="/blog/">전체 글 목록</a><a href="/rss.xml">RSS 구독 <Icon name="rss" size={16}/></a></footer>
   <script>
     const list = document.querySelector<HTMLElement>("#posts")!;
     const items = Array.from(list.querySelectorAll<HTMLElement>(".entry")).map(el => ({

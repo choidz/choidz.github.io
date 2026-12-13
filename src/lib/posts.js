@@ -24,7 +24,7 @@ export function formatDate(date) {
 }
 
 export function getPostUrl(slug) {
-  return `/blog/${slug}`;
+  return `/blog/${slug}/`;
 }
 
 export function getPostRaw(post) {

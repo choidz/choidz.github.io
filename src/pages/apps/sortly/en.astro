@@ -30,7 +30,7 @@ const softwareSchema = {
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Windows 10, Windows 11",
   description: "A Windows file organizer that safely cleans Downloads and work folders with previews, rules, duplicate detection, and one-click undo.",
-  url: "https://choidz.github.io/apps/sortly/en",
+  url: "https://choidz.github.io/apps/sortly/en/",
   downloadUrl: storeUrl,
   inLanguage: "en",
   offers: {
@@ -50,18 +50,21 @@ const softwareSchema = {
 ---
 
 <BaseLayout
+  lang="en"
   title="Sortly | Automatic File Organizer for Windows"
   description="Automatically organize Downloads and work folders. Preview every move, find duplicates, and undo an entire cleanup anytime."
   image="/images/apps/sortly/og-sortly.png"
-  canonical="/apps/sortly/en"
+  canonical="/apps/sortly/en/"
   hideHeader={true}
 >
+  <link slot="head" rel="alternate" hreflang="ko" href="https://choidz.github.io/apps/sortly/" />
+  <link slot="head" rel="alternate" hreflang="en" href="https://choidz.github.io/apps/sortly/en/" />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
 
   <div class="sortly-page">
     <header class="product-header">
       <div class="product-nav">
-        <a class="product-brand" href="/apps/sortly/en" aria-label="Sortly home">
+        <a class="product-brand" href="/apps/sortly/en/" aria-label="Sortly home">
           <img src="/images/apps/sortly/icon-128.png" width="38" height="38" alt="" />
           <span>Sortly</span>
         </a>
@@ -69,7 +72,7 @@ const softwareSchema = {
           <a href="#features">Features</a>
           <a href="#safety">Safety</a>
           <a href="#plans">Plans</a>
-          <a href="/apps/sortly" lang="ko">한국어</a>
+          <a href="/apps/sortly/" lang="ko">한국어</a>
           <a class="nav-cta" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="nav">Install free</a>
         </nav>
       </div>
@@ -284,8 +287,8 @@ const softwareSchema = {
       <div class="section-shell footer-inner">
         <div class="footer-brand"><img src="/images/apps/sortly/icon-128.png" width="32" height="32" alt="" /><strong>Sortly</strong><span>Automatic file organization for Windows</span></div>
         <nav aria-label="Sortly links">
-          <a href="/apps/sortly">한국어</a>
-          <a href="/apps/sortly/support">Support</a>
+          <a href="/apps/sortly/">한국어</a>
+          <a href="/apps/sortly/support/">Support</a>
           <a href="/privacy-policy/sortly-en.html">Privacy policy</a>
           <a href="/privacy-policy/sortly-terms-en.html">Terms of use</a>
           <a href="/">Developer blog</a>

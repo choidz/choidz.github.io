@@ -1,3 +1,33 @@
 ---
-return Astro.redirect("/" + Astro.url.search);
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPostUrl, sortPosts } from "../../lib/posts.js";
+import "../../styles/korean-blog.css";
+
+const modules = import.meta.glob("../../content/blog/*.md", { eager: true });
+const posts = sortPosts(Object.values(modules).filter(post => !post.frontmatter.draft));
+const years = [...new Set(posts.map(p => p.frontmatter.date.slice(0, 4)))];
 ---
+<BaseLayout title="전체 글 목록 | CHOIOKI.DEV" canonical="/blog/" pageClass="journal"
+  description="최성현의 기술 블로그에 공개된 개발, 데이터베이스, 서버 운영과 문제 해결 글을 연도별로 찾아보세요.">
+  <main class="width catalog">
+    <a href="/">← 블로그 홈</a>
+    <h1>전체 글 목록 <small>{posts.length}</small></h1>
+    {years.map(year => <section>
+      <h2>{year}년</h2>
+      <ul>{posts.filter(p => p.frontmatter.date.startsWith(year)).map(({frontmatter:p}) =>
+        <li><a href={getPostUrl(p.slug)}><time datetime={p.date}>{p.date.slice(5).replace("-", ". ")}</time>{p.title}</a></li>
+      )}</ul>
+    </section>)}
+    <a href="#">맨 위로 ↑</a>
+  </main>
+</BaseLayout>
+<style>
+  .journal .catalog {max-width:850px;padding-block:44px 72px}
+  .catalog h1 {font-size:clamp(28px,5vw,42px);margin-top:18px}
+  small,.catalog>a,.catalog a:hover {color:var(--blue)}
+  small {font-size:18px;vertical-align:middle}
+  .catalog h2 {font-size:21px;margin-top:34px;border-bottom:2px solid;padding-bottom:10px}
+  ul {list-style:none;padding:0;margin:0 0 24px}
+  li a {display:grid;grid-template-columns:76px 1fr;padding:15px 0;border-bottom:1px solid var(--line);font-weight:600}
+  time {font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+</style>
