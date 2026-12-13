@@ -8,7 +8,7 @@ import "../styles/korean-blog.css";
 const modules = import.meta.glob("../content/blog/*.md", { eager: true });
 const posts = sortPosts(Object.values(modules));
 ---
-<BaseLayout title="CHOI.DEV — Engineering Notes" pageClass="journal">
+<BaseLayout title="CHOIOKI.DEV — Engineering Notes" pageClass="journal">
   <main>
     <header class="sky">
       <div class="width">
@@ -57,7 +57,7 @@ const posts = sortPosts(Object.values(modules));
       </section>
     </div>
   </main>
-  <footer class="width base">© CHOI.DEV <a href="/rss.xml">RSS 구독 <Icon name="rss" size={16}/></a></footer>
+  <footer class="width base">© CHOIOKI.DEV <a href="/rss.xml">RSS 구독 <Icon name="rss" size={16}/></a></footer>
   <script>
     const list = document.querySelector<HTMLElement>("#posts")!;
     const items = Array.from(list.querySelectorAll<HTMLElement>(".entry")).map(el => ({
