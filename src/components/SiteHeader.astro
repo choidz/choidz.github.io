@@ -5,12 +5,12 @@ const inPortfolio = /^\/portfolio(?:\/|$)/.test(Astro.url.pathname);
 ---
 <header class="mast">
   <div class="wrap">
-    <a href="/" class="brand" aria-label="CHOI.DEV 홈">
+    <a href="/" class="brand" aria-label="CHOIOKI.DEV 홈">
       <svg width="33" height="29" viewBox="0 0 33 29" aria-hidden="true">
         <rect width="33" height="29" rx="7" fill="#2762ed"/>
         <path d="M7 8h3v3h3v3h3v2h-3v3h-3v3H7v-4h3v-2h2v-2h-2v-2H7ZM17 19h9v3h-9z" fill="white"/>
       </svg>
-      CHOI<span>.</span>DEV
+      CHOIOKI<span>.</span>DEV
     </a>
     <nav aria-label="주요 메뉴">
       <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>블로그</a>
@@ -38,5 +38,5 @@ const inPortfolio = /^\/portfolio(?:\/|$)/.test(Astro.url.pathname);
     nav { gap:16px; font-size:14px }
     i { display:none }
   }
-  @media(max-width:360px){nav{gap:11px}}
+  @media(max-width:360px){.brand{font-size:16px}.brand svg{width:23px}nav{gap:10px;font-size:13px}}
 </style>

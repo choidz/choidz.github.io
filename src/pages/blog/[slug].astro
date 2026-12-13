@@ -27,7 +27,7 @@ const jsonLd = {
   publisher: { "@type": "Person", name: "최성현" }
 };
 ---
-<BaseLayout title={title + " | CHOI.DEV"} description={description} canonical={canonical} type="article" pageClass="journal">
+<BaseLayout title={title + " | CHOIOKI.DEV"} description={description} canonical={canonical} type="article" pageClass="journal">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <main class:list={["width", "reading", { single: headings.length < 2 }]}>
     <article>
