@@ -1,5 +1,21 @@
 [
   {
+    "slug": "anthropic-api-overloaded-error-해결하기",
+    "title": "Anthropic API Overloaded Error 해결하기",
+    "description": "Anthropic API에서 발생하는 Overloaded Error의 원인과 해결 방법을 알아봅니다. 증상, 원인, 해결 절차를 단계별로 설명합니다.",
+    "date": "2026-12-15",
+    "tags": [
+      "#AI",
+      "#API",
+      "#ErrorHandling",
+      "#DevOps",
+      "#Troubleshooting"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/anthropic-api-overloaded-error-해결하기.md"
+  },
+  {
     "slug": "postgresql에서-발생하는-데드락-문제-해결-방법",
     "title": "PostgreSQL에서 발생하는 데드락 문제 해결 방법",
     "description": "PostgreSQL에서 발생하는 데드락 문제를 이해하고 해결하는 방법을 알아봅니다. 증상, 원인, 해결 절차를 포함하여 재발 방지 체크리스트도 제공합니다.",
