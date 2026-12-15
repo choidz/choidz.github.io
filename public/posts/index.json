@@ -1,5 +1,22 @@
 [
   {
+    "slug": "ssl-인증서-검증-실패-certificate-verify-failed-문제-해결하기",
+    "title": "SSL 인증서 검증 실패(CERTIFICATE_VERIFY_FAILED) 문제 해결하기",
+    "description": "SSL 인증서 검증 실패 문제의 증상과 원인, 해결 방법을 단계별로 정리했습니다. 개발 환경에서 자주 발생하는 이 오류를 쉽게 해결해보세요.",
+    "date": "2026-12-16",
+    "tags": [
+      "#Error",
+      "#DevOps",
+      "#Python",
+      "#SSL",
+      "#PIP",
+      "#Certificate"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 3,
+    "contentPath": "/posts/ssl-인증서-검증-실패-certificate-verify-failed-문제-해결하기.md"
+  },
+  {
     "slug": "anthropic-api-overloaded-error-해결하기",
     "title": "Anthropic API Overloaded Error 해결하기",
     "description": "Anthropic API에서 발생하는 Overloaded Error의 원인과 해결 방법을 알아봅니다. 증상, 원인, 해결 절차를 단계별로 설명합니다.",
