@@ -18,10 +18,10 @@
 
         <h1>Privacy Policy</h1>
         <p class="app-name">Sortly - Smart File Organizer</p>
-        <p class="update-date">Effective and last updated: December 7, 2026</p>
+        <p class="update-date">Effective and last updated: December 16, 2026</p>
 
         <div class="highlight">
-            <strong>At a glance:</strong> File organization and local analysis normally take place on your PC. Network transmissions occur as needed for Microsoft Store subscription checks, update checks, optional Cloud AI, and inquiries you explicitly send.
+            <strong>At a glance:</strong> File organization and local analysis normally take place on your PC. Network transmissions occur as needed for Microsoft Store subscription checks, update checks, optional Cloud AI, inquiries you send and optional purchase error reports.
         </div>
 
         <h2>1. Operator and Scope</h2>
@@ -50,12 +50,12 @@
         <h2>3. Usage and Diagnostic Records from Older Versions</h2>
         <p>Starting with Sortly 2.5.0, remote transmission of optional usage analytics and crash diagnostics stopped. The current app no longer shows those transmission switches in Settings. Records sent with consent by older versions may remain in the previous storage service; you can request access or deletion using the contact details below. File names, folder paths, and file contents were not included in those analytics events.</p>
 
-        <h2>4. Microsoft Store Subscription Status Sync</h2>
-        <p>For paid-feature access, license verification, and subscription support, active Store subscription details may be sent to the operator's Supabase-based administration store. This applies only to active paid subscriptions.</p>
+        <h2>4. Microsoft Store purchases and subscriptions</h2>
+        <p>From version 2.5.4, Sortly uses Cloudflare Workers to verify purchases and restore access with Microsoft. When you confirm a switch to lifetime access, the service also checks and may turn off recurring billing. The previous Supabase sync is retired.</p>
         <ul>
-            <li><strong>Information:</strong> app-specific random publisher user ID, app version, Microsoft-verified Store subscription, product and SKU identifiers, purchase market, active/renewal/trial status, and start, expiration, cancellation, and last-modified timestamps</li>
+            <li><strong>Information:</strong> app-specific random publisher user ID, app version, Microsoft Store proof keys, Microsoft-verified Store subscription, product and SKU identifiers, purchase market, active/renewal/trial status, and start, expiration, cancellation, and last-modified timestamps</li>
             <li><strong>Not collected:</strong> Microsoft account email, user name, card number, or billing address</li>
-            <li><strong>Retention:</strong> up to five years from the latest renewal or modification for subscription support and dispute handling, after which records are automatically deleted. Records subject to a separate statutory duty may be isolated for the required period.</li>
+            <li><strong>Retention of earlier subscription records:</strong> up to five years from the latest renewal or modification for subscription support and dispute handling, after which records are automatically deleted. Records subject to a separate statutory duty may be isolated for the required period.</li>
         </ul>
 
         <h2>5. Optional Cloud AI</h2>
@@ -68,9 +68,13 @@
         <p>Requests pass through Sortly's Cloudflare Worker to the OpenAI API. The Sortly operator has not implemented storage of request bodies in its own database. OpenAI API data is not used for model training by default, but abuse-monitoring logs may contain customer content and may be retained for up to 30 days. Exceptions may apply for legal requirements or account-specific data controls.</p>
         <p>You may refuse or stop using Cloud AI. Local organization remains available, but cloud classification and natural-language rule features may be unavailable or limited to local processing.</p>
 
-        <h2>6. Inquiries You Send</h2>
+        <h2>6. Inquiries and purchase error reports</h2>
         <p>Starting with Sortly 2.5.2, when you press Send for feedback or a question, your message, selected attachments (up to three), app version, language, and any reply email you enter pass through Sortly's Cloudflare Worker to the operator's private Slack support channel. The app does not include an installation ID in new inquiries, and the Worker does not store inquiries in a separate database. Message and file retention in Slack follows the workspace settings.</p>
         <p>Inquiries sent from older app versions used the previous Nopl/Supabase route; those records are handled separately. Nothing is sent as an inquiry until you press Send. Email the contact below to request access to or deletion of an old inquiry record or a new Slack inquiry.</p>
+
+        <h3>Optional purchase error reports in 2.5.8</h3>
+        <p>To help diagnose purchase and restore problems, you can send a single report after confirmation or enable automatic reports in Settings → Pro purchase. Automatic reporting is off by default. You can turn it off at any time. Declining does not affect purchases or restores.</p>
+        <p>Reports include the app version, relevant plans, processing stage, renewal status when known and a standard error code. They exclude account identifiers, payment details, filenames and raw logs. Cloudflare Workers relay reports to a private Slack channel. Alerts about verification service failures include only the processing stage and error category. Slack workspace retention applies.</p>
 
         <h2>7. External Services, Processing, and International Transfers</h2>
         <div class="table-wrap">
@@ -78,23 +82,23 @@
                 <thead><tr><th>Recipient/processor</th><th>Processing and purpose</th><th>Location and period</th></tr></thead>
                 <tbody>
                     <tr><td>Microsoft</td><td>Store installation, updates, payments, subscriptions, and license processing</td><td>Countries and periods disclosed by Microsoft. Microsoft acts independently for information it processes under its own privacy statement.</td></tr>
-                    <tr><td>Supabase, Inc.</td><td>Active Store subscription status and older app versions' usage analytics and inquiry records</td><td>United States and the selected project region or subprocessor locations. Subscription records follow Section 4; older records follow the policy in effect when collected and deletion requests.</td></tr>
-                    <tr><td>Cloudflare, Inc.</td><td>Relay optional AI requests and new inquiries; provide network security</td><td>United States and global network locations. Request bodies are not stored in a separate operator database; network and security logs follow Cloudflare's policies.</td></tr>
-                    <tr><td>Slack Technologies</td><td>Store the text, attachments, and reply email of inquiries you explicitly send in a private support channel</td><td>Slack processing locations and workspace retention settings apply.</td></tr>
+                    <tr><td>Supabase, Inc.</td><td>Historical subscription, analytics and inquiry records from the previous service</td><td>United States and the selected project region or subprocessor locations. Subscription records follow Section 4; older records follow the policy in effect when collected and deletion requests.</td></tr>
+                    <tr><td>Cloudflare, Inc.</td><td>Verify purchases, relay optional AI requests, inquiries and purchase error reports, and provide network security</td><td>United States and global network locations. Request bodies are not stored in a separate operator database; network and security logs follow Cloudflare's policies.</td></tr>
+                    <tr><td>Slack Technologies</td><td>Store the text, attachments, and reply email of inquiries you explicitly send, plus optional purchase error reports and service alerts, in a private support channel</td><td>Slack processing locations and workspace retention settings apply.</td></tr>
                     <tr><td>OpenAI, L.L.C.</td><td>Optional AI classification and rule interpretation</td><td>United States and other OpenAI processing locations. Default abuse-monitoring logs may be retained for up to 30 days.</td></tr>
                     <tr><td>GitHub, Inc.</td><td>Host the Store-build update manifest, check and download updates for non-Store builds, and host public web pages including this policy</td><td>United States and GitHub infrastructure locations. Access logs follow GitHub's policies.</td></tr>
                 </tbody>
             </table>
         </div>
         <p>IP address, request time, user agent, and similar network logs may be processed automatically by these providers for security and service operations. Sortly does not sell personal information or use it for targeted advertising.</p>
-        <p><strong>Timing and method:</strong> subscription data is sent when an active Store license is checked; AI data when you request a Cloud AI operation; an inquiry when you press Send; and update information when the app starts, checks for updates, downloads an update, or a public page is visited. These transfers use HTTPS. Remote usage analytics and crash diagnostics stopped in version 2.5.0.</p>
+        <p><strong>Timing and method:</strong> subscription data is sent when checking, restoring or switching a Store license; AI data when you request a Cloud AI operation; inquiries when you press Send, error reports on confirmation or when an error occurs with automatic reporting enabled, and update information when the app starts, checks for updates, downloads an update, or a public page is visited. These transfers use HTTPS. Remote usage analytics and crash diagnostics stopped in version 2.5.0.</p>
         <p><strong>How to refuse and consequences:</strong> you may choose not to send an inquiry or use Cloud AI. In that case, only inquiry delivery or the corresponding AI feature is unavailable. Blocking active-subscription sync may limit subscription support. Blocking update servers may prevent update checks and downloads. Information Microsoft processes directly during a Store transaction is controlled through your Microsoft account and Store settings.</p>
 
         <h2>8. Deletion and Your Rights</h2>
         <ul>
             <li>You can delete or change rules, filters, excluded folders, move history, and related settings in the app.</li>
             <li>Depending on Windows settings, some local app data may remain after uninstall. It can be removed using Windows app-data management tools.</li>
-            <li>To request access, correction, deletion, or restriction of older app analytics or inquiry records, subscription-sync records, or new Slack inquiries, email the address below. We may ask for inquiry time, reply email, or part of a subscription identifier to locate and verify the correct record.</li>
+            <li>To request access, correction, deletion, or restriction of older app analytics or inquiry records, subscription-sync records, Slack inquiries or purchase error reports, email the address below. We may ask for inquiry time, reply email, or part of a subscription identifier to locate and verify the correct record.</li>
             <li>Information subject to a legal retention duty may be isolated and retained for that period before deletion.</li>
         </ul>
 
