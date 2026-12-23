@@ -18,10 +18,10 @@
 
         <h1>Privacy Policy</h1>
         <p class="app-name">Sortly - Smart File Organizer</p>
-        <p class="update-date">Effective and last updated: December 16, 2026</p>
+        <p class="update-date">Effective and last updated: December 24, 2026</p>
 
         <div class="highlight">
-            <strong>At a glance:</strong> File organization and local analysis normally take place on your PC. Network transmissions occur as needed for Microsoft Store subscription checks, update checks, optional Cloud AI, inquiries you send and optional purchase error reports.
+            <strong>At a glance:</strong> File organization and local analysis normally take place on your PC. Network transmissions occur as needed for Microsoft Store subscription checks, update checks, optional Cloud AI, inquiries you send and optional purchase error reports. Starting with 2.5.10, the app also shares screen and button counts if you turn sharing on.
         </div>
 
         <h2>1. Operator and Scope</h2>
@@ -41,14 +41,23 @@
                     <tr><td>File names, extensions, sizes, dates, folder paths, and snippets extracted from supported documents</td><td>File browsing, classification, duplicate scanning, previews, local AI analysis, and detection of potentially sensitive files</td><td>Processed locally while features run. Folder Insights results, including file paths and detected categories, may be cached in app memory for about 10 minutes. The app does not create a separate database copy of original file contents.</td></tr>
                     <tr><td>Organization rules, filters, excluded folders, watched folders, schedules, and automation settings</td><td>Provide organization and automation requested by the user</td><td>Until deleted in the app or app data is removed</td></tr>
                     <tr><td>Move history, operation batches, local statistics, and usage counters</td><td>Undo, in-app limits, and statistics</td><td>Until the user deletes the records or removes app data</td></tr>
-                    <tr><td>Language, theme, AI consent, subscription state, and other settings</td><td>Maintain settings and provide features</td><td>Until settings are changed or app data is removed</td></tr>
+                    <tr><td>Language, theme, AI consent, usage sharing preference, subscription state, and other settings</td><td>Maintain settings and provide features</td><td>Until settings are changed or app data is removed</td></tr>
                     <tr><td>Error time, error message or stack, and local diagnostics about Store product, purchase, and license checks</td><td>Troubleshooting and customer support</td><td>Appended to <code>logs/main.log</code> in the local Sortly app data until the user deletes the log or app data. Depending on the error, technical details such as a local path may appear.</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <h2>3. Usage and Diagnostic Records from Older Versions</h2>
-        <p>Starting with Sortly 2.5.0, remote transmission of optional usage analytics and crash diagnostics stopped. The current app no longer shows those transmission switches in Settings. Records sent with consent by older versions may remain in the previous storage service; you can request access or deletion using the contact details below. File names, folder paths, and file contents were not included in those analytics events.</p>
+        <h2>3. Optional Usage Counts and Older Diagnostic Records</h2>
+        <h3>Usage counts starting with 2.5.10</h3>
+        <p>Counts help us identify frequently used screens and buttons and improve their layout. <strong>Settings → General → Share usage counts (optional)</strong> is off by default. Counting starts only when you turn it on. Consent from older versions does not carry over.</p>
+        <ul>
+            <li>While the Sortly window is active, the app counts how often you open each screen and press each button. It excludes automatic organizing in the system tray.</li>
+            <li>The app groups and sends the app version, predefined screen and button labels, and their counts. The statistics exclude file names, paths, file contents, text you enter, names, email addresses, other contact details, and account, installation or session identifiers.</li>
+            <li>Sortly's Cloudflare Workers use your IP address only to limit requests and exclude it from the statistics. Cloudflare D1 stores only totals by date received (UTC), app version, screen and button for 90 days.</li>
+            <li>You can turn sharing off at any time. This stops counting and discards unsent counts. Totals already received cannot be separated by person and remain subject to the retention period above. Your choice does not affect access to any features.</li>
+        </ul>
+        <h3>Records from older versions</h3>
+        <p>The previous usage analytics and crash reporting features have remained off since 2.5.0. Records sent with consent by older versions may remain in the previous storage service. You can request access or deletion using the contact details below. File names, folder paths, and file contents were not included in those analytics events.</p>
 
         <h2>4. Microsoft Store purchases and subscriptions</h2>
         <p>From version 2.5.4, Sortly uses Cloudflare Workers to verify purchases and restore access with Microsoft. When you confirm a switch to lifetime access, the service also checks and may turn off recurring billing. The previous Supabase sync is retired.</p>
@@ -83,7 +92,7 @@
                 <tbody>
                     <tr><td>Microsoft</td><td>Store installation, updates, payments, subscriptions, and license processing</td><td>Countries and periods disclosed by Microsoft. Microsoft acts independently for information it processes under its own privacy statement.</td></tr>
                     <tr><td>Supabase, Inc.</td><td>Historical subscription, analytics and inquiry records from the previous service</td><td>United States and the selected project region or subprocessor locations. Subscription records follow Section 4; older records follow the policy in effect when collected and deletion requests.</td></tr>
-                    <tr><td>Cloudflare, Inc.</td><td>Verify purchases, relay optional AI requests, inquiries and purchase error reports, and provide network security</td><td>United States and global network locations. Request bodies are not stored in a separate operator database; network and security logs follow Cloudflare's policies.</td></tr>
+                    <tr><td>Cloudflare, Inc.</td><td>Verify purchases, relay optional AI requests, inquiries and purchase error reports, aggregate optional screen and button counts, and provide network security</td><td>United States and global network locations. Request bodies are not stored separately. D1 stores the daily totals in Section 3 for 90 days. Network and security logs follow Cloudflare's policies.</td></tr>
                     <tr><td>Slack Technologies</td><td>Store the text, attachments, and reply email of inquiries you explicitly send, plus optional purchase error reports and service alerts, in a private support channel</td><td>Slack processing locations and workspace retention settings apply.</td></tr>
                     <tr><td>OpenAI, L.L.C.</td><td>Optional AI classification and rule interpretation</td><td>United States and other OpenAI processing locations. Default abuse-monitoring logs may be retained for up to 30 days.</td></tr>
                     <tr><td>GitHub, Inc.</td><td>Host the Store-build update manifest, check and download updates for non-Store builds, and host public web pages including this policy</td><td>United States and GitHub infrastructure locations. Access logs follow GitHub's policies.</td></tr>
@@ -91,7 +100,7 @@
             </table>
         </div>
         <p>IP address, request time, user agent, and similar network logs may be processed automatically by these providers for security and service operations. Sortly does not sell personal information or use it for targeted advertising.</p>
-        <p><strong>Timing and method:</strong> subscription data is sent when checking, restoring or switching a Store license; AI data when you request a Cloud AI operation; inquiries when you press Send, error reports on confirmation or when an error occurs with automatic reporting enabled, and update information when the app starts, checks for updates, downloads an update, or a public page is visited. These transfers use HTTPS. Remote usage analytics and crash diagnostics stopped in version 2.5.0.</p>
+        <p><strong>Timing and method:</strong> subscription data is sent when checking, restoring or switching a Store license; AI data when you request a Cloud AI operation; inquiries when you press Send, error reports on confirmation or when an error occurs with automatic reporting enabled, and update information when the app starts, checks for updates, downloads an update, or a public page is visited. These transfers use HTTPS. If you enable usage sharing, the app groups counts and tries to send them over HTTPS after about a minute, when you hide the window, or when you quit the app.</p>
         <p><strong>How to refuse and consequences:</strong> you may choose not to send an inquiry or use Cloud AI. In that case, only inquiry delivery or the corresponding AI feature is unavailable. Blocking active-subscription sync may limit subscription support. Blocking update servers may prevent update checks and downloads. Information Microsoft processes directly during a Store transaction is controlled through your Microsoft account and Store settings.</p>
 
         <h2>8. Deletion and Your Rights</h2>
