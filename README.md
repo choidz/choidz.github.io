@@ -46,3 +46,7 @@ npm run build
 ```bash
 npm run agent:post -- --dry-run
 ```
+
+## Legal Pages
+
+앱 개인정보 처리방침·이용약관은 [choidz/privacy-policy](https://github.com/choidz/privacy-policy) 저장소에서 관리합니다. 주소는 `https://choidz.github.io/privacy-policy/` 그대로이며, 이 저장소에 `privacy-policy` 폴더를 다시 만들지 않습니다.
