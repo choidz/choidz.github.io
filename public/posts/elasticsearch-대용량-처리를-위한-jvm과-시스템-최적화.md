@@ -61,6 +61,14 @@
 
 **📌 Compressed OOP 설정 확인 명령어:**
 
+```bash
+# UseCompressedOops 값이 true인지 확인
+java -Xms31g -Xmx31g -XX:+PrintFlagsFinal -version | grep UseCompressedOops
+
+# Zero based 여부 확인 (JDK 11 이상)
+java -Xms31g -Xmx31g -Xlog:gc+heap+coops=debug -version
+```
+
 ---
 
 **3️⃣ 메모리 스와핑 관리**
@@ -79,7 +87,16 @@
 
 **📌 일시적 스와핑 비활성화:**
 
+```bash
+sudo swapoff -a
+```
+
 **📌 영구적 비활성화:**
+
+```bash
+# /etc/fstab에서 swap이 들어간 줄을 주석 처리
+sudo vi /etc/fstab
+```
 
 **▪️ 스와핑 최소화 설정**
 
@@ -87,9 +104,22 @@
 
 **📌 swappiness 확인:**
 
+```bash
+cat /proc/sys/vm/swappiness
+```
+
 **📌 임시 설정:**
 
+```bash
+sudo sysctl -w vm.swappiness=1
+```
+
 **📌 영구 설정:**
+
+```bash
+echo "vm.swappiness=1" | sudo tee /etc/sysctl.d/99-elasticsearch-swap.conf
+sudo sysctl --system
+```
 
 **▪️ 애플리케이션 레벨 메모리 잠금**
 
@@ -97,7 +127,16 @@
 
 **📌 elasticsearch.yml 수정:**
 
+```yaml
+bootstrap.memory_lock: true
+```
+
 **📌 설정 확인:**
+
+```bash
+# mlockall 값이 true면 정상
+curl "http://localhost:9200/_nodes?filter_path=**.mlockall&pretty"
+```
 
 **설정이 실패한 경우 대부분 운영체제 리소스 제한이 원인입니다.****ulimit -l unlimited****로 해결할 수 있습니다.**
 
@@ -111,17 +150,49 @@
 
 **📌 현재 파일 디스크립터 확인:**
 
+```bash
+ulimit -n
+```
+
 **📌 임시 설정:**
+
+```bash
+# root 셸에서 실행한 뒤 같은 셸에서 elasticsearch 사용자로 전환
+ulimit -n 65535
+```
 
 **📌 영구 설정:**
 
+```text
+# /etc/security/limits.conf
+elasticsearch  -  nofile  65535
+
+# systemd로 실행한다면 sudo systemctl edit elasticsearch 로 설정
+[Service]
+LimitNOFILE=65535
+LimitMEMLOCK=infinity
+```
+
 **📌 Elasticsearch API로 확인:**
+
+```bash
+curl "http://localhost:9200/_nodes/stats/process?filter_path=**.max_file_descriptors&pretty"
+```
 
 **설정 오류가 발생하면 커널 레벨의 파일 한계를 확인하고 필요시 증가시켜야 합니다.**
 
 **📌 커널 레벨 파일 한계 확인:**
 
+```bash
+cat /proc/sys/fs/file-max
+```
+
 **📌 커널 레벨 파일 한계 설정:**
+
+```bash
+echo "fs.file-max=2097152" | sudo tee /etc/sysctl.d/99-elasticsearch-file.conf
+sudo sysctl --system
+```
 
 **▪️ 스레드 한계 설정**
 
@@ -129,11 +200,32 @@
 
 **📌 현재 스레드 한계 확인:**
 
+```bash
+ulimit -u
+```
+
 **📌 임시 설정:**
+
+```bash
+ulimit -u 4096
+```
 
 **📌 영구 설정:**
 
+```text
+# /etc/security/limits.conf
+elasticsearch  -  nproc  4096
+
+# systemd로 실행한다면 sudo systemctl edit elasticsearch 로 설정
+[Service]
+LimitNPROC=4096
+```
+
 **📌 Elasticsearch API로 확인:**
+
+```bash
+curl "http://localhost:9200/_cat/thread_pool?v&h=node_name,name,active,queue,rejected"
+```
 
 **▪️ 가상 메모리 맵 설정**
 
@@ -141,11 +233,28 @@
 
 **📌 현재 max_map_count 확인:**
 
+```bash
+cat /proc/sys/vm/max_map_count
+```
+
 **📌 임시 설정 (최소 262144 권장):**
+
+```bash
+sudo sysctl -w vm.max_map_count=262144
+```
 
 **📌 영구 설정:**
 
+```bash
+echo "vm.max_map_count=262144" | sudo tee /etc/sysctl.d/99-elasticsearch-map.conf
+sudo sysctl --system
+```
+
 **📌 설정 확인:**
+
+```bash
+sysctl vm.max_map_count
+```
 
 **▪️ 메모리 할당 전략**
 

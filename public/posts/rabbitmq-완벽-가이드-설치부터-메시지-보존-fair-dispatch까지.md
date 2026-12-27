@@ -161,6 +161,15 @@ _**Prefetch Count = 1: 한 번에 하나의 메시지만 받아서 처리 후 �
 
 **RabbitMQ의 설정 파일에서 기본 Prefetch Count를 지정할 수 있어요. 설정 파일에 다음과 같은 설정을 추가합니다:**
 
+```erlang
+% /etc/rabbitmq/advanced.config
+[
+  {rabbit, [
+    {default_consumer_prefetch, {false, 1}}
+  ]}
+].
+```
+
 **이 설정값을 조정함으로써 시스템의 특성에 맞는 최적의 분배 방식을 구현할 수 있어요.**
 
 ---

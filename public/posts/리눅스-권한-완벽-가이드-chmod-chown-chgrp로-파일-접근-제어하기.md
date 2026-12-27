@@ -16,6 +16,15 @@
 
 먼저 `ls -la` 명령어의 출력을 자세히 살펴봅시다. 이것이 리눅스 권한을 이해하는 첫 번째 단계입니다.
 
+```text
+$ ls -la
+total 16
+drwxr-xr-x 3 myuser developers 4096 Dec  7 10:00 .
+drwxr-xr-x 5 myuser developers 4096 Dec  7 09:50 ..
+-rwxr-xr-x 1 myuser developers  220 Dec  7 10:00 deploy.sh
+-rw-r--r-- 1 myuser developers  512 Dec  7 10:00 config.txt
+```
+
 이 출력을 왼쪽부터 차례대로 해석하면:
 
 **첫 번째 문자 (파일 타입)** : `-`는 일반 파일, `d`는 디렉토리, `l`은 심볼릭 링크를 의미합니다. 이것으로 우리가 어떤 종류의 파일을 다루고 있는지 알 수 있어요.
@@ -91,7 +100,20 @@
 
 **숫자 방식으로 권한 변경하기** :
 
+```bash
+chmod 755 deploy.sh    # rwxr-xr-x
+chmod 644 config.txt   # rw-r--r--
+chmod 600 secret.key   # rw-------
+```
+
 **문자 방식으로 권한 변경하기** :
+
+```bash
+chmod u+x deploy.sh      # 소유자에게 실행 권한 추가
+chmod g-w config.txt     # 그룹의 쓰기 권한 제거
+chmod o=r config.txt     # 기타 사용자는 읽기만 허용
+chmod a+r config.txt     # 모두에게 읽기 권한 추가
+```
 
 문자 방식이 더 직관적이라고 생각할 수도 있지만, 숫자 방식이 더 빠르고 명확해서 실무에서는 숫자 방식을 더 많이 사용합니다.
 
@@ -101,6 +123,12 @@
 
 `chown` 명령어는 파일의 소유자나 그룹을 변경할 때 사용합니다. 보통 관리자 권한이 필요해요.
 
+```bash
+sudo chown alice config.txt               # 소유자만 변경
+sudo chown alice:developers config.txt    # 소유자와 그룹을 함께 변경
+sudo chown -R alice:developers project/   # 하위 항목까지 변경
+```
+
 소유자를 변경할 때는 반드시 `sudo`를 사용해야 합니다. 보안상의 이유로 일반 사용자가 파일의 소유자를 마음대로 변경하는 것을 막기 위함이죠.
 
 ---
@@ -109,15 +137,32 @@
 
 `chgrp` 명령어는 파일이나 디렉토리가 속한 그룹을 변경할 때 사용합니다.
 
+```bash
+sudo chgrp developers config.txt
+sudo chgrp -R developers project/
+```
+
 ---
 
 **👨‍💼 사용자와 그룹의 관계 이해하기**
 
 한 명의 사용자가 여러 그룹에 속할 수 있다는 것을 아는 것이 중요합니다. 이를 확인하는 명령어들을 살펴봅시다.
 
+```text
+$ id
+uid=1000(myuser) gid=1000(myuser) groups=1000(myuser),27(sudo),1001(developers)
+
+$ groups
+myuser sudo developers
+```
+
 출력을 보면 `gid=1000(myuser)`는 **Primary Group** 을 의미합니다. 이것은 파일을 생성할 때 기본으로 지정되는 그룹이에요. 그 뒤의 `groups=...`는 **Secondary Groups** 로, 추가로 속한 그룹들입니다.
 
 사용자를 그룹에 추가할 때는 `usermod -aG` 명령어를 사용합니다:
+
+```bash
+sudo usermod -aG developers myuser
+```
 
 **주의할 점** : 그룹을 추가한 후에는 반드시 재로그인해야 변경사항이 적용됩니다. 같은 터미널에서 바로 확인해도 아직 적용되지 않아요.
 
@@ -131,7 +176,14 @@
 
 `chmod -R 777`은 정말 위험합니다. 모든 파일에 모든 권한을 부여하는 것이기 때문에 보안 문제가 생길 수 있어요. 디렉토리는 755, 일반 파일은 644로 설정하는 것이 안전합니다.
 
+```bash
+find project/ -type d -exec chmod 755 {} +
+find project/ -type f -exec chmod 644 {} +
+```
+
 **2\. 그룹 추가 후 재로그인 안 함**
+
+`usermod`로 그룹을 추가해도 이미 열려 있는 세션에는 반영되지 않습니다. 로그아웃했다가 다시 로그인한 뒤 `id`로 확인하세요.
 
 **3\. Owner 권한이 Group보다 우선한다는 것을 잊음**
 
@@ -142,6 +194,18 @@
 **🎯 실전 예시: 웹 서버 설정**
 
 실제로 웹 서버를 운영할 때 권한을 어떻게 설정하는지 살펴봅시다.
+
+```bash
+# 소유자는 배포 계정, 그룹은 웹 서버 계정으로 지정
+sudo chown -R deploy:www-data /var/www/html
+
+# 디렉토리는 755, 파일은 644
+sudo find /var/www/html -type d -exec chmod 755 {} +
+sudo find /var/www/html -type f -exec chmod 644 {} +
+
+# 업로드 디렉토리에만 웹 서버의 쓰기 권한 추가
+sudo chmod 775 /var/www/html/uploads
+```
 
 이렇게 설정하면 웹 서버는 파일을 읽을 수 있고, 필요한 디렉토리에만 쓰기 권한을 가지게 됩니다. 보안과 기능성의 균형을 맞추는 것이 중요해요.
 

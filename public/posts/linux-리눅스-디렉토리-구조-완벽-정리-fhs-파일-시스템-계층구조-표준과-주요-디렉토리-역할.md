@@ -84,6 +84,17 @@
 
 **실제 사용 예시:**
 
+```bash
+# 출력과 에러 메시지 버리기
+command > /dev/null 2>&1
+
+# 0으로 채운 100MB 테스트 파일 만들기
+dd if=/dev/zero of=test.img bs=1M count=100
+
+# 무작위 문자열 만들기
+head -c 16 /dev/random | base64
+```
+
 ---
 
 **📚 라이브러리 파일: /lib 디렉토리**
