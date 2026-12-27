@@ -28,7 +28,7 @@ npm run build
 
 ### Daily Agent Post
 
-`.github/workflows/daily-agent-post.yml`이 매일 08:00와 18:00 KST에 카테고리를 순환하며 주제를 고르고, 관련 글을 참고 자료로 수집한 뒤 OpenAI API로 글을 생성합니다. 예약 실행은 회차당 1개를 생성하고, 수동 실행은 최대 2개까지 요청할 수 있습니다. 한 글당 최대 10개 주제를 시도하며 출처·본문 구조 품질 조건을 통과하지 못하면 게시하지 않습니다.
+`.github/workflows/daily-agent-post.yml`이 매일 08:00와 18:00 KST에 카테고리를 순환하며 주제를 고르고, OpenAI 웹 검색으로 분야별 공식 문서를 확인한 뒤 글을 생성합니다. 예약 실행은 회차당 1개를 생성하고, 수동 실행은 최대 2개까지 요청할 수 있습니다. 한 글당 웹 검색은 최대 3회이며, 최대 3개 주제를 시도하며 출처·본문 구조 품질 조건을 통과하지 못하면 게시하지 않습니다.
 
 생성 및 검증에 성공하면 워크플로가 `public/posts`와 `public/posts/index.json`을 `master`에 커밋하고, 같은 실행에서 GitHub Pages에 배포합니다. 생성된 글이 없거나 검증·빌드가 실패하면 게시하지 않습니다. 결과와 사용량은 Actions 실행 기록에서 확인할 수 있습니다.
 
@@ -39,7 +39,7 @@ npm run build
 필요한 Secrets:
 
 - `OPENAI_API_KEY`
-- `OPENAI_MODEL` 선택 사항, 기본값은 `gpt-4o-mini`
+- `OPENAI_MODEL` 선택 사항, 기본값은 `gpt-6-luna`
 
 수동 실행할 때는 GitHub Actions의 **Daily Agent Blog Draft** 워크플로에서 category/topic/post_count를 직접 넣을 수 있습니다. `master`에서 실행해야 게시됩니다.
 
