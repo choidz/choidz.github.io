@@ -839,8 +839,9 @@ async function searchVelog(keyword, maxResults = VELOG_SEARCH_RESULTS) {
       variables: { keyword, offset: 0, limit: maxResults },
     }),
   });
-  if (!response.ok) return [];
+  if (!response.ok) throw new Error(`HTTP ${response.status}: velog search`);
   const data = await response.json();
+  if (data?.errors?.length) throw new Error(`velog search: ${data.errors[0].message}`);
   const posts = data?.data?.searchPosts?.posts || [];
 
   return posts
@@ -863,7 +864,18 @@ async function searchSources(keyword) {
     searches.push(searchNaverBlog(keyword, NAVER_SEARCH_RESULTS));
   }
 
-  const [tistory, velog, naver] = await Promise.allSettled(searches);
+  const settled = await Promise.allSettled(searches);
+  const [tistory, velog, naver] = settled;
+  console.log(
+    `[agent] search "${keyword}": ${["tistory", "velog", "naver"]
+      .slice(0, settled.length)
+      .map((name, index) =>
+        settled[index].status === "fulfilled"
+          ? `${name}=${settled[index].value.length}`
+          : `${name}=failed (${settled[index].reason?.message})`
+      )
+      .join(", ")}`
+  );
 
   const combined = [
     ...(tistory.status === "fulfilled" ? tistory.value : []),
@@ -1157,6 +1169,14 @@ function makeSearchKeyword(topic) {
   return `${normalized} ${suffix}`;
 }
 
+// 검색 결과가 적을 때 "해결", "원인" 같은 일반어를 뺀 핵심어로 다시 찾습니다.
+function makeCoreKeyword(topic) {
+  return String(topic || "")
+    .replace(/해결|원인과|원인|방법|분석|오류|점검|확인|디버깅|때문에|순서/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function generatePost({ category, topic, posts, dryRun }) {
   const keyword = makeSearchKeyword(topic);
 
@@ -1164,7 +1184,13 @@ async function generatePost({ category, topic, posts, dryRun }) {
   console.log(`[agent] topic=${topic}`);
   console.log(`[agent] keyword=${keyword}`);
 
-  const searchResults = await searchSources(keyword);
+  let searchResults = await searchSources(keyword);
+  const coreKeyword = makeCoreKeyword(topic);
+  if (searchResults.length < 3 && coreKeyword && coreKeyword !== keyword) {
+    const known = new Set(searchResults.map((item) => item.url));
+    const more = await searchSources(coreKeyword);
+    searchResults = [...searchResults, ...more.filter((item) => !known.has(item.url))];
+  }
   console.log(`[agent] search results=${searchResults.length}`);
   const articles = await fetchSourceArticles(searchResults, topic, category);
   console.log(`[agent] fetched articles=${articles.length}`);
