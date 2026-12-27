@@ -1,8 +1,8 @@
 import * as cheerio from "cheerio";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import path from "node:path";
 import TurndownService from "turndown";
+import { mapOutsideFences, stripFences } from "./markdown-utils.mjs";
 
 const SITE_URL = "https://choidz.github.io";
 const POSTS_DIR = path.join(process.cwd(), "public", "posts");
@@ -14,9 +14,7 @@ const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 const DEFAULT_POST_COUNT = 1;
 const MAX_POST_COUNT = 2;
-const MAX_IMAGES_PER_POST = 2;
 const MIN_IMAGES_PER_POST = 1;
-const MAX_IMAGE_CANDIDATES = 16;
 const MIN_IMAGE_PLACEMENT_SCORE = 12;
 const MIN_BODY_CHARS = 1600;
 const MIN_H2_COUNT = 3;
@@ -25,12 +23,6 @@ const VELOG_SEARCH_RESULTS = 8;
 const NAVER_SEARCH_RESULTS = 0;
 const MAX_SOURCE_ARTICLES = 5;
 const MAX_ATTEMPTS_PER_POST = 10;
-const REJECT_IMAGE_PATTERN =
-  /advert|advertise|ads?|banner|logo|profile|avatar|emoji|icon|comment|sponsor|promo|coupon|qr|placeholder|post-thumbnail|thumbnail|spinner|loading|blank|sprite|training|course|certified|trainer|webinar|seminar|lecture|웨비나|교육|세미나|강의|이벤트|패키지|공유|할인|프로모션|신청/i;
-const REJECT_PERSON_IMAGE_PATTERN =
-  /profile|avatar|portrait|selfie|face|person|people|human|baby|child|children|kid|kids|프로필|얼굴|인물|사람|아기|아이|어린이|유아|남자|여자|셀카|증명사진/i;
-const TECHNICAL_IMAGE_PATTERN =
-  /error|exception|timeout|gateway|nginx|apache|server|http|api|log|terminal|console|shell|config|configuration|code|stack|trace|dashboard|grafana|prometheus|zabbix|kubernetes|docker|git|mysql|database|query|screenshot|capture|diagram|architecture|오류|에러|로그|터미널|콘솔|명령|설정|코드|서버|장애|대시보드|화면|캡처|스크린샷|구성|아키텍처|다이어그램|쿼리|타임아웃|게이트웨이|응답|프록시/i;
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
@@ -318,6 +310,90 @@ const SIMILARITY_STOP_WORDS = new Set([
   "with",
 ]);
 
+// 같은 오류를 한글과 영어로 쓴 글을 같은 주제로 보기 위한 표기 통일 목록입니다.
+const TOPIC_SYNONYMS = [
+  [/데드락|교착\s*상태/g, " deadlock "],
+  [/(?:머지|병합)\s*충돌/g, " merge conflict "],
+  [/커넥션\s*풀|connection\s+pool/g, " connectionpool "],
+  [/고갈|exhausted/g, " exhausted "],
+  [/데이터베이스/g, " database "],
+  [/데이터\s*소스/g, " datasource "],
+  [/연결/g, " connection "],
+  [/인증서/g, " certificate "],
+  [/인증/g, " authentication "],
+  [/검증/g, " verify "],
+  [/실패/g, " failed "],
+  [/슬로우\s*쿼리/g, " slow query "],
+  [/클러스터/g, " cluster "],
+  [/준비되지|not\s+ready(?:\s+yet)?/g, " notready "],
+  [/서버/g, " server "],
+  [/디스크\s*사용량/g, " disk usage "],
+  [/100\s*(?:%|percent)/g, " 100 "],
+  [/시간\s*범위/g, " time range "],
+  [/타임아웃/g, " timeout "],
+  [/쿼리/g, " query "],
+  [/차원/g, " dimension "],
+  [/dimensions/g, " dimension "],
+  [/불일치|mismatch|different/g, " mismatch "],
+  [/스키마/g, " schema "],
+  [/도구\s*호출|tool\s+calling/g, " toolcall "],
+  [/validation/g, " verify "],
+  [/비밀\s*키/g, " secret "],
+  [/찾을\s*수\s*없|찾지\s*못/g, " notfound "],
+  [/not\s+found|cannot\s+find/g, " notfound "],
+  [/위치/g, " location "],
+  [/빌드/g, " build "],
+  [/호출\s*한도\s*초과|quota\s+exceeded/g, " quota "],
+  [/비동기/g, " async "],
+  [/컨테이너/g, " container "],
+  [/종료\s*코드|exited/g, " exited "],
+  [/정책/g, " policy "],
+  [/차단|blocked/g, " blocked "],
+  [/에이전트/g, " agent "],
+  [/메모리/g, " memory "],
+  [/네임스페이스/g, " namespace "],
+  [/타입/g, " type "],
+  [/c#/g, " csharp "],
+  [/\.net\b/g, " dotnet "],
+];
+
+const TOPIC_GENERIC_TOKENS = new Set([
+  "해결", "원인", "오류", "에러", "문제", "방법", "분석", "확인", "점검", "가이드", "정리",
+  "실무", "완벽", "발생", "증상", "절차", "단계별", "순서", "대표", "상태", "실행", "동작",
+  "안됨", "안함", "않는", "않을", "때의", "되지", "실행되지", "동작하지", "위한", "대한",
+  "에서", "으로", "그리고", "없음", "없는", "없다는", "때문에", "사용법", "디버깅", "처리",
+  "the", "and", "for", "with", "is", "not", "in", "to", "on", "of", "or", "err", "error",
+  "server", "failed", "issue", "fix", "detected", "않았습니다", "guide", "how", "why",
+]);
+
+function topicTokens(value) {
+  let text = String(value || "").normalize("NFKC").toLowerCase();
+  for (const [pattern, replacement] of TOPIC_SYNONYMS) text = text.replace(pattern, replacement);
+  text = normalizeForSimilarity(text)
+    // "crontab이", "java에서"처럼 영문에 붙은 조사를 떼어냅니다.
+    .replace(/([a-z0-9])(?=\p{Script=Hangul})/gu, "$1 ");
+  return new Set(
+    text
+      .split(/\s+/)
+      .map((token) => token.replace(/(\p{Script=Hangul}{2,}?)(?:하기|하는|에서|으로|의|과|와|은|는|이|가|을|를)$/u, "$1"))
+      .filter((token) => token.length > 1 && !TOPIC_GENERIC_TOKENS.has(token))
+  );
+}
+
+function findSimilarPost({ topic = "", title = "" }, posts) {
+  const targets = [topicTokens(topic), topicTokens(title)].filter((tokens) => tokens.size);
+
+  for (const post of posts) {
+    const postTokens = topicTokens(post.title);
+    for (const tokens of targets) {
+      const shared = [...tokens].filter((token) => postTokens.has(token)).length;
+      if (shared / tokens.size >= 0.75) return post;
+    }
+  }
+
+  return null;
+}
+
 const RELEVANCE_GENERIC_TOKENS = new Set([
   "해결",
   "원인",
@@ -404,37 +480,6 @@ function isSourceRelevant(article, topic = "", category = "") {
   return sourceRelevanceScore(article, topic, category) > 0;
 }
 
-function findSimilarPost({ topic = "", title = "", slug = "" }, posts) {
-  const targetTokens = similarityTokens(topic, title, slug);
-  const targetText = normalizeForSimilarity(`${topic} ${title} ${slug}`);
-
-  for (const post of posts) {
-    const postText = normalizeForSimilarity(
-      `${post.title || ""} ${post.slug || ""}`
-    );
-    if (
-      targetText.length >= 10 &&
-      postText.length >= 10 &&
-      (targetText.includes(postText) || postText.includes(targetText))
-    ) {
-      return post;
-    }
-
-    const postTokens = similarityTokens(
-      post.title,
-      post.slug,
-      ...(Array.isArray(post.tags) ? post.tags : [])
-    );
-    const { shared, ratio } = similarityScore(targetTokens, postTokens);
-
-    if ((shared >= 2 && ratio >= 0.7) || (shared >= 3 && ratio >= 0.5) || shared >= 4) {
-      return post;
-    }
-  }
-
-  return null;
-}
-
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
 function nowKstDate() {
@@ -497,239 +542,14 @@ async function httpGet(url) {
   return response.text();
 }
 
-async function httpGetBytes(url) {
-  const response = await fetch(url, {
-    headers: {
-      "User-Agent": UA,
-      Accept: "image/avif,image/webp,image/png,image/jpeg,image/*,*/*;q=0.8",
-      "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
-      Referer: SITE_URL,
-    },
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
-  const contentType = response.headers.get("content-type") || "";
-  if (!contentType.startsWith("image/")) {
-    throw new Error(`Not an image: ${contentType || "unknown content type"}`);
-  }
-  const bytes = Buffer.from(await response.arrayBuffer());
-  if (bytes.length < 4096) throw new Error("Image is too small");
-  if (bytes.length > 8 * 1024 * 1024) throw new Error("Image is too large");
-  const dimensions = getImageDimensions(bytes, contentType);
-  if (dimensions) {
-    const ratio = dimensions.width / dimensions.height;
-    if (dimensions.width < 320 || dimensions.height < 160) {
-      throw new Error(`Image dimensions are too small: ${dimensions.width}x${dimensions.height}`);
-    }
-    if (ratio > 4 || ratio < 0.2) {
-      throw new Error(`Image aspect ratio looks like an ad banner: ${dimensions.width}x${dimensions.height}`);
-    }
-  }
-  return { bytes, contentType };
-}
-
-function getImageDimensions(bytes, contentType) {
-  if (contentType.includes("png") && bytes.length >= 24) {
-    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
-  }
-
-  if ((contentType.includes("jpeg") || contentType.includes("jpg")) && bytes.length >= 4) {
-    let offset = 2;
-    while (offset + 9 < bytes.length) {
-      if (bytes[offset] !== 0xff) break;
-      const marker = bytes[offset + 1];
-      const length = bytes.readUInt16BE(offset + 2);
-      if (marker >= 0xc0 && marker <= 0xc3) {
-        return {
-          height: bytes.readUInt16BE(offset + 5),
-          width: bytes.readUInt16BE(offset + 7),
-        };
-      }
-      offset += 2 + length;
-    }
-  }
-
-  return null;
-}
-
 function getPostCount() {
   const raw = Number(process.env.AGENT_POST_COUNT || DEFAULT_POST_COUNT);
   if (!Number.isFinite(raw) || raw < 1) return DEFAULT_POST_COUNT;
   return Math.max(1, Math.min(Math.floor(raw), MAX_POST_COUNT));
 }
 
-function makeAbsoluteUrl(src, baseUrl) {
-  if (!src || src.startsWith("data:") || src.startsWith("blob:")) return "";
-  try {
-    return new URL(src, baseUrl).toString();
-  } catch {
-    return "";
-  }
-}
-
-function imageExtension(contentType, url) {
-  if (contentType.includes("png")) return "png";
-  if (contentType.includes("webp")) return "webp";
-  if (contentType.includes("gif")) return "gif";
-  if (contentType.includes("jpeg") || contentType.includes("jpg")) return "jpg";
-  const match = new URL(url).pathname.match(/\.(png|jpe?g|webp|gif)$/i);
-  return match ? match[1].replace("jpeg", "jpg").toLowerCase() : "jpg";
-}
-
-function isRejectedImage(src, alt = "", contextText = "", sourceTitle = "") {
-  if (!src) return true;
-  if (/\.(svg|ico)(?:$|\?)/i.test(src)) return true;
-  const text = `${src} ${alt} ${contextText} ${sourceTitle}`;
-  return REJECT_IMAGE_PATTERN.test(text) || REJECT_PERSON_IMAGE_PATTERN.test(text);
-}
-
-function hasTechnicalImageSignal(image) {
-  return TECHNICAL_IMAGE_PATTERN.test(`${image.alt || ""} ${image.contextText || ""} ${image.url || ""}`);
-}
-
 function compactText(text, limit = 500) {
   return String(text || "").replace(/\s+/g, " ").trim().slice(0, limit);
-}
-
-function imageContextText($, image) {
-  const figure = image.closest("figure");
-  const parent = image.parent();
-  const block = image.closest("p, li, section, article, figure");
-  const context = [
-    image.attr("alt") || "",
-    image.attr("title") || "",
-    figure.find("figcaption").text(),
-    parent.text(),
-    block.prev().text(),
-    block.next().text(),
-  ];
-
-  return compactText(context.join(" "));
-}
-
-function collectImageUrls($, container, baseUrl, sourceUrl) {
-  const candidates = [];
-  const seen = new Set();
-
-  const bestFromSrcset = (srcset = "") =>
-    String(srcset)
-      .split(",")
-      .map((part) => part.trim().split(/\s+/)[0])
-      .filter(Boolean)
-      .at(-1) || "";
-
-  const add = (src, alt = "", contextText = "") => {
-    const absolute = makeAbsoluteUrl(src, baseUrl);
-    if (!absolute || seen.has(absolute)) return;
-    if (isRejectedImage(absolute, `${alt} ${contextText}`)) return;
-    seen.add(absolute);
-    candidates.push({
-      url: absolute,
-      alt: compactText(alt, 120),
-      contextText,
-      sourceUrl,
-    });
-  };
-
-  container.find("img").each((_, element) => {
-    const image = $(element);
-    add(
-      image.attr("data-lazy-src") ||
-        image.attr("data-src") ||
-        image.attr("data-original") ||
-        bestFromSrcset(image.attr("srcset")) ||
-        bestFromSrcset(image.attr("data-srcset")) ||
-        image.attr("src") ||
-        "",
-      image.attr("alt") || "",
-      imageContextText($, image)
-    );
-  });
-
-  return candidates.slice(0, 24);
-}
-
-function scoreImageCandidate(image, topic = "", category = "", body = "") {
-  const topicTokens = similarityTokens(topic, category.replace("#", ""));
-  const bodyTokens = similarityTokens(body);
-  const imageTokens = similarityTokens(image.alt, image.contextText, image.url);
-  const sourceTokens = similarityTokens(image.sourceTitle);
-  const sourceRelevance = Number(image.sourceRelevance || 0);
-  const directScore = similarityScore(topicTokens, imageTokens).shared;
-  const bodyScore = similarityScore(bodyTokens, imageTokens).shared;
-  const sourceScore = similarityScore(topicTokens, sourceTokens).shared * 2;
-  const hasUsefulAlt = String(image.alt || "").trim().length >= 3;
-  const hasUsefulContext = String(image.contextText || "").trim().length >= 10;
-  const hasSourceMatch = sourceScore > 0;
-
-  if (sourceRelevance <= 0) return 0;
-  if (!hasUsefulAlt && !hasUsefulContext && !hasSourceMatch) return 0;
-  if (directScore === 0 && bodyScore < 2 && !hasSourceMatch) return 0;
-
-  return directScore * 10 + bodyScore * 3 + sourceScore + sourceRelevance * 5 + (hasUsefulAlt ? 2 : 0);
-}
-
-function getImageCandidates(articles, topic = "", category = "", body = "") {
-  return articles
-    .flatMap((article) =>
-      (article.images || []).map((image) => ({
-        ...image,
-        sourceTitle: article.title,
-        sourceRelevance: sourceRelevanceScore(article, topic, category),
-      }))
-    )
-    .filter((image) => !isRejectedImage(image.url, image.alt, image.contextText, image.sourceTitle))
-    .filter((image) => hasTechnicalImageSignal(image))
-    .map((image) => ({
-      ...image,
-      score: scoreImageCandidate(image, topic, category, body),
-    }))
-    .filter((image) => image.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, MAX_IMAGE_CANDIDATES)
-    .map((image, index) => ({ ...image, index }));
-}
-
-async function downloadPostImages(articles, slug, topic = "", category = "", body = "") {
-  const downloaded = [];
-  const candidates = getImageCandidates(articles, topic, category, body);
-  const seen = new Set();
-  console.log(
-    `[agent] image candidates=${candidates.length} raw=${articles.reduce(
-      (sum, article) => sum + (article.images?.length || 0),
-      0
-    )}`
-  );
-
-  await mkdir(IMAGES_DIR, { recursive: true });
-
-  for (const image of candidates) {
-    if (downloaded.length >= MAX_IMAGES_PER_POST) break;
-    if (!image.url || seen.has(image.url)) continue;
-    seen.add(image.url);
-
-    try {
-      const { bytes, contentType } = await httpGetBytes(image.url);
-      const hash = createHash("sha1").update(bytes).digest("hex").slice(0, 8);
-      const ext = imageExtension(contentType, image.url);
-      const filename = `${slug}-${String(downloaded.length).padStart(2, "0")}-${hash}.${ext}`;
-      await writeFile(path.join(IMAGES_DIR, filename), bytes);
-      downloaded.push({
-        index: image.index,
-        alt: image.alt || "참고 이미지",
-        contextText: image.contextText || "",
-        sourceTitle: image.sourceTitle || "",
-        sourceRelevance: image.sourceRelevance || 0,
-        score: image.score || 0,
-        path: `/images/posts/${filename}`,
-        sourceUrl: image.sourceUrl,
-      });
-    } catch (error) {
-      console.warn(`[warn] image download failed: ${image.url} (${error.message})`);
-    }
-  }
-
-  console.log(`[agent] downloaded images=${downloaded.length}`);
-  return downloaded;
 }
 
 function escapeXml(value) {
@@ -741,28 +561,25 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
-function wrapSvgText(value, maxLength = 24, maxLines = 3) {
-  const words = String(value || "").trim().split(/\s+/).filter(Boolean);
+// 한글은 영문보다 넓으므로 글자 수가 아니라 대략적인 폭(em)으로 줄을 나눕니다.
+function textWidth(value) {
+  return [...String(value)].reduce(
+    (sum, char) => sum + (/[\u1100-\uffff]/.test(char) ? 0.95 : /[A-Z@%&]/.test(char) ? 0.72 : 0.56),
+    0
+  );
+}
+
+function wrapSvgText(value, maxWidth = 14.5, maxLines = 4) {
   const lines = [];
-  let current = "";
-
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxLength || !current) {
-      current = candidate;
-      continue;
-    }
-    lines.push(current);
-    current = word;
-    if (lines.length >= maxLines - 1) break;
+  for (const word of String(value || "").trim().split(/\s+/).filter(Boolean)) {
+    const last = lines.length - 1;
+    if (last >= 0 && textWidth(`${lines[last]} ${word}`) <= maxWidth) lines[last] += ` ${word}`;
+    else lines.push(word);
   }
-
-  if (current && lines.length < maxLines) lines.push(current);
-  const joined = lines.join(" ");
-  if (joined.length < String(value || "").trim().length && lines.length) {
-    lines[lines.length - 1] = `${lines[lines.length - 1].slice(0, maxLength - 1)}…`;
-  }
-  return lines;
+  if (lines.length <= maxLines) return lines;
+  const visible = lines.slice(0, maxLines);
+  visible[maxLines - 1] += "…";
+  return visible;
 }
 
 function categoryPalette(category) {
@@ -782,9 +599,10 @@ async function createTechnicalFallbackImage({ slug, title, topic, category }) {
   await mkdir(IMAGES_DIR, { recursive: true });
   const filename = `${slug}-00-generated.svg`;
   const [startColor, endColor] = categoryPalette(category);
-  const titleLines = wrapSvgText(title || topic, 25, 3);
+  const label = /오류|에러|문제|실패|해결|원인|error/i.test(title || topic) ? "TROUBLESHOOTING" : "ENGINEERING NOTES";
+  const titleLines = wrapSvgText(title || topic);
   const tspans = titleLines
-    .map((line, index) => `<tspan x="88" dy="${index === 0 ? 0 : 62}">${escapeXml(line)}</tspan>`)
+    .map((line, index) => `<tspan x="88" dy="${index === 0 ? 0 : 60}">${escapeXml(line)}</tspan>`)
     .join("");
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${escapeXml(topic)} 기술 다이어그램">
@@ -804,14 +622,14 @@ async function createTechnicalFallbackImage({ slug, title, topic, category }) {
   <circle cx="116" cy="105" r="9" fill="#fb7185"/>
   <circle cx="146" cy="105" r="9" fill="#fbbf24"/>
   <circle cx="176" cy="105" r="9" fill="#34d399"/>
-  <text x="88" y="180" fill="#a7f3d0" font-size="24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">${escapeXml(category.replace("#", ""))} · TROUBLESHOOTING</text>
-  <text x="88" y="270" fill="#ffffff" font-size="48" font-weight="700" font-family="Pretendard, Noto Sans KR, Arial, sans-serif">${tspans}</text>
+  <text x="88" y="180" fill="#a7f3d0" font-size="24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">${escapeXml(category.replace("#", ""))} · ${label}</text>
+  <text x="88" y="255" fill="#ffffff" font-size="48" font-weight="700" font-family="Pretendard, Noto Sans KR, Arial, sans-serif">${tspans}</text>
   <g transform="translate(825 218)" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
     <rect x="0" y="0" width="220" height="150" rx="22"/>
     <path d="M38 48l38 30-38 30M98 110h72"/>
     <path d="M70 190h150M95 160v30M195 160v30" opacity="0.65"/>
   </g>
-  <text x="88" y="520" fill="#cbd5e1" font-size="24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CHOI.DEV / practical engineering notes</text>
+  <text x="88" y="520" fill="#cbd5e1" font-size="24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CHOIOKI.DEV / practical engineering notes</text>
 </svg>`;
   await writeFile(path.join(IMAGES_DIR, filename), svg, "utf8");
   console.log(`[agent] generated fallback image=${filename}`);
@@ -828,7 +646,7 @@ async function createTechnicalFallbackImage({ slug, title, topic, category }) {
   };
 }
 
-async function cleanupDownloadedImages(images) {
+async function cleanupImages(images) {
   for (const image of images) {
     if (!image.path?.startsWith("/images/posts/")) continue;
     try {
@@ -1095,7 +913,6 @@ async function fetchArticle(url) {
     "Untitled";
 
   container.find("script, style, iframe, noscript").remove();
-  const images = collectImageUrls($, container, targetUrl, url);
   const markdown = turndown.turndown(container.html() || "");
   const cleaned = markdown
     .replace(/\n{4,}/g, "\n\n")
@@ -1106,31 +923,24 @@ async function fetchArticle(url) {
     title: title.replace(/\s*:\s*네이버 블로그\s*$/i, "").trim(),
     url,
     content_md: cleaned.slice(0, 5500),
-    images,
   };
 }
 
 async function fetchSourceArticles(results, topic = "", category = "") {
   const articles = [];
-  const fallbackArticles = [];
   for (const result of results) {
     if (articles.length >= MAX_SOURCE_ARTICLES) break;
     try {
       const article = { ...(await fetchArticle(result.url)), source: result.source };
       if (article.content_md.length > 500 && isSourceRelevant(article, topic, category)) {
-        const hasImageCandidate = getImageCandidates([article], topic, category).length >= 1;
-        if (hasImageCandidate) {
-          articles.push(article);
-        } else if (fallbackArticles.length < MAX_SOURCE_ARTICLES) {
-          fallbackArticles.push(article);
-        }
+        articles.push(article);
       }
       await new Promise((resolve) => setTimeout(resolve, 250));
     } catch (error) {
       console.warn(`[warn] fetch failed: ${result.url} (${error.message})`);
     }
   }
-  return articles.length ? articles : fallbackArticles.slice(0, MAX_SOURCE_ARTICLES);
+  return articles;
 }
 
 function extractJson(text) {
@@ -1304,7 +1114,8 @@ ${category} 영역에서는 설정 자체보다 운영 중에 남는 기록과 �
 function validateGeneratedPost({ topic, category, title, description, body, slug, posts, articles }) {
   const errors = [];
   const plain = plainMarkdownText(body);
-  const h2Count = (body.match(/^##\s+/gm) || []).length;
+  const prose = stripFences(body);
+  const h2Count = (prose.match(/^##\s+/gm) || []).length;
 
   if (title.length < 12 || title.length > 90) errors.push("title length is out of range");
   if (description.length < 50 || description.length > 160) {
@@ -1312,7 +1123,7 @@ function validateGeneratedPost({ topic, category, title, description, body, slug
   }
   if (plain.length < MIN_BODY_CHARS) errors.push(`body is too short: ${plain.length}`);
   if (h2Count < MIN_H2_COUNT) errors.push(`not enough sections: ${h2Count}`);
-  const shortSections = String(body || "")
+  const shortSections = prose
     .split(/^##\s+/gm)
     .slice(1)
     .map((section) => {
@@ -1327,7 +1138,7 @@ function validateGeneratedPost({ topic, category, title, description, body, slug
   if (shortSections.length) {
     errors.push(`empty or too-short sections: ${shortSections.join(", ")}`);
   }
-  if (/^#\s+/m.test(body)) errors.push("body contains an H1 heading after normalization");
+  if (/^#\s+/m.test(prose)) errors.push("body contains an H1 heading after normalization");
   if (hasRepeatedParagraph(body)) errors.push("body has repeated paragraphs");
   if (findLongCopiedSentence(body, articles)) errors.push("body appears to copy a source sentence");
   if (!hasTroubleshootingStructure(body)) {
@@ -1358,17 +1169,11 @@ async function generatePost({ category, topic, posts, dryRun }) {
   const articles = await fetchSourceArticles(searchResults, topic, category);
   console.log(`[agent] fetched articles=${articles.length}`);
 
-  const initialImageCandidates = getImageCandidates(articles, topic, category);
-  console.log(`[agent] usable image candidates before generation=${initialImageCandidates.length}`);
-
   if (!articles.length) {
     console.warn(
       "[warn] skipped topic because no usable source article was fetched"
     );
     return null;
-  }
-  if (!dryRun && initialImageCandidates.length < MIN_IMAGES_PER_POST) {
-    console.warn("[warn] no usable source image; a generated technical image will be used");
   }
 
   const generated = await synthesizePost({ topic, category, articles });
@@ -1392,7 +1197,9 @@ async function generatePost({ category, topic, posts, dryRun }) {
     ...(Array.isArray(generated.tags) ? generated.tags.map(normalizeTag) : []),
   ];
   const uniqueTags = [...new Set(tags)].slice(0, 6);
-  const normalizedBody = String(generated.markdownBody || "").replace(/^#\s+/gm, "## ");
+  const normalizedBody = mapOutsideFences(generated.markdownBody, (text) =>
+    text.replace(/^#\s+/gm, "## ").replace(/^---\s*$/gm, "")
+  );
   const body = ensureMinimumBodyLength(normalizedBody, topic, category);
   const generatedDescription = String(generated.description || "").trim();
   const description = (generatedDescription.length >= 50
@@ -1414,44 +1221,14 @@ async function generatePost({ category, topic, posts, dryRun }) {
     return null;
   }
 
-  const downloadedImages = dryRun
+  // 다른 블로그의 이미지는 저작권 문제가 있어 내려받지 않고 직접 만든 이미지만 사용합니다.
+  const ownImages = dryRun
     ? []
-    : await downloadPostImages(articles, slug, topic, category, body);
-  let { body: bodyWithImages, usedImages } = placeImagesInBody(
-    body,
-    downloadedImages,
-    topic,
-    category
-  );
-  let unusedImages = downloadedImages.filter(
-    (image) => !usedImages.some((used) => used.path === image.path)
-  );
-  if (!dryRun && unusedImages.length) {
-    await cleanupDownloadedImages(unusedImages);
-  }
-
-  if (!dryRun && usedImages.length < MIN_IMAGES_PER_POST) {
-    await cleanupDownloadedImages(usedImages);
-    const fallbackImage = await createTechnicalFallbackImage({
-      slug,
-      title,
-      topic,
-      category,
-    });
-    ({ body: bodyWithImages, usedImages } = placeImagesInBody(
-      body,
-      [fallbackImage],
-      topic,
-      category
-    ));
-    unusedImages = [fallbackImage].filter(
-      (image) => !usedImages.some((used) => used.path === image.path)
-    );
-    if (unusedImages.length) await cleanupDownloadedImages(unusedImages);
-  }
+    : [await createTechnicalFallbackImage({ slug, title, topic, category })];
+  const { body: bodyWithImages, usedImages } = placeImagesInBody(body, ownImages, topic, category);
   console.log(`[agent] placed images=${usedImages.length}`);
   if (!dryRun && usedImages.length < MIN_IMAGES_PER_POST) {
-    await cleanupDownloadedImages(usedImages);
+    await cleanupImages(ownImages);
     console.warn(
       `[warn] skipped generated post because placed images are below ${MIN_IMAGES_PER_POST}`
     );

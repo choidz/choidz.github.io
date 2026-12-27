@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { stripFences } from "./markdown-utils.mjs";
 
 const root = process.cwd();
 const manifestPath = path.join(root, "public", "posts", "index.json");
@@ -28,7 +29,7 @@ function plainMarkdownText(markdown) {
 }
 
 function findEmptySections(markdown) {
-  const sections = String(markdown || "").split(/^##\s+/gm).slice(1);
+  const sections = stripFences(markdown).split(/^##\s+/gm).slice(1);
   return sections
     .map((section) => {
       const [title = "", ...rest] = section.split(/\r?\n/);
@@ -43,7 +44,8 @@ function findEmptySections(markdown) {
 function validatePost(post, markdown, knownSlugs) {
   const errors = [];
   const plain = plainMarkdownText(markdown);
-  const h2Count = (markdown.match(/^##\s+/gm) || []).length;
+  const prose = stripFences(markdown);
+  const h2Count = (prose.match(/^##\s+/gm) || []).length;
   const localImages = markdown.match(/!\[[^\]]*\]\(\/images\/posts\/[^)\s]+\)/g) || [];
 
   if (!ERROR_PATTERN.test(`${post.title} ${post.description}`)) {
@@ -52,12 +54,12 @@ function validatePost(post, markdown, knownSlugs) {
   if (plain.length < 1400) errors.push(`body is too short: ${plain.length}`);
   if (h2Count < 3) errors.push(`not enough H2 sections: ${h2Count}`);
   if (!/```[\s\S]+?```/.test(markdown)) errors.push("missing fenced code block");
-  if (/^#\s+/m.test(markdown.replace(/^#\s+.+\r?\n/, ""))) {
+  if (/^#\s+/m.test(prose.replace(/^#\s+.+\r?\n/, ""))) {
     errors.push("body contains an extra H1 heading");
   }
-  if (/^---\s*$/m.test(markdown)) errors.push("contains standalone horizontal rule");
+  if (/^---\s*$/m.test(prose)) errors.push("contains standalone horizontal rule");
   if (/!\[[^\]]*\]\(https?:\/\//i.test(markdown)) errors.push("contains external hotlinked image");
-  if (REJECT_PERSON_IMAGE_PATTERN.test(markdown)) {
+  if (REJECT_PERSON_IMAGE_PATTERN.test((prose.match(/!\[[^\]]*\]\([^)]+\)/g) || []).join(" "))) {
     errors.push("contains person/profile related image text");
   }
   if (localImages.length < MIN_IMAGES_PER_POST) {
