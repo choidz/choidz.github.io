@@ -1,7 +1,5 @@
 # shadcn/ui path alias 오류 해결: @/components를 찾지 못할 때
 
-## shadcn/ui path alias 오류 해결: `@/components`를 찾지 못할 때
-
 shadcn/ui 컴포넌트를 추가한 뒤 `@/components/ui/button` 같은 import에서 오류가 발생하면, 먼저 프로젝트의 실제 디렉터리 구조와 별칭 설정이 서로 같은 경로를 가리키는지 확인해야 합니다. 이 글에서는 `src` 폴더를 사용하는 TypeScript 프로젝트를 예로 들어, CLI 설정부터 생성된 import까지 점검하는 방법을 정리합니다. 프로젝트가 JavaScript라면 `tsconfig.json` 대신 `jsconfig.json`에 같은 방식으로 설정할 수 있습니다.
 
 ![shadcn ui path alias 오류 해결 기술 다이어그램](/images/posts/shadcn-ui-path-alias-오류-해결-components를-찾지-못할-때-00-generated.svg)

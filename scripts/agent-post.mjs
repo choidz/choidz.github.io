@@ -1073,7 +1073,10 @@ async function generatePost({ category, topic, posts, dryRun }) {
     ...(Array.isArray(generated.tags) ? generated.tags.map(normalizeTag) : []),
   ];
   const uniqueTags = [...new Set(tags)].slice(0, 6);
-  const normalizedBody = mapOutsideFences(generated.markdownBody, (text) =>
+  const normalizedBody = mapOutsideFences(
+    // 모델이 본문 맨 앞에 제목을 한 번 더 쓰면 제거합니다.
+    String(generated.markdownBody || "").replace(/^\s*#\s+[^\n]*\n+/, ""),
+    (text) =>
     text.replace(/^#\s+/gm, "## ").replace(/^---\s*$/gm, "")
   );
   const body = ensureMinimumBodyLength(normalizedBody, topic, category);
