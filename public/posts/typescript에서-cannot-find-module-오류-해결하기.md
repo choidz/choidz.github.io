@@ -56,9 +56,7 @@ npm install --save-dev @types/your-module-name
 
 4. **타입스크립트 서버 재시작**: VSCode를 사용하고 있다면, TypeScript 서버를 재시작하여 변경 사항을 반영합니다. VSCode 명령 팔레트에서 `TypeScript: Restart TS Server`를 선택합니다.
 
-![참고 이미지](/images/posts/typescript에서-cannot-find-module-오류-해결하기-00-e3e6909c.webp)
-
-<small>이미지 출처: https://neos35.tistory.com/entry/%ED%83%80%EC%9E%85%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%95%94%EC%8B%9C%EC%A0%81-any-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0%EF%BD%9CTS7006-%EC%9B%90%EC%9D%B8%EA%B3%BC-%EC%A1%B0%EC%B9%98-%EC%88%9C%EC%84%9C</small>
+![TypeScript에서 Cannot find module 오류 해결하기](/images/posts/typescript에서-cannot-find-module-오류-해결하기-00-generated.svg)
 
 ## 흔한 실수: 경로 및 대소문자 확인
 

@@ -64,9 +64,7 @@ MissingPluginException을 방지하기 위해 다음과 같은 체크리스트�
 
 이 체크리스트를 통해 MissingPluginException 오류를 예방할 수 있습니다. Flutter 개발 시 주의 깊게 확인하여 문제를 사전에 방지하는 것이 중요합니다.
 
-![참고 이미지](/images/posts/flutter에서-missingpluginexception-오류-해결하기-00-d81cbcaf.png)
-
-<small>이미지 출처: https://etst.tistory.com/381</small>
+![Flutter에서 MissingPluginException 오류 해결하기](/images/posts/flutter에서-missingpluginexception-오류-해결하기-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -74,10 +72,6 @@ MissingPluginException을 방지하기 위해 다음과 같은 체크리스트�
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/flutter에서-missingpluginexception-오류-해결하기-01-eb7963ed.png)
-
-<small>이미지 출처: https://etst.tistory.com/381</small>
 
 ## 참고한 자료
 

@@ -59,9 +59,7 @@ SELECT to_regclass('public.vector_store');
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
 
-![initialize-schema가 켜져야 테이블을 만들고, 테이블이 이미 있으면 기존 컬럼 크기를 유지해 새 dimensions를 무시한다](/images/posts/pgvector의-차원-불일치-오류-해결하기-00-96d978f0.png)
-
-<small>이미지 출처: https://ttukttak-it.tistory.com/entry/Spring-AI-20-pgvector-Ollama-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%A1%B0%ED%95%A9-dimensions-%EB%B6%88%EC%9D%BC%EC%B9%98-%EC%98%A4%EB%A5%98%EC%99%80-%EC%B2%AB-%EC%84%A4%EC%A0%95-%ED%95%A8%EC%A0%95</small>
+![pgvector의 차원 불일치 오류 해결하기](/images/posts/pgvector의-차원-불일치-오류-해결하기-00-generated.svg)
 
 ## 참고한 자료
 

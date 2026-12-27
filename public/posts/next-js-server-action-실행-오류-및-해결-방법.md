@@ -15,9 +15,7 @@ npm run dev
 
 이 명령어를 통해 서버에서 발생하는 오류 메시지를 실시간으로 확인할 수 있습니다. 또한, Next.js의 로그를 통해 요청 및 응답의 흐름을 추적할 수 있습니다.
 
-![참고 이미지](/images/posts/next-js-server-action-실행-오류-및-해결-방법-01-e122958b.png)
-
-<small>이미지 출처: https://neos35.tistory.com/entry/Nextjs-Convex-AI-%EC%BD%94%EB%93%9C-%EA%B0%90%EC%82%AC%EA%B8%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0%EF%BD%9Cfetch-%EC%A0%9C%ED%95%9C%C2%B7%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83</small>
+![Next.js Server Action 실행 오류 및 해결 방법](/images/posts/next-js-server-action-실행-오류-및-해결-방법-00-generated.svg)
 
 ## 해결 절차: Server Action 분리 및 리팩토링
 1. **Action 분리**: 외부 API 호출을 수행하는 코드를 별도의 action으로 분리합니다. 이를 통해 query와 mutation의 제약을 피할 수 있습니다.
@@ -74,10 +72,6 @@ npx convex env list
 - [ ] 동시성 문제를 피하기 위한 로직이 포함되었는가?
 
 이러한 점들을 체크리스트로 관리하면 비슷한 오류를 예방할 수 있습니다. Next.js의 Server Action을 효과적으로 활용하기 위해서는 이러한 제약 사항을 이해하고, 올바른 패턴으로 코드를 작성하는 것이 중요합니다.
-
-![참고 이미지](/images/posts/next-js-server-action-실행-오류-및-해결-방법-00-801a81f7.png)
-
-<small>이미지 출처: https://neos35.tistory.com/entry/Nextjs-Convex-AI-%EC%BD%94%EB%93%9C-%EA%B0%90%EC%82%AC%EA%B8%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0%EF%BD%9Cfetch-%EC%A0%9C%ED%95%9C%C2%B7%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83</small>
 
 ## 참고한 자료
 

@@ -41,9 +41,7 @@ scrape_configs:
 
 3. **네트워크 상태 점검**: Prometheus 서버와 대상 서비스 간의 네트워크 연결 상태를 점검합니다. `ping` 명령어를 사용하여 연결이 가능한지 테스트할 수 있습니다.
 
-![참고 이미지](/images/posts/prometheus-targets-down-문제의-원인과-해결-방법-00-a17f6213.webp)
-
-<small>이미지 출처: https://devlemon.tistory.com/30</small>
+![Prometheus Targets Down 문제의 원인과 해결 방법](/images/posts/prometheus-targets-down-문제의-원인과-해결-방법-00-generated.svg)
 
 ```
 ping localhost
@@ -69,10 +67,6 @@ cat /path/to/your/application.log | grep ERROR
 - [ ] 방화벽 설정을 주기적으로 확인하고 업데이트하기
 
 이러한 절차를 통해 Prometheus의 targets가 down 상태가 되는 문제를 해결하고, 향후 재발을 방지할 수 있습니다. 모니터링 시스템의 안정성을 높이기 위해 정기적인 점검과 유지보수가 필요합니다.
-
-![참고 이미지](/images/posts/prometheus-targets-down-문제의-원인과-해결-방법-01-7f30b2d3.webp)
-
-<small>이미지 출처: https://devlemon.tistory.com/30</small>
 
 ---
 

@@ -6,9 +6,7 @@
 
 리눅스 환경에서 작업을 진행하다 보면, 종종 'no space left on device'라는 오류 메시지를 접할 수 있습니다. 이 오류는 시스템의 디스크 공간이 부족할 때 발생하며, 파일을 생성하거나 수정할 수 없게 됩니다. 예를 들어, 도커 컨테이너를 실행하거나 이미지 빌드를 시도할 때 해당 오류가 발생할 수 있습니다. 다음과 같은 메시지를 확인할 수 있습니다:
 
-![프로필사진](/images/posts/no-space-left-on-device-오류-해결-방법-00-ce9ccaf9.jpg)
-
-<small>이미지 출처: https://happindex.tistory.com/45</small>
+![no space left on device 오류 해결 방법](/images/posts/no-space-left-on-device-오류-해결-방법-00-generated.svg)
 
 ```
 Error response from daemon: no space left on device
@@ -21,10 +19,6 @@ Error response from daemon: no space left on device
 'no space left on device' 오류가 발생하는 주된 원인은 다음과 같습니다:
 1. **디스크 용량 부족**: 사용 중인 파일 시스템의 디스크 용량이 가득 차서 새로운 파일을 생성할 수 없는 경우입니다.
 2. **inode 부족**: 파일 시스템에서 사용 가능한 inode가 부족하여 새로운 파일을 생성할 수 없는 경우도 있습니다. inode는 파일의 메타데이터를 저장하는 데이터 구조로, 파일 수가 많을 경우 inode가 부족할 수 있습니다.
-
-![참고 이미지](/images/posts/no-space-left-on-device-오류-해결-방법-01-12df94cb.png)
-
-<small>이미지 출처: https://kairos-chan.tistory.com/entry/AWS-EC2-No-space-left-on-device-%EC%A6%9D%EC%83%81-%ED%95%B4%EA%B2%B0</small>
 
 디스크 용량 부족은 주로 오래된 로그 파일, 캐시 파일, 사용하지 않는 도커 이미지 등이 쌓여서 발생합니다.
 

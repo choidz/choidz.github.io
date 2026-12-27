@@ -80,9 +80,7 @@ env:
 - **비밀 정보 노출**: GitHub Secrets를 사용하지 않고 민감한 정보를 코드에 작성하는 실수를 피해야 합니다.
 
 ## 마무리
-GitHub Actions를 활용한 CI/CD 배포 자동화는 개발자의 생산성을 크게 향상시킬 수 있습니다. 자동화된 테스트와 배포를 통해 코드의 안정성을 높이고, 배포 실수를 최소화할 수 있습니다. 이번 글에서 소개한 방법을 통해 여러분의 프로젝트에도 CI/CD를 도입해 보시기 바랍니다. ![참고 이미지](/images/posts/github-actions를-활용한-ci-cd-배포-자동화-가이드-00-29b2d91a.png)
-
-<small>이미지 출처: https://blog.naver.com/brotechtalks/224147088780</small>
+GitHub Actions를 활용한 CI/CD 배포 자동화는 개발자의 생산성을 크게 향상시킬 수 있습니다. 자동화된 테스트와 배포를 통해 코드의 안정성을 높이고, 배포 실수를 최소화할 수 있습니다. 이번 글에서 소개한 방법을 통해 여러분의 프로젝트에도 CI/CD를 도입해 보시기 바랍니다. ![GitHub Actions를 활용한 CI/CD 배포 자동화 가이드](/images/posts/github-actions를-활용한-ci-cd-배포-자동화-가이드-00-generated.svg)
 
 ---
 

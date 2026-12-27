@@ -19,9 +19,7 @@ npm ERR! ERESOLVE unable to resolve dependency tree
 3. **package-lock.json 충돌**: 여러 개발자가 동시에 작업할 때 발생할 수 있는 문제입니다.
 4. **node_modules 손상**: 설치 중 문제가 발생하여 의존성이 손상될 수 있습니다.
 
-![참고 이미지](/images/posts/npm-err-eresolve-unable-to-resolve-dependency-tree-오류-해결-방법-00-416799e3.webp)
-
-<small>이미지 출처: https://wooseohome.tistory.com/entry/npm-ERR-peer-dependency-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EB%B2%95</small>
+![npm ERR! ERESOLVE unable to resolve dependency tree 오류 해결 방법](/images/posts/npm-err-eresolve-unable-to-resolve-dependency-tree-오류-해결-방법-00-generated.svg)
 
 이러한 원인들은 프로젝트의 구조나 사용 중인 라이브러리에 따라 다양하게 나타날 수 있습니다.
 
@@ -48,10 +46,6 @@ npm ls react
 ## 해결 절차
 
 1. **의존성 확인**: 위에서 언급한 `npm ls` 명령어를 통해 현재 설치된 패키지의 의존성을 확인합니다. 이를 통해 어떤 패키지가 충돌을 일으키는지 파악할 수 있습니다.
-
-![참고 이미지](/images/posts/npm-err-eresolve-unable-to-resolve-dependency-tree-오류-해결-방법-01-58c1d3b1.webp)
-
-<small>이미지 출처: https://wooseohome.tistory.com/entry/npm-ERR-peer-dependency-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EB%B2%95</small>
 
 2. **버전 조정**: 충돌하는 패키지의 버전을 맞추기 위해 다음 명령어를 사용합니다:
 

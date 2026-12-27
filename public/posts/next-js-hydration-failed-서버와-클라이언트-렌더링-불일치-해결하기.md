@@ -104,9 +104,7 @@ return <div>{resolvedTheme === 'dark' ? '🌙' : '☀️'}</div>;
 
 이와 같은 방법으로 Hydration 오류를 해결하고, 재발을 방지할 수 있습니다. Next.js의 SSR과 CSR 구조를 이해하고 올바르게 활용하는 것이 중요합니다.
 
-![참고 이미지](/images/posts/next-js-hydration-failed-서버와-클라이언트-렌더링-불일치-해결하기-00-3ca3b715.png)
-
-<small>이미지 출처: https://voidfunction-e.tistory.com/entry/Nextjs-Hydration-failed-because-the-initial-UI-does-not-match-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EB%B2%95</small>
+![Next.js Hydration Failed: 서버와 클라이언트 렌더링 불일치 해결하기](/images/posts/next-js-hydration-failed-서버와-클라이언트-렌더링-불일치-해결하기-00-generated.svg)
 
 ---
 

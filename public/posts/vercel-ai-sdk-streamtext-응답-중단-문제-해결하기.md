@@ -44,9 +44,7 @@ const result = streamText({
 
 이와 같은 절차를 통해 Vercel AI SDK의 streamText 응답 중단 문제를 해결하고, 향후 유사한 문제가 발생하지 않도록 예방할 수 있습니다.
 
-![참고 이미지](/images/posts/vercel-ai-sdk-streamtext-응답-중단-문제-해결하기-00-cf564e3e.png)
-
-<small>이미지 출처: https://sshbug.tistory.com/1294</small>
+![Vercel AI SDK streamText 응답 중단 문제 해결하기](/images/posts/vercel-ai-sdk-streamtext-응답-중단-문제-해결하기-00-generated.svg)
 
 ## 참고한 자료
 

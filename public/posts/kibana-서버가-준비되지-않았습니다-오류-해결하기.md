@@ -11,9 +11,7 @@ Kibana server is not ready yet
 
 이 메시지는 Kibana가 Elasticsearch 서버와 연결하지 못했을 때 발생합니다. 일반적으로 Kibana 대시보드에 접근하려고 할 때 이 오류가 발생하며, 이는 사용자에게 Kibana가 정상적으로 작동하지 않음을 알리는 신호입니다.
 
-![참고 이미지](/images/posts/kibana-서버가-준비되지-않았습니다-오류-해결하기-00-ef524d62.png)
-
-<small>이미지 출처: https://lima1016.tistory.com/187</small>
+![Kibana 서버가 준비되지 않았습니다 오류 해결하기](/images/posts/kibana-서버가-준비되지-않았습니다-오류-해결하기-00-generated.svg)
 
 ## 원인
 이 오류의 주된 원인은 Kibana가 Elasticsearch에 연결할 수 없기 때문입니다. 다음과 같은 여러 가지 이유가 있을 수 있습니다:

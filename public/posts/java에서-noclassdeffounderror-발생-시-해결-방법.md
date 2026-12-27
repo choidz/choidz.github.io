@@ -4,9 +4,7 @@
 
 Java에서 `NoClassDefFoundError`가 발생하면, 실행 중인 애플리케이션이 특정 클래스를 찾지 못했음을 의미합니다. 이 오류는 주로 컴파일 시점에는 존재했던 클래스가 실행 시점에 사라졌거나, 초기화에 실패했을 때 발생합니다. 예를 들어, 다음과 같은 오류 메시지가 나타날 수 있습니다:
 
-![참고 이미지](/images/posts/java에서-noclassdeffounderror-발생-시-해결-방법-01-b8dcf9f7.png)
-
-<small>이미지 출처: https://jojonari.tistory.com/237</small>
+![Java에서 NoClassDefFoundError 발생 시 해결 방법](/images/posts/java에서-noclassdeffounderror-발생-시-해결-방법-00-generated.svg)
 
 ```
 Exception in thread "main" java.lang.NoClassDefFoundError: ClassName
@@ -67,10 +65,6 @@ java -cp .:lib YourMainClass
 - [ ] 서버 로그를 통해 초기화 실패 원인을 정기적으로 점검하고 있는가?
 
 이 체크리스트를 통해 `NoClassDefFoundError`를 예방하고, 발생 시 신속하게 대응할 수 있습니다. Java 개발 시 이러한 오류를 이해하고 대응하는 것은 매우 중요한 부분입니다.
-
-![참고 이미지](/images/posts/java에서-noclassdeffounderror-발생-시-해결-방법-00-351bb945.png)
-
-<small>이미지 출처: https://jojonari.tistory.com/237</small>
 
 ## 참고한 자료
 

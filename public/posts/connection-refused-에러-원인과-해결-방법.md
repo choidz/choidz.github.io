@@ -6,9 +6,7 @@
 
 Connection Refused 에러는 클라이언트가 서버에 TCP 연결을 시도했으나, 서버가 해당 요청을 거부했을 때 발생합니다. 이 에러는 주로 웹 애플리케이션이나 API 서버에 접속할 때 나타나며, 다음과 같은 메시지로 확인할 수 있습니다:
 
-![connection refused](/images/posts/connection-refused-에러-원인과-해결-방법-00-d07feb47.png)
-
-<small>이미지 출처: https://coconuts.tistory.com/1150</small>
+![Connection Refused 에러: 원인과 해결 방법](/images/posts/connection-refused-에러-원인과-해결-방법-00-generated.svg)
 
 ```
 Connection refused
@@ -110,10 +108,6 @@ Connection Refused 에러의 원인은 여러 가지가 있을 수 있습니다.
 5. **문서화**: 발생한 문제와 해결 과정을 문서화하여 유사한 상황에서 빠르게 대응할 수 있도록 합니다.
 
 Connection Refused 에러는 흔히 발생하는 문제이지만, 원인을 정확히 파악하고 적절한 조치를 취하면 빠르게 해결할 수 있습니다. 이러한 점검 및 예방 조치를 통해 서버 운영의 안정성을 높일 수 있습니다.
-
-![참고 이미지](/images/posts/connection-refused-에러-원인과-해결-방법-01-46215e0b.png)
-
-<small>이미지 출처: https://shanael.tistory.com/439</small>
 
 ---
 

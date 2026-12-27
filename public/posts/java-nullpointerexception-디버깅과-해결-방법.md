@@ -4,9 +4,7 @@
 
 Java 개발을 하다 보면 자주 마주치는 오류 중 하나가 **NullPointerException**입니다. 이 오류는 객체가 `null`인 상태에서 해당 객체의 메서드나 필드에 접근하려고 할 때 발생합니다. 예를 들어, 다음과 같은 코드에서 오류가 발생할 수 있습니다:
 
-![Java NullPointerException Stack Trace에서 UserService 오류 위치와 null 원인을 찾는 방법](/images/posts/java-nullpointerexception-디버깅과-해결-방법-00-c3a7d4ed.png)
-
-<small>이미지 출처: https://yamoojin83.tistory.com/143</small>
+![Java NullPointerException 디버깅과 해결 방법](/images/posts/java-nullpointerexception-디버깅과-해결-방법-00-generated.svg)
 
 ```java
 String name = null;
@@ -37,10 +35,6 @@ java.lang.NullPointerException
 ```
 
 여기서 `UserService.java:82`는 오류가 발생한 위치를 나타냅니다. 이 정보를 바탕으로 해당 라인에서 어떤 값이 `null`인지 분석해야 합니다.
-
-![Java NullPointerException Stack Trace 파일 라인 null 후보 로그 디버거 테스트 점검 순서](/images/posts/java-nullpointerexception-디버깅과-해결-방법-01-8709c96b.png)
-
-<small>이미지 출처: https://yamoojin83.tistory.com/143</small>
 
 ## NullPointerException 해결 절차
 

@@ -24,7 +24,7 @@
 
 **파일타입(1) + 권한(9), 링크수****, 소유자, 그룹, 파일 크기, 수정 시간, 파일명** : 나머지 정보들은 파일의 메타데이터를 보여줍니다.
 
-![](https://velog.velcdn.com/images/kma95278/post/0256b1db-f93d-486b-b52d-060c170e6355/image.png)
+![파일 권한 문자열 -rwxr-xr-x의 구조](/images/posts/리눅스-권한-완벽-가이드-chmod-chown-chgrp로-파일-접근-제어하기-diagram-01.svg)
 
 리눅스 권한 구조를 시각화한 이미지
 

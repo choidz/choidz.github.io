@@ -42,7 +42,7 @@ _**Kafka의 Pub/Sub 모델: Publisher가 Topic으로 메시지를 분류하고, 
 
 **Kafka의 가장 중요한 개념이****Topic****과****Partition****이에요. 하나의 Topic은 여러 개의 Partition으로 나뉘는데, 이게 병렬 처리의 핵심이거든요.**
 
-![](/images/posts/kafka-vs-rabbitmq-메시지-큐-선택의-모든-것-02-9bc8af9b.png)
+![](/images/posts/kafka-vs-rabbitmq-메시지-큐-선택의-모든-것-02-9bc8af9b.webp)
 
 _**Topic의 구조: 하나의 Topic이 여러 Partition으로 분산되어 병렬 처리를 가능하게 합니다.**_
 

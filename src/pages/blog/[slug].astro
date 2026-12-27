@@ -19,7 +19,9 @@ const { title, description, date, tags, slug, readingMinutes } = post.frontmatte
 const headings = post.getHeadings().filter(h => h.depth === 2);
 const canonical = getPostUrl(slug);
 const url = new URL(canonical, Astro.site).href;
-const image = getPostImage(post) || "/images/og-notes.png";
+const postImage = getPostImage(post);
+// 카카오톡·X 등은 SVG 미리보기를 지원하지 않으므로 공유용으로는 기본 PNG를 씁니다.
+const image = postImage && !postImage.endsWith(".svg") ? postImage : "/images/og-notes.png";
 const category = getPostCategories(post)[0];
 const jsonLd = {
   "@context": "https://schema.org", "@type": "BlogPosting",

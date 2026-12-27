@@ -62,9 +62,7 @@ try {
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
 
-![참고 이미지](/images/posts/gemini-api-호출-한도-초과-문제-해결하기-00-d7617f91.webp)
-
-<small>이미지 출처: https://verysadstory.tistory.com/414</small>
+![Gemini API 호출 한도 초과 문제 해결하기](/images/posts/gemini-api-호출-한도-초과-문제-해결하기-00-generated.svg)
 
 ## 운영 중 자주 놓치는 부분
 

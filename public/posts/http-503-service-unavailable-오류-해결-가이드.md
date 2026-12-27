@@ -12,9 +12,7 @@ HTTP 503 오류는 여러 가지 원인으로 발생할 수 있습니다. 가장
 4. **오토스케일링 지연**: 서버 용량을 자동으로 늘리는 과정에서 지연이 발생하거나 헬스 체크에 실패한 인스턴스가 있을 때입니다.
 5. **의존 서비스 장애**: 데이터베이스나 외부 API와 같은 의존 서비스가 다운되면, 애플리케이션이 503 오류를 반환할 수 있습니다.
 
-![참고 이미지](/images/posts/http-503-service-unavailable-오류-해결-가이드-00-5bae52d0.png)
-
-<small>이미지 출처: https://funnystoryworld.tistory.com/330</small>
+![HTTP 503 Service Unavailable 오류 해결 가이드](/images/posts/http-503-service-unavailable-오류-해결-가이드-00-generated.svg)
 
 ## 3. HTTP 503 오류 확인 명령어
 서버의 상태를 확인하기 위해 다음과 같은 명령어를 사용할 수 있습니다. 예를 들어, Nginx 서버에서 오류 로그를 확인하려면 다음과 같은 명령어를 사용합니다:
@@ -41,10 +39,6 @@ HTTP 503 오류의 재발을 방지하기 위해 다음과 같은 체크리스�
 - **부하 테스트 수행**: 정기적으로 부하 테스트를 수행하여 서버의 한계를 파악하고, 필요한 경우 사전 조치를 취합니다.
 
 HTTP 503 오류는 일시적인 문제로 보일 수 있지만, 이를 방치하면 사용자 이탈로 이어질 수 있습니다. 따라서, 원인을 정확히 파악하고 적절한 조치를 취하는 것이 중요합니다.
-
-![크롬 HTTP ERROR 503 해결방법 총정리 – Service Unavailable·서버점검·접속불가까지](/images/posts/http-503-service-unavailable-오류-해결-가이드-01-b5fd3949.png)
-
-<small>이미지 출처: https://selector78.tistory.com/687</small>
 
 ## 참고한 자료
 

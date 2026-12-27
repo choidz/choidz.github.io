@@ -58,9 +58,7 @@ console.log(typeof this.form.char);
 
 이러한 점들을 체크리스트로 만들어 두면, 422 오류를 예방하는 데 큰 도움이 될 것입니다. FastAPI를 사용하여 API를 개발할 때는 항상 데이터 검증을 철저히 하고, 클라이언트와의 데이터 계약을 명확히 하는 것이 중요합니다.
 
-![참고 이미지](/images/posts/fastapi에서-422-unprocessable-entity-오류-해결하기-00-1557e18f.jpg)
-
-<small>이미지 출처: https://deepdata.tistory.com/821</small>
+![FastAPI에서 422 Unprocessable Entity 오류 해결하기](/images/posts/fastapi에서-422-unprocessable-entity-오류-해결하기-00-generated.svg)
 
 ## 참고한 자료
 

@@ -36,9 +36,7 @@ ipconfig /flushdns
 
 5. **DNS 서버 변경**: 만약 특정 DNS 서버에서 문제가 발생한다면, Google Public DNS(8.8.8.8, 8.8.4.4)와 같은 다른 DNS 서버로 변경해 볼 수 있습니다.
 
-![참고 이미지](/images/posts/dns-resolution-failed-원인과-해결-방법-01-36392738.webp)
-
-<small>이미지 출처: https://avada.tistory.com/4029</small>
+![DNS Resolution Failed: 원인과 해결 방법](/images/posts/dns-resolution-failed-원인과-해결-방법-00-generated.svg)
 
 ## 재발 방지 체크리스트
 - DNS 레코드를 정기적으로 점검하여 올바른지 확인합니다.
@@ -54,10 +52,6 @@ ipconfig /flushdns
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![워드프레스 시작하기](/images/posts/dns-resolution-failed-원인과-해결-방법-00-90788908.png)
-
-<small>이미지 출처: https://avada.tistory.com/4029</small>
 
 ## 참고한 자료
 

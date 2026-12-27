@@ -6,9 +6,7 @@
 
 'cannot allocate memory' 오류는 시스템에서 메모리를 할당할 수 없을 때 발생하는 메시지입니다. 이는 다양한 상황에서 나타날 수 있으며, 주로 프로그램이 필요한 메모리를 확보하지 못할 때 발생합니다. 예를 들어, Python을 사용하여 멀티프로세싱을 구현할 때 다음과 같은 오류 메시지가 출력될 수 있습니다:
 
-![참고 이미지](/images/posts/cannot-allocate-memory-오류의-원인과-해결-방법-01-482a117d.png)
-
-<small>이미지 출처: https://hsti.tistory.com/94</small>
+![cannot allocate memory 오류의 원인과 해결 방법](/images/posts/cannot-allocate-memory-오류의-원인과-해결-방법-00-generated.svg)
 
 ```
 Traceback (most recent call last):
@@ -92,10 +90,6 @@ sudo sysctl -p
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/cannot-allocate-memory-오류의-원인과-해결-방법-00-c8e47e42.png)
-
-<small>이미지 출처: https://namki-learning.tistory.com/46</small>
 
 ## 운영 중 자주 놓치는 부분
 

@@ -44,9 +44,7 @@ HTTP 500 오류를 예방하기 위해 다음과 같은 체크리스트를 활�
 
 이러한 절차와 체크리스트를 통해 HTTP 500 Internal Server Error를 효과적으로 분석하고 해결할 수 있습니다. 문제가 발생했을 때는 항상 로그를 확인하는 것이 중요하며, 문제의 근본 원인을 파악하여 재발을 방지하는 것이 최선의 방법입니다.
 
-![참고 이미지](/images/posts/http-500-internal-server-error-분석-및-해결-가이드-00-adae61d4.png)
-
-<small>이미지 출처: https://shanael.tistory.com/430</small>
+![HTTP 500 Internal Server Error 분석 및 해결 가이드](/images/posts/http-500-internal-server-error-분석-및-해결-가이드-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -54,10 +52,6 @@ HTTP 500 오류를 예방하기 위해 다음과 같은 체크리스트를 활�
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/http-500-internal-server-error-분석-및-해결-가이드-01-c8f69cfa.webp)
-
-<small>이미지 출처: https://viewpointing.tistory.com/70</small>
 
 ## 참고한 자료
 

@@ -46,9 +46,7 @@ location / {
 
 404 에러는 웹사이트 운영에서 빈번하게 발생하는 문제입니다. 이를 해결하고 예방하기 위한 노력이 필요하며, 위의 방법들을 통해 문제를 신속하게 해결할 수 있습니다.
 
-![참고 이미지](/images/posts/http-404-not-found-에러-점검-및-해결-방법-00-3346e183.webp)
-
-<small>이미지 출처: https://talkerstalk.tistory.com/497</small>
+![HTTP 404 Not Found 에러 점검 및 해결 방법](/images/posts/http-404-not-found-에러-점검-및-해결-방법-00-generated.svg)
 
 ## 참고한 자료
 

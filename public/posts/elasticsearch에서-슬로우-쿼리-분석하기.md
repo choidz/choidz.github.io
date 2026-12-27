@@ -26,9 +26,7 @@ PUT /<index_name>/_settings
 
 위 설정을 통해 1초 이상 소요되는 쿼리는 경고 로그로 기록됩니다. 이 설정은 인덱스별로 적용할 수 있으며, 필요에 따라 조정할 수 있습니다.
 
-![slow-log](/images/posts/elasticsearch에서-슬로우-쿼리-분석하기-00-30290e5c.png)
-
-<small>이미지 출처: https://jojoldu.tistory.com/570</small>
+![Elasticsearch에서 슬로우 쿼리 분석하기](/images/posts/elasticsearch에서-슬로우-쿼리-분석하기-00-generated.svg)
 
 ## 슬로우 쿼리 분석하기
 슬로우 쿼리를 분석하기 위해서는 먼저 로그를 확인해야 합니다. Elasticsearch의 슬로우 쿼리 로그는 기본적으로 `logs` 디렉토리에 저장됩니다. 로그를 확인하는 방법은 다음과 같습니다:
@@ -51,10 +49,6 @@ cat /var/log/elasticsearch/slowlog.log
 2. **인덱스 최적화**: 인덱스의 매핑을 재검토하고, 필요한 경우 재구성합니다. 예를 들어, 자주 검색되는 필드는 `keyword` 타입으로 설정하여 검색 성능을 향상시킬 수 있습니다.
 3. **샤드 및 복제본 조정**: 인덱스의 샤드 수와 복제본 수를 조정하여 성능을 개선합니다. 샤드 수가 너무 많으면 성능 저하가 발생할 수 있습니다.
 4. **캐시 활용**: Elasticsearch는 쿼리 결과를 캐시할 수 있습니다. 자주 실행되는 쿼리는 캐시를 활용하여 성능을 개선할 수 있습니다.
-
-![rds-log](/images/posts/elasticsearch에서-슬로우-쿼리-분석하기-01-cf836a67.png)
-
-<small>이미지 출처: https://jojoldu.tistory.com/570</small>
 
 ## 실무 체크리스트
 슬로우 쿼리를 분석하고 최적화하기 위해 다음과 같은 체크리스트를 활용해 보세요:

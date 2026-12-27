@@ -34,9 +34,7 @@ curl -X POST "http://localhost:8000/user" \
 
 위의 요청은 `username` 필드를 포함하지 않으므로, Validation Error가 발생할 것입니다. 응답으로는 다음과 같은 오류 메시지가 반환됩니다:
 
-![참고 이미지](/images/posts/pydantic-validation-error-해결-방법-00-658ba058.webp)
-
-<small>이미지 출처: https://do-hyeon.tistory.com/entry/Fast-API-Endpoint-Validation-422-Error-Unprocessable-Entity</small>
+![Pydantic Validation Error 해결 방법](/images/posts/pydantic-validation-error-해결-방법-00-generated.svg)
 
 ```json
 {

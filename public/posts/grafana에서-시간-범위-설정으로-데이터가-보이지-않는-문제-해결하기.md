@@ -47,9 +47,7 @@ your_metric_name{label="value"}[1h]
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
 
-![참고 이미지](/images/posts/grafana에서-시간-범위-설정으로-데이터가-보이지-않는-문제-해결하기-00-ac9f628b.webp)
-
-<small>이미지 출처: https://nyyang.tistory.com/187</small>
+![Grafana에서 시간 범위 설정으로 데이터가 보이지 않는 문제 해결하기](/images/posts/grafana에서-시간-범위-설정으로-데이터가-보이지-않는-문제-해결하기-00-generated.svg)
 
 ---
 

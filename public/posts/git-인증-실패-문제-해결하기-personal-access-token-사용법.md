@@ -55,9 +55,7 @@ git push origin master
 
 이와 같은 절차를 통해 Git 인증 실패 문제를 해결하고, 향후 재발을 방지할 수 있습니다. GitHub의 인증 방식 변경에 따라 적절한 조치를 취하는 것이 중요합니다.
 
-![참고 이미지](/images/posts/git-인증-실패-문제-해결하기-personal-access-token-사용법-01-b5bf7705.png)
-
-<small>이미지 출처: https://dambi-ml.tistory.com/19</small>
+![Git 인증 실패 문제 해결하기: Personal Access Token 사용법](/images/posts/git-인증-실패-문제-해결하기-personal-access-token-사용법-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -65,10 +63,6 @@ git push origin master
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/git-인증-실패-문제-해결하기-personal-access-token-사용법-00-6e153aa5.png)
-
-<small>이미지 출처: https://shortcuts.tistory.com/12</small>
 
 ---
 

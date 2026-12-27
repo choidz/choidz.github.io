@@ -4,9 +4,7 @@
 
 안드로이드 스튜디오를 사용하다 보면 'SDK location not found'라는 오류 메시지를 접할 수 있습니다. 이 오류는 안드로이드 스튜디오가 Android SDK의 위치를 찾지 못할 때 발생합니다. 특히 프로젝트를 클론하거나 새로운 환경에서 작업할 때 자주 나타납니다. 이 오류는 다음과 같은 메시지로 나타납니다:
 
-![참고 이미지](/images/posts/android-sdk-위치를-찾지-못할-때-해결하는-방법-00-649f0f5d.png)
-
-<small>이미지 출처: https://daljyeong.tistory.com/entry/Android-SDK-location-not-found-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0%ED%95%98%EB%8A%94-%EB%B0%A9</small>
+![Android SDK 위치를 찾지 못할 때 해결하는 방법](/images/posts/android-sdk-위치를-찾지-못할-때-해결하는-방법-00-generated.svg)
 
 ```
 SDK location not found. Define a valid SDK location with an ANDROID_HOME environment variable or by setting the sdk.dir path in your project's local properties file.
@@ -52,10 +50,6 @@ SDK location not found. Define a valid SDK location with an ANDROID_HOME environ
 - **local.properties 파일 관리**: 이 파일은 각 개발자의 환경에 맞게 설정되어야 하므로, 버전 관리 시스템(Git 등)에 포함시키지 않는 것이 좋습니다. 각 개발자가 자신의 환경에 맞게 생성해야 합니다.
 
 이러한 절차와 주의사항을 따르면 'SDK location not found' 오류를 효과적으로 해결할 수 있습니다. 문제가 지속된다면, SDK 설치 경로와 환경 변수를 다시 한 번 점검해 보시기 바랍니다.
-
-![참고 이미지](/images/posts/android-sdk-위치를-찾지-못할-때-해결하는-방법-01-1d120f3d.png)
-
-<small>이미지 출처: https://daljyeong.tistory.com/entry/Android-SDK-location-not-found-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0%ED%95%98%EB%8A%94-%EB%B0%A9</small>
 
 ## 참고한 자료
 

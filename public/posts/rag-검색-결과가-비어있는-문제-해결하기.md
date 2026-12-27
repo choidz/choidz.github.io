@@ -35,9 +35,7 @@ curl -X GET "http://your-api-endpoint/search?q=your_query"
 
 이 체크리스트를 통해 문제를 사전에 예방하고, 시스템의 신뢰성을 높일 수 있습니다. RAG 시스템은 검색과 생성이 결합된 복잡한 구조이므로, 각 단계에서 발생할 수 있는 오류를 면밀히 검토하는 것이 중요합니다.
 
-![참고 이미지](/images/posts/rag-검색-결과가-비어있는-문제-해결하기-01-9fb1f1b7.webp)
-
-<small>이미지 출처: https://pswq.tistory.com/500</small>
+![RAG 검색 결과가 비어있는 문제 해결하기](/images/posts/rag-검색-결과가-비어있는-문제-해결하기-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -45,10 +43,6 @@ curl -X GET "http://your-api-endpoint/search?q=your_query"
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/rag-검색-결과가-비어있는-문제-해결하기-00-0302cda0.png)
-
-<small>이미지 출처: https://knowlearn.tistory.com/entry/RAG-%EB%8B%B5%EB%B3%80%EC%97%90-%EC%97%86%EB%8A%94-%EB%82%B4%EC%9A%A9%EC%9D%B4-%EC%83%9D%EC%84%B1%EB%90%98%EB%8A%94-%EC%9D%B4%EC%9C%A0</small>
 
 ## 참고한 자료
 

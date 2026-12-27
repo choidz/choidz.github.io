@@ -4,9 +4,7 @@
 
 Git을 사용하다 보면 `git push` 명령어를 실행할 때 `! [rejected] master -> master (non-fast-forward)`와 같은 오류 메시지를 접할 수 있습니다. 이 오류는 로컬 브랜치의 상태가 원격 브랜치보다 뒤처져 있을 때 발생합니다. 즉, 원격 저장소에 이미 다른 커밋이 존재하는데, 로컬 저장소가 이를 반영하지 않고 푸시를 시도했기 때문에 발생하는 문제입니다. 이럴 경우 Git은 데이터 손실을 방지하기 위해 푸시를 거부합니다.
 
-![참고 이미지](/images/posts/git-push-시-발생하는-non-fast-forward-오류-해결-방법-00-7614531b.png)
-
-<small>이미지 출처: https://hanyda.tistory.com/36</small>
+![Git push 시 발생하는 non-fast-forward 오류 해결 방법](/images/posts/git-push-시-발생하는-non-fast-forward-오류-해결-방법-00-generated.svg)
 
 ## 원인
 
@@ -63,10 +61,6 @@ non-fast-forward 오류를 해결하기 위한 절차는 다음과 같습니다:
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/git-push-시-발생하는-non-fast-forward-오류-해결-방법-01-348ae3ca.png)
-
-<small>이미지 출처: https://hanyda.tistory.com/36</small>
 
 ## 참고한 자료
 

@@ -6,9 +6,7 @@
 
 리눅스 환경에서 작업을 수행할 때, 'Permission Denied'라는 오류 메시지를 자주 접하게 됩니다. 이 오류는 주로 파일이나 디렉토리에 대한 접근 권한이 없을 때 발생합니다. 예를 들어, 다음과 같은 명령어를 실행할 때 이 오류가 발생할 수 있습니다:
 
-![PHP unlink Permission denied 오류, 이렇게 해결했어요](/images/posts/permission-denied-오류-해결-가이드-원인과-해결-방법-00-05e3d98e.png)
-
-<small>이미지 출처: https://sevenminutesipod.tistory.com/31</small>
+![Permission Denied 오류 해결 가이드: 원인과 해결 방법](/images/posts/permission-denied-오류-해결-가이드-원인과-해결-방법-00-generated.svg)
 
 ```bash
 $ rm /path/to/file.txt
@@ -94,10 +92,6 @@ $ sudo setenforce 0
 - **백업**: 중요한 파일을 삭제하기 전에 항상 백업을 해 두는 것이 좋습니다. 이로 인해 데이터 손실을 예방할 수 있습니다.
 
 이러한 절차를 통해 Permission Denied 오류를 해결하고, 재발을 방지할 수 있습니다. 문제가 지속된다면, 시스템 로그를 확인하거나 추가적인 지원을 요청하는 것이 좋습니다.
-
-![PHP unlink Permission denied 오류, 이렇게 해결했어요](/images/posts/permission-denied-오류-해결-가이드-원인과-해결-방법-01-48060b14.png)
-
-<small>이미지 출처: https://sevenminutesipod.tistory.com/31</small>
 
 ---
 

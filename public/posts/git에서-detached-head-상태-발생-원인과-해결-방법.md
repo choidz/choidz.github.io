@@ -61,9 +61,7 @@ Detached HEAD 상태를 해결하는 방법은 다음과 같습니다:
 2. **브랜치 삭제 후 작업 지속**: 브랜치를 삭제한 후에도 해당 브랜치에서 작업을 계속하려고 하는 경우, Detached HEAD 상태에 빠질 수 있습니다.
 3. **상태 확인 소홀**: `git status`를 자주 확인하지 않아 현재 상태를 놓치는 경우가 많습니다.
 
-![참고 이미지](/images/posts/git에서-detached-head-상태-발생-원인과-해결-방법-00-9171e18e.png)
-
-<small>이미지 출처: https://toolsolve.tistory.com/entry/Git-merge-conflict-%EB%82%AC%EC%9D%84-%EB%95%8C-%EA%B0%80%EC%9E%A5-%EB%A8%BC%EC%A0%80-%ED%95%B4%EC%95%BC-%ED%95%A0-%EA%B2%83</small>
+![Git에서 Detached HEAD 상태 발생 원인과 해결 방법](/images/posts/git에서-detached-head-상태-발생-원인과-해결-방법-00-generated.svg)
 
 ## 재발 방지 체크리스트
 

@@ -67,9 +67,7 @@ $ curl -X GET "localhost:9200/_cat/shards?v=true&s=i&pretty"
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
 
-![참고 이미지](/images/posts/elasticsearch-클러스터-상태가-red일-때의-해결-방법-00-244983eb.png)
-
-<small>이미지 출처: https://dorito-dev.tistory.com/92</small>
+![Elasticsearch 클러스터 상태가 Red일 때의 해결 방법](/images/posts/elasticsearch-클러스터-상태가-red일-때의-해결-방법-00-generated.svg)
 
 ---
 

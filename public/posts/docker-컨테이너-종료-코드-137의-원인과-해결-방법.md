@@ -18,9 +18,7 @@ Error: Container exited with code 137
 - 컨테이너에 할당된 메모리가 부족한 경우
 - 다른 프로세스가 시스템 리소스를 과도하게 사용하고 있는 경우
 
-![프로필사진](/images/posts/docker-컨테이너-종료-코드-137의-원인과-해결-방법-01-91516e75.png)
-
-<small>이미지 출처: https://doinitright.tistory.com/112</small>
+![Docker 컨테이너 종료 코드 137의 원인과 해결 방법](/images/posts/docker-컨테이너-종료-코드-137의-원인과-해결-방법-00-generated.svg)
 
 ## 확인 명령어
 
@@ -66,10 +64,6 @@ docker run -m 4g your-image
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![도커 프로젝트 빌드 시 error code 137 해결 방법](/images/posts/docker-컨테이너-종료-코드-137의-원인과-해결-방법-00-9ca04980.png)
-
-<small>이미지 출처: https://doinitright.tistory.com/112</small>
 
 ---
 

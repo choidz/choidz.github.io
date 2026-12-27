@@ -23,9 +23,7 @@ EXPLAIN SELECT * FROM orders WHERE customer_id = 1234;
 
 슬로우 쿼리를 확인하기 위해서는 먼저 슬로우 쿼리 로그를 활성화해야 합니다. MySQL 설정 파일(`my.cnf` 또는 `my.ini`)에 다음과 같은 설정을 추가합니다:
 
-![MySQL 느린 쿼리 진단 분기. 특정 쿼리만 항상 느리면 인덱스 문제, 평소 빠른 쿼리가 가끔 멈추면 락 대기, 전반적으로 느려지면 리소스 포화, DB는 한가한데 앱이 타임아웃이면 커넥션 풀 고갈이다](/images/posts/mysql-슬로우-쿼리-분석과-최적화-방법-00-cfd7c718.png)
-
-<small>이미지 출처: https://jessyt.tistory.com/497</small>
+![MySQL 슬로우 쿼리 분석과 최적화 방법](/images/posts/mysql-슬로우-쿼리-분석과-최적화-방법-00-generated.svg)
 
 ```
 [mysqld]
@@ -36,10 +34,6 @@ log_queries_not_using_indexes=1
 ```
 
 이 설정은 2초 이상 걸리는 쿼리와 인덱스를 사용하지 않는 쿼리를 기록하도록 합니다. 설정 후 MySQL 서버를 재시작해야 변경 사항이 적용됩니다:
-
-![MySQL 느린 쿼리 트러블슈팅 가이드: slow query log, 락 대기, 커넥션 고갈 증상별 대응](/images/posts/mysql-슬로우-쿼리-분석과-최적화-방법-01-b78052b8.png)
-
-<small>이미지 출처: https://jessyt.tistory.com/497</small>
 
 ```
 sudo systemctl restart mysql

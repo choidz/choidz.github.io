@@ -22,9 +22,7 @@ Content-Type: application/json
 3. **API Key 공유**: 여러 사용자나 기기가 동일한 API Key를 사용할 경우, 호출량이 합산되어 제한을 초과할 수 있습니다.
 4. **서버 응답 지연**: 대량의 트래픽으로 인해 서버가 느려질 때도 이 오류가 발생할 수 있습니다.
 
-![참고 이미지](/images/posts/openai-api-429-rate-limit-오류-해결-가이드-00-d2347727.webp)
-
-<small>이미지 출처: https://soulcash.tistory.com/entry/ChatGPT-API-429-%EC%97%90%EB%9F%AC-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EB%B2%95-%EC%99%84%EB%B2%BD%EA%B0%80%EC%9D%B4%EB%93%9C-%EC%B1%97gpt-api-%EA%B5%AC%EA%B8%80-%EA%B3%84%EC%A0%95%EC%9C%BC%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B0%B1%EC%97%85-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%9D%8C%EC%84%B1%EB%B3%80%ED%99%98-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8</small>
+![OpenAI API 429 Rate Limit 오류 해결 가이드](/images/posts/openai-api-429-rate-limit-오류-해결-가이드-00-generated.svg)
 
 ## 확인 명령어
 문제가 발생했을 때, API 호출량을 확인하기 위해 OpenAI 대시보드에서 사용량을 점검할 수 있습니다. 다음은 사용량을 확인하는 명령어 예시입니다:
@@ -45,10 +43,6 @@ curl https://api.openai.com/v1/usage -H "Authorization: Bearer YOUR_API_KEY"
 3. **Batch 요청 처리**: 여러 개의 요청을 하나로 묶어 보내는 방법입니다. 이렇게 하면 Rate Limit을 초과하는 것을 피할 수 있습니다.
 
 4. **API Key 재발급 고려**: 여러 시스템에서 동일한 API Key를 사용하는 경우 호출량이 합산되어 429 오류가 자주 발생할 수 있습니다. 새로운 API Key로 재발급받아 사용하는 것도 좋은 방법입니다.
-
-![GPT API 오류 코드별 해결법: 429, 500 오류 완벽 대응!](/images/posts/openai-api-429-rate-limit-오류-해결-가이드-01-596e2874.png)
-
-<small>이미지 출처: https://henneystory.tistory.com/828</small>
 
 5. **OpenAI 서비스 상태 확인**: OpenAI의 서비스 상태 페이지를 통해 현재 API 서비스에 문제가 없는지 확인합니다. 서버 장애가 발생한 경우, 기다리는 것이 최선입니다.
 

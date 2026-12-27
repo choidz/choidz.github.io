@@ -18,9 +18,7 @@ ModuleNotFoundError: No module named '모듈이름'
 3. **가상환경 문제**: 가상환경을 사용하고 있다면, 해당 환경이 활성화되지 않았거나, 모듈이 해당 환경에 설치되어 있지 않을 수 있습니다.
 4. **작업 디렉토리 문제**: Python을 실행하는 현재 작업 디렉토리가 모듈이 위치한 경로와 다를 경우에도 오류가 발생할 수 있습니다.
 
-![Python ModuleNotFoundError와 PowerShell 작업 위치 문제를 설명하는 일러스트](/images/posts/python에서-modulenotfounderror-해결하기-원인과-해결-방법-00-e72128cb.png)
-
-<small>이미지 출처: https://seokicampoo.tistory.com/140</small>
+![Python에서 ModuleNotFoundError 해결하기: 원인과 해결 방법](/images/posts/python에서-modulenotfounderror-해결하기-원인과-해결-방법-00-generated.svg)
 
 ## 3. 확인 명령어
 
@@ -81,10 +79,6 @@ ModuleNotFoundError: No module named '모듈이름'
 - [ ] 가상환경을 항상 활성화한 후 작업하기
 - [ ] 모듈 설치 후, 설치된 경로와 버전 확인하기
 - [ ] Python 실행 시 항상 현재 작업 디렉토리 확인하기
-
-![PowerShell 작업 위치에 따른 Python 모듈 인식 차이를 비교한 도식](/images/posts/python에서-modulenotfounderror-해결하기-원인과-해결-방법-01-ff420fff.png)
-
-<small>이미지 출처: https://seokicampoo.tistory.com/140</small>
 
 이렇게 점검하면 `ModuleNotFoundError`를 예방할 수 있습니다. Python 개발 시 가상환경과 모듈 관리를 철저히 하는 것이 중요합니다.
 

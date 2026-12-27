@@ -68,7 +68,7 @@ RabbitMQ는 단순한 메시지 큐가 아니라, **Exchange와 Binding이라는
 
 **RabbitMQ의 구성요소**
 
-![](https://velog.velcdn.com/images/sdb016/post/5763f81e-b710-4a55-9a3e-d7ea16932595/image.png)
+![RabbitMQ 메시지 흐름](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-01.svg)
 
 **Producer(생산자)** 는 메시지를 만들어 Exchange에 발행합니다. 메시지를 보내는 쪽이죠.
 
@@ -104,7 +104,7 @@ RabbitMQ의 가장 강력한 기능은 **Exchange 타입** 입니다. 메시지�
 
 **1\. Direct Exchange: 정확한 매칭**
 
-![](https://velog.velcdn.com/images/sdb016/post/f6438389-fb7e-4475-9538-9804fc334ab5/image.png)
+![Direct Exchange 라우팅](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-02.svg)
 
 Direct Exchange는 **Routing Key가 정확히 일치하는 Queue에만 메시지를 보냅니다**. 예를 들어 "order.created"라는 키로 메시지를 보내면, 같은 키로 Binding된 Queue에만 전달돼요.
 
@@ -112,7 +112,7 @@ Direct Exchange는 **Routing Key가 정확히 일치하는 Queue에만 메시지
 
 **2\. Fanout Exchange: 모두에게 전송**
 
-![](https://velog.velcdn.com/images/sdb016/post/332b753f-d77d-4bc9-bb48-bb0c049295bd/image.png)
+![Fanout Exchange 라우팅](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-03.svg)
 
 Fanout Exchange는 **Routing Key를 무시하고 Exchange에 Binding된 모든 Queue에 메시지를 보냅니다**. 브로드캐스트 방식이라고 생각하면 돼요.
 
@@ -120,7 +120,7 @@ Fanout Exchange는 **Routing Key를 무시하고 Exchange에 Binding된 모든 Q
 
 **3\. Topic Exchange: 패턴 매칭**
 
-![](https://velog.velcdn.com/images/sdb016/post/68553509-3a88-4a18-b173-8f0a195eaf26/image.png)
+![Topic Exchange 라우팅](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-04.svg)
 
 Topic Exchange는 **Routing Key의 패턴을 사용해 메시지를 라우팅합니다**. 와일드카드를 지원하니까 더 유연한 매칭이 가능해요.
 
@@ -128,13 +128,13 @@ Topic Exchange는 **Routing Key의 패턴을 사용해 메시지를 라우팅합
 
 예를 들어 "animal.*"로 Binding된 Queue는 "animal.dog", "animal.cat" 같은 메시지를 받지만 "animal.dog.big"은 받지 못합니다. 반면 "animal.#"으로 Binding되면 "animal" 뒤의 모든 메시지를 받아요.
 
-![](https://velog.velcdn.com/images/sdb016/post/31fbf607-befb-44da-b986-871be08d5f4d/image.png)
+![animal.rabbit 메시지 전달 경로](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-05.svg)
 
 위 이미지처럼 "animal.rabbit"이라는 Routing Key로 메시지를 보내면, "animal.*"과 "#" 모두에 일치하니까 두 Queue 모두 메시지를 받게 됩니다.
 
 **4\. Headers Exchange: 헤더 기반 라우팅**
 
-![](https://velog.velcdn.com/images/sdb016/post/08a5f77d-12eb-4976-93bc-d8c5065bea4e/image.png)
+![Headers Exchange 라우팅](/images/posts/rabbitmq-완벽-가이드-메시지-큐부터-실무-구현까지-diagram-06.svg)
 
 Headers Exchange는 **Routing Key 대신 메시지 헤더의 Key-Value 쌍을 사용해 라우팅합니다**. Topic Exchange보다 더 복잡한 조건을 설정할 수 있어요.
 
@@ -148,8 +148,6 @@ Producer가 메시지를 보낼 때 헤더에 "type: order, priority: high" 같�
 
 **Exchange 속성**
 
-![](https://velog.velcdn.com/images/sdb016/post/712b2677-0fe5-4fbb-a493-811c659ca0be/image.png)
-
 **Name** 은 Exchange의 이름입니다. 고유한 식별자로 사용돼요.
 
 **Type** 은 라우팅 방식을 결정합니다. Direct, Fanout, Topic, Headers 중 하나를 선택해요.
@@ -159,8 +157,6 @@ Producer가 메시지를 보낼 때 헤더에 "type: order, priority: high" 같�
 **Auto-delete** 는 마지막 Queue 연결이 해제되면 자동으로 Exchange를 삭제할지 결정합니다.
 
 **Queue 속성**
-
-![](https://velog.velcdn.com/images/sdb016/post/34a6ba30-d5fc-4599-a5a8-1ec267118afa/image.png)
 
 **Name** 은 Queue의 이름입니다. "amq."로 시작하는 이름은 RabbitMQ 예약어이니 사용할 수 없어요.
 

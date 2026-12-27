@@ -40,9 +40,7 @@ curl -X GET "http://localhost:9200/_cat/indices?v"
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
 
-![참고 이미지](/images/posts/kibana에서-no-data-views-found-오류-해결하기-00-a88a40c9.png)
-
-<small>이미지 출처: https://sup-report.tistory.com/103</small>
+![Kibana에서 'No data views found' 오류 해결하기](/images/posts/kibana에서-no-data-views-found-오류-해결하기-00-generated.svg)
 
 ## 참고한 자료
 

@@ -4,9 +4,7 @@
 
 crontab을 설정했음에도 불구하고 지정한 작업이 실행되지 않는 경우가 종종 발생합니다. 이 문제는 특히 서버에서 자동으로 작업을 수행해야 할 때 큰 불편을 초래할 수 있습니다. 사용자는 crontab에 등록된 작업이 실행되지 않는 경우, "no crontab for <user>"와 같은 메시지를 보거나, 아무런 반응 없이 작업이 수행되지 않는 상황을 경험할 수 있습니다.
 
-![참고 이미지](/images/posts/crontab-실행-안됨-원인과-해결-방법-00-a1db1345.webp)
-
-<small>이미지 출처: https://ejamstudio.tistory.com/140</small>
+![crontab 실행 안됨: 원인과 해결 방법](/images/posts/crontab-실행-안됨-원인과-해결-방법-00-generated.svg)
 
 ## 대표적인 원인
 
@@ -67,10 +65,6 @@ timedatectl
 - [ ] 필요한 환경 변수가 crontab 상단에 올바르게 설정되었는지 확인하기
 - [ ] 시스템의 시간대 설정을 확인하고 필요 시 수정하기
 - [ ] 주기적으로 `/var/log/cron` 로그를 검토하여 문제를 조기에 발견하기
-
-![참고 이미지](/images/posts/crontab-실행-안됨-원인과-해결-방법-01-b69d6e24.webp)
-
-<small>이미지 출처: https://ejamstudio.tistory.com/140</small>
 
 이와 같은 절차를 통해 crontab이 실행되지 않는 문제를 해결하고, 재발을 방지할 수 있습니다. 자동화 작업을 안정적으로 운영하기 위해서는 이러한 점들을 주의 깊게 확인하는 것이 필요합니다.
 

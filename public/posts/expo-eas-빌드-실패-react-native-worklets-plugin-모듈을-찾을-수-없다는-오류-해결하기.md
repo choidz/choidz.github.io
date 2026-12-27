@@ -13,9 +13,7 @@ Expo EAS 빌드를 진행할 때, 로컬에서는 정상 작동하던 앱이 빌
 1. **패키지 버전 자동 업데이트**: package.json에서 버전을 지정할 때, 캐럿(^) 기호를 사용하면 해당 버전보다 높은 최신 버전이 설치됩니다. 이로 인해 호환되지 않는 버전이 설치될 수 있습니다.
 2. **라이브러리 내부 변경**: NativeWind의 최신 버전이 내부적으로 react-native-worklets/plugin을 호출하도록 변경되면서, Expo SDK에서 요구하는 react-native-worklets-core와 이름이 일치하지 않아 문제가 발생합니다.
 
-![참고 이미지](/images/posts/expo-eas-빌드-실패-react-native-worklets-plugin-모듈을-찾을-수-없다는-오류-해결하기-00-d2cea992.png)
-
-<small>이미지 출처: https://code-hoon.tistory.com/363</small>
+![Expo EAS 빌드 실패: 'react-native-worklets/plugin' 모듈을 찾을 수 없다는 오류 해결하기](/images/posts/expo-eas-빌드-실패-react-native-worklets-plugin-모듈을-찾을-수-없다는-오류-해결하기-00-generated.svg)
 
 ## 확인 명령어
 이 문제를 확인하기 위해서는 다음 명령어를 사용하여 현재 설치된 패키지의 버전을 확인할 수 있습니다:

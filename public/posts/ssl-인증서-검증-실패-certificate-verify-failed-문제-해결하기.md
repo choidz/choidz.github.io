@@ -98,9 +98,7 @@ python -m pip install requests --trusted-host pypi.org --trusted-host files.pyth
 
 이러한 절차를 통해 SSL 인증서 검증 실패 문제를 효과적으로 해결하고 재발을 방지할 수 있습니다. 문제가 지속될 경우, IT 부서와 협력하여 더 깊은 원인을 파악하는 것이 좋습니다.
 
-![Python SSL CERTIFICATE_VERIFY_FAILED 해결 대표 이미지 - certifi 갱신·truststore 주입·Docker CA 설정 3단계](/images/posts/ssl-인증서-검증-실패-certificate-verify-failed-문제-해결하기-00-9e27bc73.jpg)
-
-<small>이미지 출처: https://nyongs-house.tistory.com/entry/python-ssl-certificate-verify-failed-docker-certifi-fix</small>
+![SSL 인증서 검증 실패(CERTIFICATE_VERIFY_FAILED) 문제 해결하기](/images/posts/ssl-인증서-검증-실패-certificate-verify-failed-문제-해결하기-00-generated.svg)
 
 ## 참고한 자료
 

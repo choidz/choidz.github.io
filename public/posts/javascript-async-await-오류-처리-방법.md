@@ -72,9 +72,7 @@ async function getUser() {
 
 이러한 점들을 체크하여 JavaScript의 `async`와 `await` 구문을 사용할 때 발생할 수 있는 오류를 효과적으로 처리하고, 안정적인 애플리케이션을 구축할 수 있습니다.
 
-![JavaScript async await 에러, 깔끔하게 잡아봅시다](/images/posts/javascript-async-await-오류-처리-방법-01-6c418ac2.png)
-
-<small>이미지 출처: https://hsk0504.tistory.com/37</small>
+![JavaScript async await 오류 처리 방법](/images/posts/javascript-async-await-오류-처리-방법-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -82,10 +80,6 @@ async function getUser() {
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![JavaScript async function 에러, 더 이상 어렵지 않아요](/images/posts/javascript-async-await-오류-처리-방법-00-df533a35.png)
-
-<small>이미지 출처: https://sentier226-gif.tistory.com/22</small>
 
 ## 운영 중 자주 놓치는 부분
 

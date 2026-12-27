@@ -4,9 +4,7 @@
 
 개발 중에 Git을 사용하다 보면 Merge Conflict을 경험하게 됩니다. 이는 두 개 이상의 브랜치에서 동일한 파일의 같은 부분을 수정했을 때 발생합니다. 예를 들어, `git merge feature` 명령어를 실행했을 때 다음과 같은 메시지를 보게 될 수 있습니다:
 
-![Git Merge Conflict 해결, 7단계로 완벽하게 끝내는 현실적 가이드 2026](/images/posts/git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차-00-340f2429.jpg)
-
-<small>이미지 출처: https://junimi.tistory.com/835</small>
+![Git Merge Conflict 해결 방법: 충돌의 원인과 단계별 해결 절차](/images/posts/git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차-00-generated.svg)
 
 ```
 Auto-merging app.js
@@ -73,10 +71,6 @@ Merge Conflict을 해결할 때는 몇 가지 흔한 실수에 주의해야 합�
 4. **팀원과의 소통 강화하기**: 작업 중인 내용을 팀원과 공유하여, 충돌 가능성을 사전에 예방합니다.
 
 이와 같은 방법으로 Git Merge Conflict을 효과적으로 해결하고, 재발을 방지할 수 있습니다. 실무에서 자주 발생하는 문제이므로, 각 단계와 주의사항을 숙지하고 활용하시기 바랍니다.
-
-![참고 이미지](/images/posts/git-merge-conflict-해결-방법-충돌의-원인과-단계별-해결-절차-01-0e8b6474.webp)
-
-<small>이미지 출처: https://neos35.tistory.com/411</small>
 
 ## 참고한 자료
 

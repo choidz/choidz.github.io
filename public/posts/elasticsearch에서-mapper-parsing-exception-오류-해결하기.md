@@ -69,9 +69,7 @@ PUT /your_index/_mapping
 
 이러한 절차와 체크리스트를 통해 `mapper_parsing_exception` 오류를 예방하고, 발생 시 신속하게 해결할 수 있습니다. Elasticsearch를 효과적으로 활용하기 위해서는 매핑과 데이터 형식에 대한 이해가 필수적입니다.
 
-![참고 이미지](/images/posts/elasticsearch에서-mapper-parsing-exception-오류-해결하기-01-3e350685.png)
-
-<small>이미지 출처: https://elsboo.tistory.com/87</small>
+![Elasticsearch에서 mapper_parsing_exception 오류 해결하기](/images/posts/elasticsearch에서-mapper-parsing-exception-오류-해결하기-00-generated.svg)
 
 ## 실무 적용 체크리스트
 
@@ -79,10 +77,6 @@ PUT /your_index/_mapping
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![참고 이미지](/images/posts/elasticsearch에서-mapper-parsing-exception-오류-해결하기-00-24579ba4.png)
-
-<small>이미지 출처: https://elsboo.tistory.com/87</small>
 
 ## 참고한 자료
 

@@ -6,7 +6,7 @@
 
 LM Studio는 사용자가 인터넷 연결 없이 자신의 컴퓨터에서 직접 대형 언어 모델(LLM)을 실행할 수 있도록 해주는 프로그램입니다. Hugging Face에 공개된 오픈소스 AI 모델을 쉽게 다운로드하고, 구성하며, 활용할 수 있습니다. 개인정보 보호와 데이터 보안이 중요한 사용자들에게 특히 유용한 솔루션입니다.
 
-![](/images/posts/lm-studio로-로컬-pc에서-llm-모델-실행하기-00-4bbcb4ae.png)
+![](/images/posts/lm-studio로-로컬-pc에서-llm-모델-실행하기-00-4bbcb4ae.webp)
 
 **LM Studio 설치 및 시스템 요구사항**
 
@@ -50,7 +50,7 @@ LM Studio의 첫 화면에는 Google 검색 바처럼 긴 검색창이 있습니
 
 일반적으로 자신의 컴퓨터 사양에 맞게 선택하면 되는데, 다행히 LM Studio는 사용자의 사양을 자동으로 인식하고 다운로드 버튼 옆에 충분한 사양일 경우 초록색으로 'full cpu offload possible' 글자를 표시합니다.
 
-![](/images/posts/lm-studio로-로컬-pc에서-llm-모델-실행하기-08-6ad86606.png)
+![](/images/posts/lm-studio로-로컬-pc에서-llm-모델-실행하기-08-6ad86606.webp)
 
 **2\. 모델 관리 (My Models 화면)**
 

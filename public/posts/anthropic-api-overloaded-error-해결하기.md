@@ -18,9 +18,7 @@ Overloaded 오류는 주로 서버 측의 일시적인 문제로 발생합니다
 2. **서버 유지보수**: 서버가 유지보수 중인 경우에도 이 오류가 발생할 수 있습니다.
 3. **API 설정 문제**: 잘못된 API 설정이나 요청 형식이 문제를 일으킬 수 있습니다.
 
-![Claude Code 자동 재시도 흐름도 — 서버 오류 발생, 지수 백오프로 최대 10회 재시도, 모두 실패하면 API Error 500 표시](/images/posts/anthropic-api-overloaded-error-해결하기-00-8e7ebb9a.webp)
-
-<small>이미지 출처: https://roundfigure.tistory.com/199</small>
+![Anthropic API Overloaded Error 해결하기](/images/posts/anthropic-api-overloaded-error-해결하기-00-generated.svg)
 
 이러한 원인을 파악하기 위해 다음과 같은 명령어를 통해 서버 상태를 확인할 수 있습니다:
 
@@ -65,10 +63,6 @@ Overloaded 오류를 해결하는 과정에서 흔히 발생하는 실수는 다
 - 변경 전후로 확인할 지표를 정하고, 문제가 생겼을 때 되돌릴 수 있는 절차를 문서화합니다.
 - 한 번에 모든 서버나 서비스에 적용하기보다 작은 범위에서 검증한 뒤 점진적으로 확대합니다.
 - 담당자, 확인 시간, 장애 판단 기준을 명확히 남겨 같은 문제가 반복될 때 빠르게 대응할 수 있게 합니다.
-
-![status.claude.com 상태 페이지에서 Claude Code 컴포넌트와 최근 Elevated errors 사건을 확인하는 화면 예시](/images/posts/anthropic-api-overloaded-error-해결하기-01-236f363d.webp)
-
-<small>이미지 출처: https://roundfigure.tistory.com/199</small>
 
 ## 참고한 자료
 
