@@ -73,7 +73,7 @@ const softwareSchema = {
           <a href="#safety">Safety</a>
           <a href="#plans">Plans</a>
           <a href="/apps/sortly/" lang="ko">한국어</a>
-          <a class="nav-cta" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="nav">Install free</a>
+          <a class="nav-cta" href={storeUrl} target="_blank" rel="noreferrer">Install free</a>
         </nav>
       </div>
     </header>
@@ -85,7 +85,7 @@ const softwareSchema = {
           <h1>Your Downloads,<br /><strong>organized automatically.</strong></h1>
           <p class="hero-lead">Sortly watches for new files and sorts them using your rules. Preview every move first, and undo the entire cleanup if you change your mind.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="hero">
+            <a class="button button-primary" href={storeUrl} target="_blank" rel="noreferrer">
               Install free from Microsoft Store
               <span aria-hidden="true">↗</span>
             </a>
@@ -240,7 +240,7 @@ const softwareSchema = {
               <li>Automatic organization for one folder</li>
               <li>Try AI cleanup on 20 files</li>
             </ul>
-            <a class="button button-secondary full" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="free-plan">Install free</a>
+            <a class="button button-secondary full" href={storeUrl} target="_blank" rel="noreferrer">Install free</a>
           </article>
           <article class="plan-card plan-card-pro">
             <div><p>Pro</p><h3>Automation for recurring cleanup</h3><span>Microsoft Store subscription</span></div>
@@ -251,7 +251,7 @@ const softwareSchema = {
               <li>Folder insights and local safety analysis</li>
               <li>1,000 AI cleanups each month</li>
             </ul>
-            <a class="button button-primary full" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="pro-plan">View Pro in the app</a>
+            <a class="button button-primary full" href={storeUrl} target="_blank" rel="noreferrer">View Pro in the app</a>
           </article>
         </div>
       </section>
@@ -277,7 +277,7 @@ const softwareSchema = {
           <h2>Start with the files<br />you downloaded today.</h2>
           <p>Install Sortly free from Microsoft Store and preview your first cleanup.</p>
         </div>
-        <a class="button button-white" href={storeUrl} target="_blank" rel="noreferrer" data-store-cta="final">
+        <a class="button button-white" href={storeUrl} target="_blank" rel="noreferrer">
           Install Sortly free <span aria-hidden="true">↗</span>
         </a>
       </section>
@@ -297,17 +297,6 @@ const softwareSchema = {
       </div>
     </footer>
   </div>
-
-  <script>
-    document.querySelectorAll("[data-store-cta]").forEach((link) => {
-      link.addEventListener("click", () => {
-        const source = link.getAttribute("data-store-cta") || "unknown";
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "sortly_store_click", { source });
-        }
-      });
-    });
-  </script>
 </BaseLayout>
 
 <style>
