@@ -1,11 +1,13 @@
-# CHOI.DEV
+# CHOIOKI.DEV
 
 Astro 기반 GitHub Pages 기술 블로그입니다.
 
 ## Local Commands
 
+Node.js 22.23.4 이상이 필요하며, 배포 환경과 같은 24를 권장합니다.
+
 ```bash
-npm install
+npm ci
 npm start
 npm run build
 ```
@@ -26,11 +28,11 @@ npm run build
 
 ### Daily Agent Post
 
-`.github/workflows/daily-agent-post.yml`이 매일 08:00와 18:00 KST에 카테고리를 순환하며 주제를 고르고, 관련 글과 이미지를 크롤링한 뒤 OpenAI API로 글을 생성합니다. 예약 실행은 회차당 1개를 생성하고, 수동 실행은 최대 2개까지 요청할 수 있습니다. 한 글당 최대 10개 주제를 시도하며 출처·본문 구조 품질 조건을 통과하지 못하면 게시하지 않습니다.
+`.github/workflows/daily-agent-post.yml`이 매일 08:00와 18:00 KST에 카테고리를 순환하며 주제를 고르고, 관련 글을 참고 자료로 수집한 뒤 OpenAI API로 글을 생성합니다. 예약 실행은 회차당 1개를 생성하고, 수동 실행은 최대 2개까지 요청할 수 있습니다. 한 글당 최대 10개 주제를 시도하며 출처·본문 구조 품질 조건을 통과하지 못하면 게시하지 않습니다.
 
 생성 및 검증에 성공하면 워크플로가 `public/posts`와 `public/posts/index.json`을 `master`에 커밋하고, 같은 실행에서 GitHub Pages에 배포합니다. 생성된 글이 없거나 검증·빌드가 실패하면 게시하지 않습니다. 결과와 사용량은 Actions 실행 기록에서 확인할 수 있습니다.
 
-출처의 기술 이미지가 적합하면 본문에 사용하고, 이미지가 없거나 다운로드·배치 검사를 통과하지 못하면 주제와 카테고리로 만든 자체 SVG 기술 이미지를 대신 사용합니다. 자체 이미지는 인물이나 외부 저작물을 포함하지 않습니다. 모든 후보가 실패한 회차는 초안을 만들지 않고 GitHub Actions에 기록을 남깁니다.
+다른 블로그의 이미지는 내려받지 않고, 주제와 카테고리로 만든 자체 SVG 기술 이미지만 사용합니다. 모든 후보가 실패한 회차는 초안을 만들지 않고 GitHub Actions에 기록을 남깁니다.
 
 자동 생성 주제는 DevOps, Linux, Database, Programming, Frontend, AI, Mobile, Error, ElasticSearch, Grafana, Zabbix 분류를 사용합니다. 사이트 사이드바도 같은 분류 체계로 기존 글을 묶어 표시합니다.
 
@@ -45,6 +47,15 @@ npm run build
 
 ```bash
 npm run agent:post -- --dry-run
+```
+
+## Naver Images
+
+네이버 블로그에 올린 이미지를 직접 링크한 글은 다음 명령으로 이미지를 저장소에 내려받고 링크를 바꿉니다.
+
+```bash
+npm run images:localize -- --dry-run
+npm run images:localize
 ```
 
 ## Legal Pages
