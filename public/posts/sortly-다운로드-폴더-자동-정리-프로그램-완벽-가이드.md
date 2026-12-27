@@ -74,7 +74,7 @@ _중복 파일 검사 - 중복 그룹을 찾아서 선택적으로 삭제할 수
 
 파일 정리하다가 "앗, 이거 원래 위치가 필요한데!" 하는 경우 있잖아요. Sortly는 정리한 파일들의 원래 위치를 기억하고 있어서, 언제든 되돌릴 수 있어요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjRfNjkg/MDAxNzY5MTg3MjgzMDYz._80JN9Tx_r_Ac-uP3qfRg3ma42_sjJXYChAd4EQDFKcg.mfQwMP3HO0h2hmA6VKdihlUJuJkNx3bGOFjgxKkcoZ8g.PNG/kor-undo.png?type=w800)
+![](/images/posts/sortly-다운로드-폴더-자동-정리-프로그램-완벽-가이드-naver-cb9a069b.png)
 
 _되돌리기 기능 - 정리한 파일을 원래 위치로 복원할 수 있어요_
 
@@ -90,7 +90,7 @@ _되돌리기 기능 - 정리한 파일을 원래 위치로 복원할 수 있어
 
 정리하면 안 되는 폴더가 있을 수 있어요. 예를 들어 다운로드 폴더 안에 작업 중인 프로젝트 폴더가 있다면, 그건 건드리면 안 되겠죠.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMjRfMjIy/MDAxNzY5MTg3Mjg2NzY4.0dkOcS5qFSRGVyEmgPdaEHJZP0dohefjF0WiIcGXH7cg.nPaqOmQnizJysSSTxt656-m9fyLNDejANOdKQYgsdNcg.PNG/dart-kor-exception.png?type=w800)
+![](/images/posts/sortly-다운로드-폴더-자동-정리-프로그램-완벽-가이드-naver-0c268f8e.png)
 
 _제외 폴더 관리 - 특정 폴더를 정리 대상에서 제외할 수 있어요_
 
@@ -119,7 +119,7 @@ _제외 폴더 관리 - 특정 폴더를 정리 대상에서 제외할 수 있�
 
 Microsoft Store에서 **무료** 로 다운로드 받을 수 있어요:
 
-[ ![](https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fstore-images.s-microsoft.com%2Fimage%2Fapps.1392.14401421610991070.dd23c646-e673-4adc-a9ee-cda0a5989405.9fc259de-23db-4de1-b80e-8c9f40a34485%22&type=ff120) ](<https://apps.microsoft.com/detail/9nvc2q1z7361?hl=ko-KR&gl=KR>) [ **Sortly - Windows에서 무료 다운로드 및 설치 | Microsoft Store** Full Description (전체 설명) Sortly는 다운로드 폴더를 자동으로 정리하고 깔끔하게 유지해주는 스마트 파일 정리 앱입니다. 주요 기능: • 자동 파일 분류 - 파일 유형에 따라 적절한 폴더로 자동 이동 (이미지, 문서, 비디오, 음악, 압축파일 등) • 실시간 감시 - 폴더를 모니터링하고 새 파일이 추가되면 자동으로 정리 • 사용자 정의 규칙 - 원하는 카테고리와 확장자로 나만의 분류 규칙 생성 • 중복 파일 검사 - 중복 파일을 찾아 삭제하여 디스크 공간 확보 • 되돌리기 지원 - 이동된 파일을 원래 위치로 쉽게... apps.microsoft.com ](<https://apps.microsoft.com/detail/9nvc2q1z7361?hl=ko-KR&gl=KR>)
+[ ![](/images/posts/sortly-다운로드-폴더-자동-정리-프로그램-완벽-가이드-naver-39717474.png) ](<https://apps.microsoft.com/detail/9nvc2q1z7361?hl=ko-KR&gl=KR>) [ **Sortly - Windows에서 무료 다운로드 및 설치 | Microsoft Store** Full Description (전체 설명) Sortly는 다운로드 폴더를 자동으로 정리하고 깔끔하게 유지해주는 스마트 파일 정리 앱입니다. 주요 기능: • 자동 파일 분류 - 파일 유형에 따라 적절한 폴더로 자동 이동 (이미지, 문서, 비디오, 음악, 압축파일 등) • 실시간 감시 - 폴더를 모니터링하고 새 파일이 추가되면 자동으로 정리 • 사용자 정의 규칙 - 원하는 카테고리와 확장자로 나만의 분류 규칙 생성 • 중복 파일 검사 - 중복 파일을 찾아 삭제하여 디스크 공간 확보 • 되돌리기 지원 - 이동된 파일을 원래 위치로 쉽게... apps.microsoft.com ](<https://apps.microsoft.com/detail/9nvc2q1z7361?hl=ko-KR&gl=KR>)
 
 - **가격** : 무료
 - **필수 OS** : Windows 10 이상

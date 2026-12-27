@@ -44,7 +44,7 @@ V1이 종료되고 V2가 실행되는 그 사이, 즉 사용자가 서비스를 
 
 **🎯 세 가지 무중단 배포 전략 비교**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMzBfMTY0/MDAxNzY5NzUwODg5NDI1.Q4M9-sKEjQHovW6Cv4Eji_pjvs20t4XTz89YzaqBpg0g.-GxUpvtH7MhZx6yuX1mgr6CvQLG5J88lDamlKjnT0k8g.PNG/img.png?type=w800)
+![무중단 배포 전략 비교: Rolling, Blue/Green, Canary](/images/posts/무중단-배포-완벽-가이드-rolling-blue-green-canary-배포-전략-diagram-01.svg)
 
 _무중단 배포의 세 가지 주요 전략_
 
@@ -90,7 +90,7 @@ Blue/Green 배포는 Rolling 배포와 완전히 다른 접근 방식입니다. 
 
 배포 절차를 자세히 설명하면: 먼저 현재 운영 중인 서버(V1)는 Blue 환경에 있습니다. 새로운 V2 버전을 Green 환경에 배포하고, 충분한 테스트를 거쳐서 완벽하게 준비합니다. 문제가 없다고 판단되면 로드밸런서의 트래픽을 Blue에서 Green으로 한 번에 전환합니다. 이제 Green 환경이 운영을 담당하고, Blue 환경은 백업용으로 남겨둡니다. 만약 문제가 생기면 로드밸런서를 다시 Green에서 Blue로 빠르게 롤백할 수 있어요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMzBfMjc5/MDAxNzY5NzUwOTE5MDEz.lOkRuX8WG679nLkigQJBJEegK3RdIacLYUJNYXBdQi4g.ufIGzaXTQMtHcVDX5nhj4-VxniOssvMHtVqLVeiX0bEg.PNG/img.png?type=w800)
+![Blue/Green 배포 전후 트래픽 흐름](/images/posts/무중단-배포-완벽-가이드-rolling-blue-green-canary-배포-전략-diagram-02.svg)
 
 _Blue/Green 배포 전후 상태_
 

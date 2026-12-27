@@ -71,7 +71,7 @@ IDE별로 색상이 다르게 표시돼서 한눈에 구분되고, 혹시 IDE가
 
 프로젝트 카드에서 Git 상태를 바로 확인할 수 있어요. 변경사항 있으면 Dirty로 표시되고, 현재 브랜치랑 마지막 커밋 시간도 보여줘요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDZfMTYy/MDAxNzY3NjI2MzQ3MjMz.-0VUfzZ7dNITyNr0j9FK6_oTUFzs4dcKF_aNUJ3zehwg.gd8nlnW9Utn1Vltu54mbt6B-KoVz03MNX08zAhA1ffYg.PNG/clarity-deck-02-git.png?type=w800)
+![](/images/posts/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드-naver-7d01c41e.png)
 
 _Git 다이얼로그 - Commit, Push, Pull, Fetch를 앱에서 바로 할 수 있어요_
 
@@ -89,7 +89,7 @@ _Git 다이얼로그 - Commit, Push, Pull, Fetch를 앱에서 바로 할 수 있
 
 새 PC로 옮기거나 프로젝트가 많을 때 일일이 등록하기 귀찮잖아요. 폴더 스캔 기능 쓰면 지정한 폴더 안의 프로젝트들을 자동으로 찾아서 한 번에 가져올 수 있어요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDZfMjU4/MDAxNzY3NjI2MzUxMzM0.QuGe4oYTanLm3rjsHZJJICsOamCEUrwClHmg70_zawkg.Z2haqYsNEVVd1dl3zhLK7q-vuidQcL1ZKe_2Zrq1q7Qg.PNG/clarity-deck-03-scan.png?type=w800)
+![](/images/posts/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드-naver-e4ce7217.png)
 
 _폴더 스캔 - package.json이나 .git 폴더가 있으면 프로젝트로 인식해요_
 
@@ -103,7 +103,7 @@ _폴더 스캔 - package.json이나 .git 폴더가 있으면 프로젝트로 인
 
 Clarity Deck은 시스템 트레이에 상주해요. 창 닫아도 트레이에 남아있어서, 트레이 아이콘 우클릭하면 최근 프로젝트 5개가 바로 보여요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDZfMTMx/MDAxNzY3NjI2MzU1NDUy.c-qoNRlIGbcmTTSvSEhuIBTHhuD2WT6KXZGNdMwAtxIg.7d2kmzr9rBzXAmjrJ-IwCvTPHQRDQb1YqxJINnRilRog.PNG/clarity-deck-05-tray.png?type=w800)
+![](/images/posts/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드-naver-2e361c70.png)
 
 _시스템 트레이 메뉴 - 최근 프로젝트에 바로 접근할 수 있어요_
 
@@ -117,7 +117,7 @@ _시스템 트레이 메뉴 - 최근 프로젝트에 바로 접근할 수 있어
 
 눈이 편한 다크 모드와 밝은 라이트 모드 중에서 선택할 수 있어요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDZfNDQg/MDAxNzY3NjI2MzU4NDk1.mbHDkcTWegzYO06FQGz2VgVA46fkTw9nw22m_uj6ZuMg.xmgwxIzZRz788kDplkaP_JszogRGeTrqpITqheZHxbMg.PNG/clarity-deck-04-settings.png?type=w800)
+![](/images/posts/clarity-deck-개발자를-위한-프로젝트-런처-완벽-가이드-naver-e2f2be5f.png)
 
 _설정 화면 - 테마, 언어, 자동 스캔 등 다양한 옵션_
 

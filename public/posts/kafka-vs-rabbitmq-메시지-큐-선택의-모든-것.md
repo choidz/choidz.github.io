@@ -62,7 +62,7 @@ _**1개 Topic과 4개 Partition: 각 Partition이 독립적으로 메시지를 �
 
 **Kafka의 또 다른 특징은****Consumer Group****이라는 개념이에요. 같은 Topic을 소비하는 Consumer들을 그룹으로 묶을 수 있어요. 중요한 규칙이 있는데,****1개의 Partition은 같은 Consumer Group 내에서 최대 1개의 Consumer만 연결 가능****해요.**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjRfNzcg/MDAxNzYzOTI1NDEyNTg4.7x-NJRzCJbpueUadNFwlBgHyTeZADkvyCtu2EFB4FHEg.S3vNwmStZqj0ZvIE9Jrz_ZDI5YxoemvdBVf2SCp6AWIg.PNG/img_005_903b8a9b.png?type=w800)
+![](/images/posts/kafka-vs-rabbitmq-메시지-큐-선택의-모든-것-naver-44435b99.png)
 
 _**Kafka Consumer 구조: 각 Partition이 Consumer Group 내의 하나의 Consumer와만 연결됩니다.**_
 
@@ -76,13 +76,13 @@ _**Kafka Consumer 구조: 각 Partition이 Consumer Group 내의 하나의 Consu
 
 **RabbitMQ는****AMQP(Advanced Message Queuing Protocol)****프로토콜을 구현한 메시지 브로커예요. Kafka와는 다르게, 전통적인 메시지 큐 방식을 기본으로 하면서 필요에 따라 Pub/Sub도 지원합니다.**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjRfMjk1/MDAxNzYzOTI1NDE4NDA5.066LW2xFqXGAyanxZzmPcuuKzZNo9ym0KqVHrxJeM2Ag.FQNFB_JG7g6ApdT0bwqkjW26WdFoH3nPNzZmCsJwWisg.PNG/img_003_6b5f60d8.png?type=w800)
+![](/images/posts/kafka-vs-rabbitmq-메시지-큐-선택의-모든-것-naver-4560410c.png)
 
 _**RabbitMQ의 구조: Producer → Exchange → Queue → Consumer의 흐름으로 메시지가 라우팅됩니다.**_
 
 **RabbitMQ의 특징은****Exchange****라는 개념이에요. Producer가 메시지를 보내면 먼저 Exchange에 도착해요. Exchange는 정해진 규칙(Binding Rules)에 따라 메시지를 적절한 Queue로 라우팅해요. 그 다음에 Consumer가 Queue에서 메시지를 꺼내 처리합니다.**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjRfMTM0/MDAxNzYzOTI1NDIzNzYx.Y7hc8qbe8GjVc2YU60g9n6t-oO1gYAHCCiWOHExATiIg.i3rZSrvixxvmMTUgqQ3Vh99151CjiiyDgVPCTRCm7JMg.PNG/img_000_a67a0573.png?type=w800)
+![](/images/posts/kafka-vs-rabbitmq-메시지-큐-선택의-모든-것-naver-aa7e203d.png)
 
 _**RabbitMQ의 Message Exchange: 여러 Producer의 메시지를 Exchange가 라우팅 규칙에 따라 분배합니다.**_
 

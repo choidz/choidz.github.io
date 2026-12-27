@@ -80,13 +80,13 @@ Assignees에서 작업의 담당자를 설정합니다. 보통 이슈를 만든 
 
 ​
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjNfMjQ4/MDAxNzYzODI0ODA4OTk0.PhcXPSQSXwFMKqDtR3rlHqpIrNZ23G0GLbui3AbFevEg.aiSsfwd6IbgfkH1ZS03g38rMOCH8Ta0fDgg2Yu4AV_Ig.PNG/image.png?type=w800)
+![](/images/posts/git-협업을-위한-커밋-메시지와-pr-작성-완벽-가이드-naver-8804a33e.png)
 
 로컬에서 체크아웃하려면 먼저 원격 저장소의 변경 사항을 가져와야 합니다. "git fetch origin" 명령을 실행하면 원격 저장소의 최신 변경 사항을 로컬에서 확인할 수 있습니다. 이후 제공된 체크아웃 명령을 실행하면 새로운 브랜치로 전환됩니다. Xcode 같은 IDE에서도 브랜치가 변경되었는지 반드시 확인해야 합니다.
 
 ​
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjNfMjkz/MDAxNzYzODI0ODM2MzQy.YoL6TJq9TVp1TKLHtLVVmgFsxDG6rSQsaLH5taZRGT4g.12emshXk17tcF0MjJp6gXqTIYcZDzfJwbzfA5ldY5tkg.PNG/image.png?type=w800)
+![](/images/posts/git-협업을-위한-커밋-메시지와-pr-작성-완벽-가이드-naver-df0f3c3e.png)
 
 **​**
 
@@ -98,7 +98,7 @@ Assignees에서 작업의 담당자를 설정합니다. 보통 이슈를 만든 
 
 "Compare & pull request"를 클릭하면 PR 작성 화면으로 이동합니다. PR 제목은 전체 내용을 요약하도록 작성하고, 내용은 마크다운 문법을 활용하여 템플릿에 맞게 작성합니다. 이슈 번호를 입력하면 자동으로 브랜치와 이슈가 연결됩니다.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTExMjNfMTAy/MDAxNzYzODI0OTY4OTM2.enmwrmtsKNIYzwZSpXjyUOhKSqA7zDVMvAvDvAtUaz8g.5gM2YHyb212f5h89zoL32GXRh8lfnYh9iRlaGbsnrvMg.PNG/img_010_bad168bb.png?type=w800)
+![](/images/posts/git-협업을-위한-커밋-메시지와-pr-작성-완벽-가이드-naver-9825abd3.png)
 
 Reviewer에서 리뷰를 요청할 팀원들을 선택합니다. 보통 팀원 모두를 선택하는 것을 권장합니다. Assignees에서는 작성자 본인을 설정하고, Labels에서는 작업 내용에 맞는 라벨을 선택합니다. 이슈를 만들 때 선택한 라벨과 동일하게 설정하는 것이 좋습니다.
 

@@ -131,7 +131,7 @@ _**RABBITMQ_SERVER 환경변수 설정**_
 
 **하지만 현실은 다릅니다. 예를 들어 Queue에 10개의 작업이 있고, 각 작업의 처리 시간이 다르다고 생각해봐요. 어떤 작업은 1초면 끝나지만, 어떤 작업은 10초가 걸릴 수 있죠. 이런 상황에서 Round Robin 방식으로 분배하면 어떻게 될까요?**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjNfMTg3/MDAxNzY2NDkyNTUyODky.eaFZTFNUTP_zCIP_S3fiFGB39oZM9OQNRvyqjiQynKQg.HYePjsgxwzt6Ht_Pm7aGUkuTJqppj-j9kJDgWXjaKk0g.PNG/img.png?type=w800)
+![](/images/posts/rabbitmq-완벽-가이드-설치부터-메시지-보존-fair-dispatch까지-naver-749d18c4.png)
 
 _**Prefetch Count 설정 없을 때: 한 워커가 무거운 작업을 처리하는 동안 다른 워커들은 대기**_
 
@@ -145,7 +145,7 @@ _**Prefetch Count 설정 없을 때: 한 워커가 무거운 작업을 처리하
 
 **Prefetch Count를 1로 설정하면 어떻게 될까요?**
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjNfMiAg/MDAxNzY2NDkyNTU2Njg0.aEsWKgt7G9H27moSda4WK1D5aGjdCNdUpUWpI8KyC8wg.DoICx-fRXHfOcATiLW5azRtaRxJp3rLssa8T0UqTr6Ug.PNG/img.png?type=w800)
+![](/images/posts/rabbitmq-완벽-가이드-설치부터-메시지-보존-fair-dispatch까지-naver-54aee00d.png)
 
 _**Prefetch Count = 1: 한 번에 하나의 메시지만 받아서 처리 후 다음 메시지 요청**_
 

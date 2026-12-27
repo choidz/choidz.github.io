@@ -148,7 +148,7 @@ Vim을 종료하지 않고도 shell 명령어를 실행할 수 있어요. 명령
 
 변수명의 대소문자를 바꿔야 할 때가 있어요. 커서가 글자 위에 있을 때 ~ (물결 기호)를 누르면 대소문자가 바뀌어요. 예를 들어 'a'는 'A'로, 'B'는 'b'로 바뀌죠.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTJfMjIz/MDAxNzY1NTQ1MDY4MTA0.qTNuqhCFEolCczDeDRcMNUCrTPJgK4oSoQYRbKmpLGMg.T_aJYwoKRRb-9d-Qn_4j2Sh9kV08I7uKPA_ACIayK74g.PNG/img.png?type=w800)
+![](/images/posts/vim-편집기-완벽-가이드-초보자도-쉽게-배우는-필수-단축키-naver-97e1b329.png)
 
 Vim 단축키 치트시트 - 기본 명령어들을 한눈에 볼 수 있어요
 
@@ -170,7 +170,7 @@ Vim을 배우는 가장 좋은 방법은 **자주 사용하는 것** 이에요. 
 
 처음엔 답답할 수 있지만, 3주 정도 꾸준히 사용하면 확실히 손에 익어요. 그 이후로는 Vim 없이 다른 편집기를 쓰기 힘들어질 정도로 효율적이에요.
 
-![](https://mblogthumb-phinf.pstatic.net/MjAyNTEyMTJfMTYx/MDAxNzY1NTQ1MDc1Mjgz.py92q2a2IIJJeIO5GascIWCCgpvRk0B0Ib3JPjZN4cgg.K3lqSRvmgKZYWar5XPeNG1DyRvYY06IY28g_mFiTtYgg.PNG/img.png?type=w800)
+![](/images/posts/vim-편집기-완벽-가이드-초보자도-쉽게-배우는-필수-단축키-naver-2cebd31e.png)
 
 Vim 단축키 한눈에 정리 - 인쇄해서 책상에 붙여두면 정말 도움이 돼요
 
