@@ -1,5 +1,20 @@
 [
   {
+    "slug": "shadcn-ui-path-alias-오류-해결-components를-찾지-못할-때",
+    "title": "shadcn/ui path alias 오류 해결: @/components를 찾지 못할 때",
+    "description": "shadcn/ui 컴포넌트를 추가한 뒤 `@/components/ui/button`을 찾지 못한다면 TypeScript 경로 매핑과 components.json의 별칭, 실제 폴더 구조를 차례로 확인해 보세요.",
+    "date": "2026-12-28",
+    "tags": [
+      "#Frontend",
+      "#shadcnui",
+      "#TypeScript",
+      "#PathAlias"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/shadcn-ui-path-alias-오류-해결-components를-찾지-못할-때.md"
+  },
+  {
     "slug": "jdbc-커넥션-풀이-고갈되었을-때의-해결-방법",
     "title": "JDBC 커넥션 풀이 고갈되었을 때의 해결 방법",
     "description": "JDBC 커넥션 풀이 고갈되는 문제의 증상, 원인, 해결 방법을 정리하여 실무에서 바로 적용할 수 있는 팁을 제공합니다.",
