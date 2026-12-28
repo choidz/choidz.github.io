@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { stripFences } from "./markdown-utils.mjs";
+import { hasGuideStructure, isGuidePost } from "./post-kinds.mjs";
 
 const root = process.cwd();
 const manifestPath = path.join(root, "public", "posts", "index.json");
@@ -48,7 +49,9 @@ function validatePost(post, markdown, knownSlugs) {
   const h2Count = (prose.match(/^##\s+/gm) || []).length;
   const localImages = markdown.match(/!\[[^\]]*\]\(\/images\/posts\/[^)\s]+\)/g) || [];
 
-  if (!ERROR_PATTERN.test(`${post.title} ${post.description}`)) {
+  if (isGuidePost(post.tags)) {
+    if (!hasGuideStructure(plain)) errors.push("body does not look like a usage guide");
+  } else if (!ERROR_PATTERN.test(`${post.title} ${post.description}`)) {
     errors.push("title/description does not look like an error-solving post");
   }
   if (plain.length < 1400) errors.push(`body is too short: ${plain.length}`);

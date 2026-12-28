@@ -11,6 +11,7 @@ const CATEGORY_RULES = [
   ["DevOps", ["devops", "docker", "kubernetes", "jenkins", "github actions", "ci/cd", "git", "nginx", "ansible", "kafka", "rabbitmq", "배포", "컨테이너"]],
 ];
 
+const GUIDE_TAGS = new Set(["claude활용", "gpt활용", "orca활용", "ai에이전트"]);
 const ERROR_TAGS = new Set(["error", "errorhandling", "오류해결", "troubleshooting"]);
 
 function normalize(value) {
@@ -26,12 +27,14 @@ export function getPostCategories(post) {
     .filter(([, keywords]) => keywords.some((keyword) => keyword.length <= 3 ? tokens.has(keyword) : searchable.includes(keyword)))
     .map(([category]) => category);
 
+  if (tags.some((tag) => GUIDE_TAGS.has(tag))) categories.unshift("AI활용");
   if (tags.some((tag) => ERROR_TAGS.has(tag))) categories.push("Error");
   return [...new Set(categories)];
 }
 
 export function getCategorySummary(posts) {
   const counts = new Map(CATEGORY_RULES.map(([category]) => [category, 0]));
+  counts.set("AI활용", 0);
   counts.set("Error", 0);
 
   for (const post of posts) {
@@ -40,6 +43,6 @@ export function getCategorySummary(posts) {
     }
   }
 
-  const order = ["DevOps", "Linux", "Database", "Programming", "Frontend", "AI", "Mobile", "Error", "ElasticSearch", "Grafana", "Zabbix"];
+  const order = ["DevOps", "Linux", "Database", "Programming", "Frontend", "AI", "AI활용", "Mobile", "Error", "ElasticSearch", "Grafana", "Zabbix"];
   return order.map((category) => [category, counts.get(category) ?? 0]).filter(([, count]) => count > 0);
 }

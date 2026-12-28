@@ -34,7 +34,7 @@ npm run build
 
 다른 블로그의 이미지는 내려받지 않고, 주제와 카테고리로 만든 자체 SVG 기술 이미지만 사용합니다. 모든 후보가 실패한 회차는 초안을 만들지 않고 GitHub Actions에 기록을 남깁니다.
 
-자동 생성 주제는 DevOps, Linux, Database, Programming, Frontend, AI, Mobile, Error, ElasticSearch, Grafana, Zabbix 분류를 사용합니다. 사이트 사이드바도 같은 분류 체계로 기존 글을 묶어 표시합니다.
+자동 생성 주제는 DevOps, Linux, Database, Programming, Frontend, AI, Mobile, Error, ElasticSearch, Grafana, Zabbix 분류의 오류 해결 글과 `#Claude활용`, `#GPT활용`, `#Orca활용`, `#AI에이전트`의 활용법 글입니다. 활용법 글은 사이드바에서 `AI활용`으로 묶입니다. 사이트 사이드바도 같은 분류 체계로 기존 글을 묶어 표시합니다.
 
 필요한 Secrets:
 
