@@ -1,5 +1,21 @@
 [
   {
+    "slug": "codex로-코드-리뷰하기-pull-request-변경점과-위험을-단계별로-점검하는-방법",
+    "title": "Codex로 코드 리뷰하기: pull request 변경점과 위험을 단계별로 점검하는 방법",
+    "description": "Codex의 pull request 리뷰 기능으로 변경 의도와 diff, 리뷰 결과를 확인하는 실무 절차를 정리했습니다. 지원 환경과 요금제, 프롬프트 예시, 권한·개인정보·비용 및 결과 검증 시 주의점까지 살펴봅니다.",
+    "date": "2026-12-29",
+    "tags": [
+      "#GPT활용",
+      "#Codex",
+      "#코드리뷰",
+      "#개발워크플로",
+      "#PullRequest"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 4,
+    "contentPath": "/posts/codex로-코드-리뷰하기-pull-request-변경점과-위험을-단계별로-점검하는-방법.md"
+  },
+  {
     "slug": "claude-code-스킬-만들기-반복-작업을-명령어로-재사용하는-방법",
     "title": "Claude Code 스킬 만들기: 반복 작업을 /명령어로 재사용하는 방법",
     "description": "Claude Code의 SKILL.md로 코드 리뷰·테스트 절차 같은 반복 작업을 재사용 가능한 스킬로 만드는 방법을 소개합니다. 준비 사항, 파일 구성, 호출 예시와 권한·개인정보·비용 주의점까지 살펴봅니다.",
