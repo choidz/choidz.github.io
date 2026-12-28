@@ -1,5 +1,20 @@
 [
   {
+    "slug": "spring-boot-application-failed-to-start-오류-원인-찾고-해결하기",
+    "title": "Spring Boot application failed to start 오류 원인 찾고 해결하기",
+    "description": "Spring Boot 실행 중 APPLICATION FAILED TO START가 나타날 때 로그에서 원인을 좁히는 방법을 정리했습니다. 포트 충돌, 빈 생성 실패, 자동 설정과 설정값 문제를 확인하고 단계별로 해결해 보세요.",
+    "date": "2026-12-28",
+    "tags": [
+      "#Programming",
+      "#SpringBoot",
+      "#Java",
+      "#오류해결"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 4,
+    "contentPath": "/posts/spring-boot-application-failed-to-start-오류-원인-찾고-해결하기.md"
+  },
+  {
     "slug": "shadcn-ui-path-alias-오류-해결-components를-찾지-못할-때",
     "title": "shadcn/ui path alias 오류 해결: @/components를 찾지 못할 때",
     "description": "shadcn/ui 컴포넌트를 추가한 뒤 `@/components/ui/button`을 찾지 못한다면 TypeScript 경로 매핑과 components.json의 별칭, 실제 폴더 구조를 차례로 확인해 보세요.",
