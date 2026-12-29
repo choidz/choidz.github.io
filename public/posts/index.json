@@ -1,5 +1,20 @@
 [
   {
+    "slug": "nuget-패키지-버전-충돌-해결-nu1605와-종속성-그래프-확인하기",
+    "title": "NuGet 패키지 버전 충돌 해결: NU1605와 종속성 그래프 확인하기",
+    "description": "NuGet 복원 중 패키지 버전 충돌이나 NU1605 패키지 다운그레이드 경고가 발생할 때, 전이적 종속성을 확인하고 올바른 버전을 선택하는 방법을 정리합니다.",
+    "date": "2026-12-30",
+    "tags": [
+      "#Programming",
+      "#NuGet",
+      "#dotnet",
+      "#패키지관리"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 4,
+    "contentPath": "/posts/nuget-패키지-버전-충돌-해결-nu1605와-종속성-그래프-확인하기.md"
+  },
+  {
     "slug": "vite-is-not-recognized-오류-해결-vite-실행-파일을-찾을-수-없을-때",
     "title": "‘vite’ is not recognized 오류 해결: Vite 실행 파일을 찾을 수 없을 때",
     "description": "Windows 터미널에서 ‘vite is not recognized as an internal or external command’가 표시될 때 확인할 항목과 해결 순서를 정리했습니다. 프로젝트 위치, 의존성 설치, package.json 스크립트, Vite 설치 여부를 차례로 점검해 ",
