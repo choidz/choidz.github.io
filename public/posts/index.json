@@ -1,5 +1,21 @@
 [
   {
+    "slug": "vite-is-not-recognized-오류-해결-vite-실행-파일을-찾을-수-없을-때",
+    "title": "‘vite’ is not recognized 오류 해결: Vite 실행 파일을 찾을 수 없을 때",
+    "description": "Windows 터미널에서 ‘vite is not recognized as an internal or external command’가 표시될 때 확인할 항목과 해결 순서를 정리했습니다. 프로젝트 위치, 의존성 설치, package.json 스크립트, Vite 설치 여부를 차례로 점검해 ",
+    "date": "2026-12-29",
+    "tags": [
+      "#Frontend",
+      "#Vite",
+      "#npm",
+      "#Windows",
+      "#오류해결"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/vite-is-not-recognized-오류-해결-vite-실행-파일을-찾을-수-없을-때.md"
+  },
+  {
     "slug": "codex로-코드-리뷰하기-pull-request-변경점과-위험을-단계별로-점검하는-방법",
     "title": "Codex로 코드 리뷰하기: pull request 변경점과 위험을 단계별로 점검하는 방법",
     "description": "Codex의 pull request 리뷰 기능으로 변경 의도와 diff, 리뷰 결과를 확인하는 실무 절차를 정리했습니다. 지원 환경과 요금제, 프롬프트 예시, 권한·개인정보·비용 및 결과 검증 시 주의점까지 살펴봅니다.",
