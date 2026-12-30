@@ -1,5 +1,20 @@
 [
   {
+    "slug": "prisma-migrate-failed-해결-원인-확인부터-안전한-복구까지",
+    "title": "Prisma migrate failed 해결: 원인 확인부터 안전한 복구까지",
+    "description": "Prisma migrate failed 오류가 발생했을 때 로그와 migration 상태를 확인하고, 개발·운영 환경에 맞게 복구하는 방법을 정리했습니다. 데이터 손실을 막기 위한 reset·resolve 사용 기준과 재발 방지 절차도 확인하세요.",
+    "date": "2026-12-31",
+    "tags": [
+      "#Database",
+      "#Prisma",
+      "#Migration",
+      "#Troubleshooting"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/prisma-migrate-failed-해결-원인-확인부터-안전한-복구까지.md"
+  },
+  {
     "slug": "orca에서-claude-code와-codex를-설치하고-격리된-작업공간에서-함께-쓰는-법",
     "title": "Orca에서 Claude Code와 Codex를 설치하고 격리된 작업공간에서 함께 쓰는 법",
     "description": "2026년 12월 30일 기준 Orca 설치부터 Claude Code·Codex 연결, 별도 Git worktree에서 병렬 작업과 변경 사항 검토까지 정리했습니다. 권한 기본값과 구독 비용, 설치 후 확인할 항목도 함께 살펴봅니다.",
