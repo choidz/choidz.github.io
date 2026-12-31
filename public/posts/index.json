@@ -1,5 +1,21 @@
 [
   {
+    "slug": "claude-duet-시작하기-연결-앱으로-반복-업무를-맡기는-방법",
+    "title": "Claude Duet 시작하기: 연결 앱으로 반복 업무를 맡기는 방법",
+    "description": "2027년 1월 1일 기준 공식 문서를 바탕으로 Claude Duet의 활용 업무, 지원 요금제와 환경, 앱 연결 및 작업 지시 순서를 정리했습니다. 복사해 쓸 프롬프트와 권한·개인정보·사용량 점검 방법도 확인해 보세요.",
+    "date": "2027-01-01",
+    "tags": [
+      "#AI에이전트",
+      "#Claude",
+      "#업무자동화",
+      "#생산성",
+      "#AI활용"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/claude-duet-시작하기-연결-앱으로-반복-업무를-맡기는-방법.md"
+  },
+  {
     "slug": "mcp-server-connection-failed-해결-실행-경로와-stdio-로그부터-점검하기",
     "title": "MCP server connection failed 해결: 실행 경로와 stdio 로그부터 점검하기",
     "description": "MCP server connection failed가 발생했을 때 클라이언트 로그, 서버 실행 경로, 환경 변수, stdio 출력과 HTTP 연결을 차례로 확인하는 실무 점검 절차를 정리합니다.",
