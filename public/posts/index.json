@@ -1,5 +1,20 @@
 [
   {
+    "slug": "mcp-server-connection-failed-해결-실행-경로와-stdio-로그부터-점검하기",
+    "title": "MCP server connection failed 해결: 실행 경로와 stdio 로그부터 점검하기",
+    "description": "MCP server connection failed가 발생했을 때 클라이언트 로그, 서버 실행 경로, 환경 변수, stdio 출력과 HTTP 연결을 차례로 확인하는 실무 점검 절차를 정리합니다.",
+    "date": "2026-12-31",
+    "tags": [
+      "#AI",
+      "#MCP",
+      "#오류해결",
+      "#개발"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/mcp-server-connection-failed-해결-실행-경로와-stdio-로그부터-점검하기.md"
+  },
+  {
     "slug": "prisma-migrate-failed-해결-원인-확인부터-안전한-복구까지",
     "title": "Prisma migrate failed 해결: 원인 확인부터 안전한 복구까지",
     "description": "Prisma migrate failed 오류가 발생했을 때 로그와 migration 상태를 확인하고, 개발·운영 환경에 맞게 복구하는 방법을 정리했습니다. 데이터 손실을 막기 위한 reset·resolve 사용 기준과 재발 방지 절차도 확인하세요.",
