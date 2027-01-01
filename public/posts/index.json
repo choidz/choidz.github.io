@@ -1,5 +1,21 @@
 [
   {
+    "slug": "http-403-forbidden-해결-권한-설정과-접근-차단-원인-확인하기",
+    "title": "HTTP 403 Forbidden 해결: 권한 설정과 접근 차단 원인 확인하기",
+    "description": "HTTP 403은 서버가 요청을 이해했지만 접근을 허용하지 않았다는 뜻입니다. 401과의 차이, 애플리케이션·웹 서버 설정·파일 권한에서 원인을 찾는 방법과 단계별 점검 절차를 정리합니다.",
+    "date": "2027-01-02",
+    "tags": [
+      "#Error",
+      "#HTTP",
+      "#403Forbidden",
+      "#웹서버",
+      "#트러블슈팅"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 5,
+    "contentPath": "/posts/http-403-forbidden-해결-권한-설정과-접근-차단-원인-확인하기.md"
+  },
+  {
     "slug": "react-native-metro-bundler-오류-해결-포트-충돌부터-번들-실패까지",
     "title": "React Native Metro Bundler 오류 해결: 포트 충돌부터 번들 실패까지",
     "description": "Metro가 시작되지 않거나 앱에서 번들을 불러오지 못할 때 로그를 구분해 원인을 좁히는 방법을 정리했습니다. 포트 8081 점유, 설정 파일, 캐시 문제를 확인하고 프로젝트 유형에 맞춰 해결하는 절차를 안내합니다.",
