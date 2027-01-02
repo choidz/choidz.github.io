@@ -1,5 +1,20 @@
 [
   {
+    "slug": "docker-bind-address-already-in-use-오류-해결하기",
+    "title": "Docker `bind: address already in use` 오류 해결하기",
+    "description": "Docker 컨테이너 실행 중 `port is already allocated` 또는 `bind: address already in use`가 발생할 때, 호스트 포트를 점유한 프로세스와 컨테이너를 찾고 안전하게 해결하는 방법을 알아봅니다.",
+    "date": "2027-01-02",
+    "tags": [
+      "#DevOps",
+      "#Docker",
+      "#DockerCompose",
+      "#트러블슈팅"
+    ],
+    "coverGradient": "from-emerald-500 via-teal-500 to-blue-500",
+    "readingMinutes": 6,
+    "contentPath": "/posts/docker-bind-address-already-in-use-오류-해결하기.md"
+  },
+  {
     "slug": "http-403-forbidden-해결-권한-설정과-접근-차단-원인-확인하기",
     "title": "HTTP 403 Forbidden 해결: 권한 설정과 접근 차단 원인 확인하기",
     "description": "HTTP 403은 서버가 요청을 이해했지만 접근을 허용하지 않았다는 뜻입니다. 401과의 차이, 애플리케이션·웹 서버 설정·파일 권한에서 원인을 찾는 방법과 단계별 점검 절차를 정리합니다.",
